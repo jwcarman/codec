@@ -16,7 +16,7 @@
 
 site_name: Codec
 site_description: Type-safe serialization abstraction for Java.
-site_url: https://jwcarman.github.io/codec/
+site_url: https://jwcarman.org/codec/
 repo_url: https://github.com/jwcarman/codec
 repo_name: jwcarman/codec
 edit_uri: edit/main/docs/
@@ -126,5 +126,5 @@ nav:
       - Apache Kafka: guides/kafka.md
   - Benchmarks: benchmarks.md
   - Reference:
-      - API (Javadoc): https://jwcarman.github.io/codec/api/latest/
+      - API (Javadoc): https://jwcarman.org/codec/api/latest/
       - Changelog: https://github.com/jwcarman/codec/blob/main/CHANGELOG.md

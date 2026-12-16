@@ -17,7 +17,7 @@ interface that your libraries depend on, letting applications choose their seria
 framework (Jackson, Gson, Protocol Buffers, etc.) without coupling library code to a
 specific implementation.
 
-**📖 Documentation: [jwcarman.github.io/codec](https://jwcarman.github.io/codec/) · API reference: [jwcarman.github.io/codec/api](https://jwcarman.github.io/codec/api/)**
+**📖 Documentation: [jwcarman.org/codec](https://jwcarman.org/codec/) · API reference: [jwcarman.org/codec/api](https://jwcarman.org/codec/api/)**
 
 ## Requirements
 
@@ -141,7 +141,7 @@ Codec<List<Person>> codec = codecFactory.create(new TypeRef<List<Person>>() {});
 Layer any `Codec<byte[]>` transform (compression, encryption, a custom one)
 onto a codec with `andThen`. Encoding applies transforms left to right;
 decoding inverts them automatically. See
-[Codec Composition](https://jwcarman.github.io/codec/guides/composition/) for
+[Codec Composition](https://jwcarman.org/codec/guides/composition/) for
 the built-in compression transforms, decompression-bomb protection, and how to
 write your own:
 
@@ -183,7 +183,7 @@ Codec<Person> codec = VersionedCodec.<Person>builder()
 | Auto-configure | Spring Boot auto-configuration for all backends | `codec-autoconfigure` |
 | Starter | Spring Boot starter (core + auto-configure) | `codec-spring-boot-starter` |
 
-Speed and ratio claims are backed by [benchmarks](https://jwcarman.github.io/codec/benchmarks/).
+Speed and ratio claims are backed by [benchmarks](https://jwcarman.org/codec/benchmarks/).
 
 ## Core API
 
@@ -201,7 +201,7 @@ public interface Codec<T> {
 Every `encode`/`decode` failure is a `CodecException` in one of four families —
 fix the value, quarantine the payload, hold it for a newer reader, or retry —
 keyed to what the caller does next. See
-[Handling Failures](https://jwcarman.github.io/codec/guides/error-handling/).
+[Handling Failures](https://jwcarman.org/codec/guides/error-handling/).
 
 ### `CodecFactory`
 
@@ -238,7 +238,7 @@ making it safe to use as a map key for caching codecs.
 The `codec-spring-boot-starter` (via `codec-autoconfigure`) registers a
 `CodecFactory` bean for whichever backend is on the classpath. The backend
 modules themselves are Spring-free. See
-[Spring Boot](https://jwcarman.github.io/codec/guides/spring-boot/) for
+[Spring Boot](https://jwcarman.org/codec/guides/spring-boot/) for
 backend precedence, bean reuse, and what the starter does not include.
 
 ## Building

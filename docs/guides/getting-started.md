@@ -198,5 +198,5 @@ entry point (`ObjectMapper`, `Gson`, `Jsonb`), a caller-built `ThreadSafeFory`
 - [Apache Kafka](kafka.md) — `Serializer`/`Deserializer`/`Serde` adapters
 - [Spring Data Redis](redis.md) — `RedisSerializer` and cache
   auto-configuration
-- [API reference](https://jwcarman.github.io/codec/api/latest/) — the Javadoc
+- [API reference](https://jwcarman.org/codec/api/latest/) — the Javadoc
   for every module, one set per release

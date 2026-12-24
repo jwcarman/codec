@@ -18,6 +18,7 @@ package org.jwcarman.codec.lz4;
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
+import static org.assertj.core.api.Assertions.assertThatIOException;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 
 import java.io.ByteArrayInputStream;
@@ -29,6 +30,7 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.jwcarman.codec.Codec;
 import org.jwcarman.codec.InvalidPayloadException;
+import org.jwcarman.codec.lz4.Lz4Codec.FrameDescriptorSafeInputStream;
 import org.jwcarman.codec.transform.compress.GzipCodec;
 
 @DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
@@ -110,9 +112,7 @@ class Lz4CodecTest {
       assertThatExceptionOfType(InvalidPayloadException.class)
           .isThrownBy(() -> codec.decode(bad))
           .withMessage("Unable to decompress data")
-          .withCauseInstanceOf(IOException.class)
-          .havingCause()
-          .withMessage("Invalid LZ4 frame descriptor");
+          .withCauseInstanceOf(IOException.class);
     }
 
     @Test
@@ -123,9 +123,7 @@ class Lz4CodecTest {
       assertThatExceptionOfType(InvalidPayloadException.class)
           .isThrownBy(() -> codec.decode(bad))
           .withMessage("Unable to decompress data")
-          .withCauseInstanceOf(IOException.class)
-          .havingCause()
-          .withMessage("Invalid LZ4 frame descriptor");
+          .withCauseInstanceOf(IOException.class);
     }
 
     @Test
@@ -139,9 +137,7 @@ class Lz4CodecTest {
       assertThatExceptionOfType(InvalidPayloadException.class)
           .isThrownBy(() -> codec.decode(concatenated))
           .withMessage("Unable to decompress data")
-          .withCauseInstanceOf(IOException.class)
-          .havingCause()
-          .withMessage("Invalid LZ4 frame descriptor");
+          .withCauseInstanceOf(IOException.class);
     }
 
     @Test
@@ -233,10 +229,7 @@ class Lz4CodecTest {
       bad[4] ^= 0x40;
 
       try (InputStream in = codec.decompressing(new ByteArrayInputStream(bad))) {
-        assertThatExceptionOfType(IOException.class)
-            .isThrownBy(in::read)
-            .withMessage("Invalid LZ4 frame descriptor")
-            .withCauseInstanceOf(RuntimeException.class);
+        assertThatIOException().isThrownBy(in::read);
       }
     }
 
@@ -246,11 +239,67 @@ class Lz4CodecTest {
       bad[4] ^= 0x40;
 
       try (InputStream in = codec.decompressing(new ByteArrayInputStream(bad))) {
-        assertThatExceptionOfType(IOException.class)
-            .isThrownBy(() -> in.skip(1))
-            .withMessage("Invalid LZ4 frame descriptor")
-            .withCauseInstanceOf(RuntimeException.class);
+        assertThatIOException().isThrownBy(() -> in.skip(1));
       }
+    }
+  }
+
+  /** What lz4-java does before 1.12, whichever version these tests run on. */
+  @Nested
+  class An_lz4_java_that_throws_a_runtime_exception {
+
+    private final IllegalArgumentException failure = new IllegalArgumentException("Block size");
+    private final InputStream in =
+        new FrameDescriptorSafeInputStream(new ThrowingInputStream(failure));
+
+    @Test
+    void is_an_io_exception_on_a_single_byte_read() {
+      assertThatIOException()
+          .isThrownBy(in::read)
+          .withMessage("Invalid LZ4 frame descriptor")
+          .withCause(failure);
+    }
+
+    @Test
+    void is_an_io_exception_on_a_read_into_a_buffer() {
+      byte[] buffer = new byte[8];
+
+      assertThatIOException()
+          .isThrownBy(() -> in.read(buffer, 0, buffer.length))
+          .withMessage("Invalid LZ4 frame descriptor")
+          .withCause(failure);
+    }
+
+    @Test
+    void is_an_io_exception_on_a_skip() {
+      assertThatIOException()
+          .isThrownBy(() -> in.skip(1))
+          .withMessage("Invalid LZ4 frame descriptor")
+          .withCause(failure);
+    }
+  }
+
+  private static final class ThrowingInputStream extends InputStream {
+
+    private final RuntimeException failure;
+
+    private ThrowingInputStream(RuntimeException failure) {
+      this.failure = failure;
+    }
+
+    @Override
+    public int read() {
+      throw failure;
+    }
+
+    @Override
+    public int read(byte[] buffer, int offset, int length) {
+      throw failure;
+    }
+
+    @Override
+    public long skip(long n) {
+      throw failure;
     }
   }
 }

@@ -27,7 +27,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - Spring Boot 4.2.1 (from 4.1.1), which brings Jackson 3.1.9 and 2.21.9, and
   `kafka-clients` 4.4.0 (from 4.2.1)
-- `lz4-java` 1.11.4 (from 1.11.3)
+- `lz4-java` 1.12.1 (from 1.11.3), `zstd-jni` 1.5.7-24 (from 1.5.7-17) and Fory 1.7.7
+  (from 1.7.4)
 
 ### Fixed
 - **Polymorphic values inside a generic type could not be read back.**

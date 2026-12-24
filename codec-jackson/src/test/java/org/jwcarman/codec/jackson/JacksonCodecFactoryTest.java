@@ -20,6 +20,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.assertj.core.api.Assertions.assertThatNullPointerException;
 
+import com.fasterxml.jackson.annotation.JsonSubTypes;
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -213,5 +215,32 @@ class JacksonCodecFactoryTest {
         .isThrownBy(() -> codec.decode(notJson))
         .withMessage("Unable to decode JSON")
         .withCauseInstanceOf(JacksonException.class);
+  }
+
+  @JsonTypeInfo(use = JsonTypeInfo.Id.NAME)
+  @JsonSubTypes({@JsonSubTypes.Type(value = Circle.class, name = "circle")})
+  sealed interface Shape {}
+
+  record Circle(int radius) implements Shape {}
+
+  record Box<T>(T content) {}
+
+  @Test
+  void shouldSayWhichKindAnElementIsInsideAGenericType() {
+    Codec<List<Shape>> codec = factory.create(new TypeRef<List<Shape>>() {});
+    List<Shape> original = List.of(new Circle(1));
+
+    byte[] encoded = codec.encode(original);
+
+    assertThat(encoded).asString(UTF_8).isEqualTo("[{\"@type\":\"circle\",\"radius\":1}]");
+    assertThat(codec.decode(encoded)).isEqualTo(original);
+  }
+
+  @Test
+  void shouldRoundTripASealedTypeInsideAGenericRecord() {
+    Codec<Box<Shape>> codec = factory.create(new TypeRef<Box<Shape>>() {});
+    Box<Shape> original = new Box<>(new Circle(1));
+
+    assertThat(codec.decode(codec.encode(original))).isEqualTo(original);
   }
 }

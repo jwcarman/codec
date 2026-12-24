@@ -41,7 +41,7 @@ class Jackson2Codec<T> implements Codec<T> {
   @Override
   public byte[] encode(T value) {
     try {
-      return objectMapper.writeValueAsBytes(value);
+      return objectMapper.writerFor(javaType).writeValueAsBytes(value);
     } catch (JsonProcessingException e) {
       throw new InvalidValueException("Unable to encode value as JSON", e);
     }

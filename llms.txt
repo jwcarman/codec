@@ -1,0 +1,50 @@
+# Codec
+
+> Codec is a type-safe serialization abstraction for Java 25: a library depends on `Codec<T>`, and the application chooses the backend (Jackson, Gson, JSON-B, Protocol Buffers or Apache Fory) by adding a module. Two verbs: `encode` and `decode`.
+
+Maven coordinates: `org.jwcarman.codec`. Import `codec-bom`, then add one backend such as
+`codec-jackson`, and `codec-spring-boot-starter` for Spring Boot. Pre-1.0: the API may still change.
+The rules an agent needs:
+
+- A library depends on `codec-core` only and takes a `CodecFactory` or a `Codec<T>`. The
+  application adds the backend.
+- `codecFactory.create(Person.class)` returns a `Codec<Person>`: `byte[] encode(T)` and
+  `T decode(byte[])`. For a generic type pass a `TypeRef`:
+  `codecFactory.create(new TypeRef<List<Person>>() {})`.
+- `TypeRef` is `org.jwcarman.specular.TypeRef`, which comes with `codec-core`. Up to 0.10.0 it was
+  `org.jwcarman.codec.TypeRef`.
+- With Spring Boot, inject the `CodecFactory` bean. Without it, construct the backend's factory:
+  `new JacksonCodecFactory(mapper)`.
+- `codec-jackson` is Jackson 3 (`tools.jackson`); `codec-jackson2` is Jackson 2
+  (`com.fasterxml.jackson`).
+- Compression, encryption and text encodings are `Codec<byte[]>` transforms added with `andThen`,
+  and decoding undoes them in reverse. Compress first, then encrypt, then encode as text:
+  `codec.andThen(new GzipCodec()).andThen(envelope).andThen(Base64Codec.urlSafe())`.
+- Compression transforms refuse to decode past 64 MiB. Pass another limit to the constructor.
+- Every failure is an unchecked `CodecException` in one of four families, by what to do next:
+  `InvalidValueException` (fix the value), `InvalidPayloadException` (quarantine the bytes),
+  `UnsupportedFormatException` (keep the bytes for a newer reader, never discard them) and
+  `TransientCodecException` (retry).
+- Stored data outlives its format. Wrap a stored codec in `VersionedCodec` from the first release:
+  `VersionedCodec.<Person>builder().version(1, codec).writing(1).build()`.
+- `codec-fory` needs every class registered, and only the JVM reads its bytes.
+
+## Setup
+
+- [Getting Started](https://jwcarman.org/codec/guides/getting-started/index.md): dependencies, choosing a backend, generic types, use without Spring
+- [Spring Boot](https://jwcarman.org/codec/guides/spring-boot/index.md): the starter, which backend wins, overriding the `CodecFactory` bean
+
+## Guides
+
+- [Codec Composition](https://jwcarman.org/codec/guides/composition/index.md): `andThen`, `xmap`, `nullSafe`, and every compression, encoding and checksum transform
+- [Handling Failures](https://jwcarman.org/codec/guides/error-handling/index.md): the four exception families and what each module throws
+- [Evolving Stored Formats](https://jwcarman.org/codec/guides/versioned/index.md): `VersionedCodec` and rolling a new format out to a fleet
+- [Encryption](https://jwcarman.org/codec/guides/encryption/index.md): `EnvelopeCodec`, key providers and data key strategies
+- [Threat Model](https://jwcarman.org/codec/guides/threat-model/index.md): what the encryption does and does not defend against
+
+## Backends and adapters
+
+- [Jackson Dataformats](https://jwcarman.org/codec/guides/dataformats/index.md): CBOR, Smile, YAML and XML through the Jackson backends
+- [Apache Fory](https://jwcarman.org/codec/guides/fory/index.md): class registration and the Spring Boot bean it needs
+- [Apache Kafka](https://jwcarman.org/codec/guides/kafka/index.md): `CodecSerializer`, `CodecDeserializer` and `CodecSerde`
+- [Spring Data Redis](https://jwcarman.org/codec/guides/redis/index.md): `CodecRedisSerializer` and the cache auto-configuration

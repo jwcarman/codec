@@ -1,10 +1,12 @@
 # Codec
 
 [![CI](https://github.com/jwcarman/codec/actions/workflows/maven.yml/badge.svg)](https://github.com/jwcarman/codec/actions/workflows/maven.yml)
-[![CodeQL](https://github.com/jwcarman/codec/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/jwcarman/codec/actions/workflows/github-code-scanning/codeql)
-[![Maven Central](https://img.shields.io/maven-central/v/org.jwcarman.codec/codec-core)](https://central.sonatype.com/artifact/org.jwcarman.codec/codec-core)
+[![Maven Central](https://img.shields.io/maven-central/v/org.jwcarman.codec/codec-core)](https://central.sonatype.com/namespace/org.jwcarman.codec)
+[![Javadoc](https://img.shields.io/badge/javadoc-API-blue)](https://jwcarman.org/codec/api/latest/)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![Java](https://img.shields.io/badge/dynamic/xml?url=https://raw.githubusercontent.com/jwcarman/codec/main/pom.xml&query=//*[local-name()='maven.compiler.release']/text()&label=Java&color=orange)](https://openjdk.org/)
+[![Java](https://img.shields.io/badge/dynamic/xml?url=https://raw.githubusercontent.com/jwcarman/codec/main/pom.xml&query=//*[local-name()='java.release']/text()&label=Java&color=orange)](https://github.com/jwcarman/codec/blob/main/pom.xml)
+[![CodeQL](https://github.com/jwcarman/codec/actions/workflows/codeql.yml/badge.svg)](https://github.com/jwcarman/codec/actions/workflows/codeql.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/jwcarman/codec/badge)](https://scorecard.dev/viewer/?uri=github.com/jwcarman/codec)
 
 [![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=jwcarman_codec&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=jwcarman_codec)
 [![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=jwcarman_codec&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=jwcarman_codec)
@@ -257,12 +259,18 @@ backend precedence, bean reuse, and what the starter does not include.
 ./mvnw spotless:apply
 
 # Apply license headers
-./mvnw -Plicense license:format
+./mvnw license:format
 ```
 
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+
+## Acknowledgements
+
+Mutation testing runs on [PIT](https://pitest.org) with [Arcmutate](https://www.arcmutate.com),
+which reports surviving mutants on every pull request. Arcmutate provides Codec's licence free
+of charge. Thank you.
 
 ## License
 

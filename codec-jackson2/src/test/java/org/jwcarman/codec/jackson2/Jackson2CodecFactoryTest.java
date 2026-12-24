@@ -19,6 +19,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.assertj.core.api.Assertions.assertThatNullPointerException;
 
+import com.fasterxml.jackson.annotation.JsonSubTypes;
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
@@ -131,6 +133,39 @@ class Jackson2CodecFactoryTest {
     @Test
     void rejects_a_null_type_ref() {
       assertThatNullPointerException().isThrownBy(() -> factory.create((TypeRef<Person>) null));
+    }
+  }
+
+  @JsonTypeInfo(use = JsonTypeInfo.Id.NAME)
+  @JsonSubTypes({@JsonSubTypes.Type(value = Circle.class, name = "circle")})
+  sealed interface Shape {}
+
+  record Circle(int radius) implements Shape {}
+
+  record Box<T>(T content) {}
+
+  @Nested
+  class Sealed_types_inside_a_generic_type {
+
+    @Test
+    void say_which_kind_each_element_is() {
+      Codec<List<Shape>> codec = factory.create(new TypeRef<List<Shape>>() {});
+      List<Shape> original = List.of(new Circle(1));
+
+      byte[] encoded = codec.encode(original);
+
+      assertThat(encoded)
+          .asString(StandardCharsets.UTF_8)
+          .isEqualTo("[{\"@type\":\"circle\",\"radius\":1}]");
+      assertThat(codec.decode(encoded)).isEqualTo(original);
+    }
+
+    @Test
+    void round_trip_in_a_record() {
+      Codec<Box<Shape>> codec = factory.create(new TypeRef<Box<Shape>>() {});
+      Box<Shape> original = new Box<>(new Circle(1));
+
+      assertThat(codec.decode(codec.encode(original))).isEqualTo(original);
     }
   }
 }

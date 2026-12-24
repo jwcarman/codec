@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-24
+
 ### Breaking changes
 - The Spring Boot auto-configurations declare their beans as `CodecFactory`, no longer as
   `JacksonCodecFactory`, `GsonCodecFactory` and so on, because a customizer may return
@@ -408,6 +410,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Maven Central publishing workflow
 - Dependabot for automated dependency updates
 
+[0.12.0]: https://github.com/jwcarman/codec/releases/tag/0.12.0
 [0.11.0]: https://github.com/jwcarman/codec/releases/tag/0.11.0
 [0.10.0]: https://github.com/jwcarman/codec/releases/tag/0.10.0
 [0.9.0]: https://github.com/jwcarman/codec/releases/tag/0.9.0

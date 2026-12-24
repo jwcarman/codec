@@ -62,11 +62,12 @@
 
         <!-- Dependency versions -->
         <specular.version>0.6.0</specular.version>
-        <spring-boot.version>4.1.1</spring-boot.version>
+        <spring-boot.version>4.2.1</spring-boot.version>
         <protobuf.version>4.36.2</protobuf.version>
         <fory.version>1.7.4</fory.version>
         <zstd-jni.version>1.5.7-17</zstd-jni.version>
-        <lz4-java.version>1.11.3</lz4-java.version>
+        <lz4-java.version>1.11.4</lz4-java.version>
+        <snappy-java.version>1.1.10.13</snappy-java.version>
 
         <!-- Build plugin versions -->
         <compiler.plugin.version>3.16.0</compiler.plugin.version>
@@ -146,6 +147,14 @@
                 <groupId>com.github.luben</groupId>
                 <artifactId>zstd-jni</artifactId>
                 <version>${zstd-jni.version}</version>
+            </dependency>
+            <!-- Only kafka-clients uses it, and 4.4.0 still asks for 1.1.10.7, which has four
+                 advisories (GHSA-gwq9-9ffj-mvrv, GHSA-pm27-vjq7-f5fv, GHSA-q233-g92q-qxp6,
+                 GHSA-xqrx-qh46-34m7). -->
+            <dependency>
+                <groupId>org.xerial.snappy</groupId>
+                <artifactId>snappy-java</artifactId>
+                <version>${snappy-java.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>

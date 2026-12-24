@@ -24,11 +24,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `codec-fory` accepts a generic array such as `List<String>[]`, and checks that the
   classes inside it are registered
 
+### Changed
+- Spring Boot 4.2.1 (from 4.1.1), which brings Jackson 3.1.9 and 2.21.9, and
+  `kafka-clients` 4.4.0 (from 4.2.1)
+- `lz4-java` 1.11.4 (from 1.11.3)
+
 ### Fixed
 - **Polymorphic values inside a generic type could not be read back.**
   `codec-jackson` and `codec-jackson2` wrote a `List<Shape>` without saying which
   kind of `Shape` each element was, whatever `@JsonTypeInfo` said, so decoding
   failed with `InvalidPayloadException`. A `Shape` on its own was not affected
+
+### Security
+- The new versions of Jackson, `kafka-clients` and `lz4-java` fix published
+  advisories, three of them critical, in `kafka-clients`.
+- `kafka-clients` 4.4.0 still brings `snappy-java` 1.1.10.7, which has four
+  advisories. Codec does not use it, but an application that compresses Kafka
+  records with snappy should declare 1.1.10.9 or later itself
 
 ## [0.10.0] - 2026-09-20
 

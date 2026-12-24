@@ -15,6 +15,7 @@
  */
 package org.jwcarman.codec;
 
+import java.util.Objects;
 import org.jwcarman.specular.TypeRef;
 
 /** Produces {@link Codec} instances for arbitrary types, backed by a serialization library. */
@@ -38,5 +39,37 @@ public interface CodecFactory {
    */
   default <T> Codec<T> create(Class<T> type) {
     return create(TypeRef.of(type));
+  }
+
+  /**
+   * Derives a factory that layers a byte transform, such as compression or encryption, onto every
+   * codec it creates. This factory is left as it was.
+   *
+   * <p>Transforms chain as they do on a codec, left to right on encode and in reverse on decode:
+   *
+   * {@snippet lang = java :
+   * CodecFactory codecs =
+   *     new JacksonCodecFactory(mapper).andThen(new GzipCodec()).andThen(envelope);
+   * }
+   *
+   * @param transform the byte transform to apply after encoding (and invert before decoding)
+   * @return a factory whose codecs have the transform applied
+   * @throws NullPointerException if {@code transform} is null
+   * @see Codec#andThen(Codec)
+   */
+  default CodecFactory andThen(Codec<byte[]> transform) {
+    Objects.requireNonNull(transform, "transform must not be null");
+    CodecFactory self = this;
+    return new CodecFactory() {
+      @Override
+      public <T> Codec<T> create(TypeRef<T> typeRef) {
+        return self.create(typeRef).andThen(transform);
+      }
+
+      @Override
+      public <T> Codec<T> create(Class<T> type) {
+        return self.create(type).andThen(transform);
+      }
+    };
   }
 }

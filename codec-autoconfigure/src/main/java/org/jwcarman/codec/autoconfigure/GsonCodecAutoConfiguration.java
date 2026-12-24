@@ -42,11 +42,14 @@ public class GsonCodecAutoConfiguration {
    * Creates the factory, reusing the application's {@link Gson} bean when one exists.
    *
    * @param gson provider of the application's Gson instance, if any
+   * @param customizers what the application adjusts about the factory
    * @return the codec factory
    */
   @Bean
   @ConditionalOnMissingBean(CodecFactory.class)
-  public GsonCodecFactory gsonCodecFactory(ObjectProvider<Gson> gson) {
-    return new GsonCodecFactory(gson.getIfAvailable(Gson::new));
+  public CodecFactory gsonCodecFactory(
+      ObjectProvider<Gson> gson, ObjectProvider<CodecFactoryCustomizer> customizers) {
+    return CodecFactoryCustomizers.customize(
+        new GsonCodecFactory(gson.getIfAvailable(Gson::new)), customizers);
   }
 }

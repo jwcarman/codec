@@ -18,6 +18,7 @@ package org.jwcarman.codec.autoconfigure;
 import com.google.protobuf.GeneratedMessage;
 import org.jwcarman.codec.CodecFactory;
 import org.jwcarman.codec.protobuf.ProtobufCodecFactory;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
@@ -45,11 +46,12 @@ public class ProtobufCodecAutoConfiguration {
   /**
    * Creates the factory.
    *
+   * @param customizers what the application adjusts about the factory
    * @return the codec factory
    */
   @Bean
   @ConditionalOnMissingBean(CodecFactory.class)
-  public ProtobufCodecFactory protobufCodecFactory() {
-    return new ProtobufCodecFactory();
+  public CodecFactory protobufCodecFactory(ObjectProvider<CodecFactoryCustomizer> customizers) {
+    return CodecFactoryCustomizers.customize(new ProtobufCodecFactory(), customizers);
   }
 }

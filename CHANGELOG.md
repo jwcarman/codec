@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Breaking changes
+- The Spring Boot auto-configurations declare their beans as `CodecFactory`, no longer as
+  `JacksonCodecFactory`, `GsonCodecFactory` and so on, because a customizer may return
+  something else. Inject `CodecFactory`
+
+### Added
+- `CodecFactory.andThen`, which layers a transform such as compression or encryption onto
+  every codec a factory creates
+- `CodecFactoryCustomizer`, a bean that adjusts the auto-configured `CodecFactory`, whichever
+  backend it is for
+
+### Documentation
+- The Fory guide warns that class registration order is part of the stored format, and shows
+  how to give each class a fixed number
+
 ## [0.11.0] - 2026-12-24
 
 ### Breaking changes

@@ -37,6 +37,33 @@ are already its defaults and are left as they are.
     to `new ForyCodecFactory(fory)`, the factory does not second-guess you —
     the responsibility is yours.
 
+## Registration order is part of the format
+
+Fory writes a number for each registered class, not its name. `fory.register(Person.class)`
+takes the next free number, and `ForyCodecFactory.of(...)` registers its
+arguments that way, in the order given. Reordering the classes, or removing one
+that is not last, renumbers the rest, and bytes already stored then name the
+wrong class.
+
+!!! danger "The wrong class can come back without an error"
+    If the two classes have the same fields, Fory decodes the bytes happily. A
+    codec for a concrete class notices and throws `InvalidPayloadException`. A
+    codec for an interface, for `Object`, or for a collection checks only that
+    outer type, so the wrong object reaches your code.
+
+For bytes that outlive a deployment, such as a cache or a journal, either only
+ever add classes at the end, or build your own Fory and give each class a number
+that never changes or gets reused:
+
+```java
+fory.register(Person.class, 1);
+fory.register(Order.class, 2);
+```
+
+With explicit numbers the order of the calls does not matter. Every process
+that shares the bytes needs the same numbers. Choose before storing anything,
+because switching to explicit numbers later can renumber classes too.
+
 ## Creation fails fast
 
 `create(...)` checks the requested type — and every class named in its type
@@ -95,7 +122,7 @@ The wire format is Fory's own and JVM-specific:
 
 There is no default Fory the starter could build for you — it needs your
 classes registered — so the auto-configuration is triggered by a bean: define a
-`ThreadSafeFory` bean and `codec-autoconfigure` registers a `ForyCodecFactory`
+`ThreadSafeFory` bean and `codec-autoconfigure` builds the `CodecFactory` bean
 from it, ahead of every classpath-detected backend.
 
 ```java
@@ -106,13 +133,14 @@ ThreadSafeFory fory() {
         .requireClassRegistration(true)
         .withDeserializeUnknownClass(false)
         .buildThreadSafeFory();
-    fory.register(Person.class);
-    fory.register(Order.class);
+    fory.register(Person.class, 1);
+    fory.register(Order.class, 2);
     return fory;
 }
 ```
 
-This mirrors what `ForyCodecFactory.of(...)` builds; keep both flags.
+This mirrors what `ForyCodecFactory.of(...)` builds, with
+[explicit numbers](#registration-order-is-part-of-the-format); keep both flags.
 
 ## Where next
 

@@ -18,11 +18,15 @@ package org.jwcarman.codec.autoconfigure;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
 import java.util.Map;
 import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
+import org.jwcarman.codec.Codec;
 import org.jwcarman.codec.CodecFactory;
 import org.jwcarman.codec.fory.ForyCodecFactory;
 import org.jwcarman.codec.gson.GsonCodecFactory;
@@ -36,6 +40,7 @@ import org.springframework.boot.test.context.FilteredClassLoader;
 import org.springframework.boot.test.context.runner.ApplicationContextRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.annotation.Order;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.SerializationFeature;
 import tools.jackson.databind.json.JsonMapper;
@@ -182,6 +187,107 @@ class CodecAutoConfigurationTest {
   }
 
   @Nested
+  class Customizing {
+
+    private final Class<?>[] backends = {
+      ObjectMapper.class,
+      com.fasterxml.jackson.databind.ObjectMapper.class,
+      com.google.gson.Gson.class,
+      jakarta.json.bind.Jsonb.class
+    };
+
+    /** Puts a mark on the end, and takes it off again. */
+    private record Marking(String mark) implements Codec<byte[]> {
+      @Override
+      public byte[] encode(byte[] value) {
+        return (new String(value, StandardCharsets.UTF_8) + mark).getBytes(StandardCharsets.UTF_8);
+      }
+
+      @Override
+      public byte[] decode(byte[] bytes) {
+        return new String(bytes, StandardCharsets.UTF_8)
+            .replace(mark, "")
+            .getBytes(StandardCharsets.UTF_8);
+      }
+    }
+
+    @ParameterizedTest
+    @ValueSource(ints = {0, 1, 2, 3, 4})
+    void applies_to_every_backend(int absent) {
+      contextRunner
+          .withClassLoader(new FilteredClassLoader(Arrays.copyOf(backends, absent)))
+          .withBean(CodecFactoryCustomizer.class, () -> _ -> CUSTOMIZED)
+          .run(context -> assertThat(context.getBean(CodecFactory.class)).isSameAs(CUSTOMIZED));
+    }
+
+    @Test
+    void applies_to_fory() {
+      contextRunner
+          .withUserConfiguration(ForyBeanConfig.class)
+          .withBean(CodecFactoryCustomizer.class, () -> _ -> CUSTOMIZED)
+          .run(context -> assertThat(context.getBean(CodecFactory.class)).isSameAs(CUSTOMIZED));
+    }
+
+    @Test
+    void adds_a_transform_to_everything() {
+      contextRunner
+          .withBean(CodecFactoryCustomizer.class, () -> codecs -> codecs.andThen(new Marking("!")))
+          .run(context -> {
+            var codec = context.getBean(CodecFactory.class).create(Integer.class);
+            assertThat(codec.encode(1)).asString().isEqualTo("1!");
+            assertThat(codec.decode(codec.encode(1))).isEqualTo(1);
+          });
+    }
+
+    @Test
+    void happens_in_order() {
+      contextRunner
+          .withUserConfiguration(TwoCustomizersConfig.class)
+          .run(context ->
+              assertThat(context.getBean(CodecFactory.class).create(Integer.class).encode(1))
+                  .asString()
+                  .isEqualTo("1ab"));
+    }
+
+    @Configuration(proxyBeanMethods = false)
+    static class TwoCustomizersConfig {
+
+      @Bean
+      @Order(2)
+      CodecFactoryCustomizer second() {
+        return codecs -> codecs.andThen(new Marking("b"));
+      }
+
+      @Bean
+      @Order(1)
+      CodecFactoryCustomizer first() {
+        return codecs -> codecs.andThen(new Marking("a"));
+      }
+    }
+
+    @Test
+    void leaves_a_factory_of_the_applications_own_alone() {
+      contextRunner
+          .withBean("own", CodecFactory.class, () -> CUSTOMIZED)
+          .withBean(CodecFactoryCustomizer.class, () -> codecs -> codecs.andThen(new Marking("!")))
+          .run(context -> assertThat(context.getBean(CodecFactory.class)).isSameAs(CUSTOMIZED));
+    }
+
+    @Test
+    void must_come_to_something() {
+      contextRunner
+          .withBean(CodecFactoryCustomizer.class, () -> _ -> null)
+          .run(context ->
+              assertThat(context)
+                  .getFailure()
+                  .rootCause()
+                  .hasMessage("a CodecFactoryCustomizer must not return null"));
+    }
+  }
+
+  private static final CodecFactory CUSTOMIZED = new GsonCodecFactory(new com.google.gson.Gson());
+
+  @Nested
   class Object_mapper_reuse {
 
     @Test
@@ -216,7 +322,7 @@ class CodecAutoConfigurationTest {
     CodecFactory customCodecFactory() {
       return new CodecFactory() {
         @Override
-        public <T> org.jwcarman.codec.Codec<T> create(TypeRef<T> typeRef) {
+        public <T> Codec<T> create(TypeRef<T> typeRef) {
           throw new UnsupportedOperationException();
         }
       };

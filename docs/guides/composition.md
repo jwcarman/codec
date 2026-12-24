@@ -33,6 +33,25 @@ runs decrypt → gunzip → JSON.
     Ciphertext does not compress, so put compression before encryption in the
     chain.
 
+## For every codec at once
+
+`CodecFactory.andThen` does the same for every codec a factory creates:
+
+```java
+CodecFactory codecs =
+    new JacksonCodecFactory(mapper)
+        .andThen(new GzipCodec())
+        .andThen(envelope);
+```
+
+It returns a new factory and leaves the original as it was, so some of an
+application can use the plain one and the rest the other. With Spring Boot, a
+[customizer](spring-boot.md#customizing) does this to the auto-configured
+factory.
+
+Settle this before storing anything: bytes written without a transform cannot
+be read with it. [Evolving Stored Formats](versioned.md) is how to change it later.
+
 ## The transforms module
 
 The transforms, which have no dependencies beyond `codec-core`, live in

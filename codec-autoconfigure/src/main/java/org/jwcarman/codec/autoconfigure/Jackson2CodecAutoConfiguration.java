@@ -42,11 +42,15 @@ public class Jackson2CodecAutoConfiguration {
    * exists.
    *
    * @param objectMapper provider of the application's mapper, if any
+   * @param customizers what the application adjusts about the factory
    * @return the codec factory
    */
   @Bean
   @ConditionalOnMissingBean(CodecFactory.class)
-  public Jackson2CodecFactory jackson2CodecFactory(ObjectProvider<ObjectMapper> objectMapper) {
-    return new Jackson2CodecFactory(objectMapper.getIfAvailable(ObjectMapper::new));
+  public CodecFactory jackson2CodecFactory(
+      ObjectProvider<ObjectMapper> objectMapper,
+      ObjectProvider<CodecFactoryCustomizer> customizers) {
+    return CodecFactoryCustomizers.customize(
+        new Jackson2CodecFactory(objectMapper.getIfAvailable(ObjectMapper::new)), customizers);
   }
 }

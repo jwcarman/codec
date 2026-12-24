@@ -2,8 +2,8 @@
 
 ## Getting Help
 
-- **Bug reports**: [Open an issue](https://github.com/jwcarman/codec/issues/new?template=bug_report.md)
-- **Feature requests**: [Open an issue](https://github.com/jwcarman/codec/issues/new?template=feature_request.md)
+- **Bug reports**: [Open an issue](https://github.com/jwcarman/codec/issues/new/choose)
+- **Feature requests**: [Open an issue](https://github.com/jwcarman/codec/issues/new/choose)
 - **Questions**: [Start a discussion](https://github.com/jwcarman/codec/discussions)
 
 ## Documentation

@@ -26,11 +26,11 @@ If you'd like to contribute code:
 2. Make your changes, writing tests if applicable
 3. Run the build and tests:
    ```bash
-   mvn clean verify
+   ./mvnw clean verify
    ```
 4. Ensure code quality checks pass:
    ```bash
-   mvn -Pci verify sonar:sonar
+   ./mvnw -Pci clean verify
    ```
 5. Open a pull request and describe your changes
 
@@ -44,14 +44,14 @@ We maintain high test coverage. When adding new features, please include:
 
 Run tests with:
 ```bash
-mvn clean verify
+./mvnw clean verify
 ```
 
 ## Code Style and Conventions
 
 - **Java 25+**: Use modern Java features judiciously -- prefer clarity and simplicity
 - **Formatting**: Google Java Format (enforced by Spotless)
-- **License headers**: Apache 2.0 headers on all source files (enforced by `mvn -Plicense verify`)
+- **License headers**: Apache 2.0 headers on all source files (enforced by `./mvnw -Pci validate`)
 - **No `@SuppressWarnings`**: Fix the underlying issue instead
 
 ### Commit Messages

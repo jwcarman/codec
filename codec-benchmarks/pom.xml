@@ -37,6 +37,7 @@
         <!-- A tool, not a library: never published, never measured for coverage or quality. -->
         <maven.deploy.skip>true</maven.deploy.skip>
         <skipPublishing>true</skipPublishing>
+        <cyclonedx.skip>true</cyclonedx.skip>
         <maven.javadoc.skip>true</maven.javadoc.skip>
         <maven.source.skip>true</maven.source.skip>
         <gpg.skip>true</gpg.skip>
@@ -169,6 +170,12 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <configuration>
+                    <!-- oss-parent's lint without processing: JMH's annotation processor claims only
+                         its own annotations, and javac warns about every other one. -->
+                    <compilerArgs combine.self="override">
+                        <arg>-Xlint:all,-processing</arg>
+                        <arg>-Werror</arg>
+                    </compilerArgs>
                     <annotationProcessorPaths>
                         <path>
                             <groupId>org.openjdk.jmh</groupId>

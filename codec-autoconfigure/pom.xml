@@ -177,6 +177,30 @@
                         </path>
                     </annotationProcessorPaths>
                 </configuration>
+                <executions>
+                    <!-- javac's "processing" lint reports every annotation that no processor
+                         claims, and Spring Boot's processors read annotations without claiming
+                         them, so with them on the path that lint fires on every @Bean. It carries
+                         no defect and nothing in this module's code can change it, so it alone is
+                         off, for this module's main sources only; every other category is still
+                         an error. -->
+                    <execution>
+                        <id>default-compile</id>
+                        <configuration>
+                            <compilerArgs combine.self="override">
+                                <arg>-Xlint:all,-processing</arg>
+                                <arg>-Werror</arg>
+                            </compilerArgs>
+                        </configuration>
+                    </execution>
+                    <!-- The processors describe main classes only. -->
+                    <execution>
+                        <id>default-testCompile</id>
+                        <configuration>
+                            <proc>none</proc>
+                        </configuration>
+                    </execution>
+                </executions>
             </plugin>
         </plugins>
     </build>

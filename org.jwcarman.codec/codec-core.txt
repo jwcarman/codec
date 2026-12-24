@@ -7,10 +7,14 @@ classPath:
 - {name: org.jwcarman.codec.CodecExceptionsTest, hash: 2006111148, hierarchicalHash: 7792d3ac}
 - {name: org.jwcarman.codec.CodecExceptionsTest$Every_family, hash: 3493890645, hierarchicalHash: 147d35e01}
 - {name: org.jwcarman.codec.CodecExceptionsTest$Family, hash: 3615033087, hierarchicalHash: 14f0bdaab}
-- {name: org.jwcarman.codec.CodecFactory, hash: 2851528869, hierarchicalHash: a9f6e0a5}
-- {name: org.jwcarman.codec.CodecFactoryTest, hash: 933449802, hierarchicalHash: 37a3504a}
-- {name: org.jwcarman.codec.CodecFactoryTest$1, hash: 1148894293, hierarchicalHash: 7c1e0c9f}
-- {name: org.jwcarman.codec.CodecFactoryTest$1$1, hash: 2032608039, hierarchicalHash: bda1df7c}
+- {name: org.jwcarman.codec.CodecFactory, hash: 2054462915, hierarchicalHash: 7a749dc3}
+- {name: org.jwcarman.codec.CodecFactory$1, hash: 1058779053, hierarchicalHash: b9904d70}
+- {name: org.jwcarman.codec.CodecFactoryTest, hash: 2527322400, hierarchicalHash: 96a3e120}
+- {name: org.jwcarman.codec.CodecFactoryTest$1, hash: 1261091937, hierarchicalHash: e1ce9d81}
+- {name: org.jwcarman.codec.CodecFactoryTest$1$1, hash: 2179408691, hierarchicalHash: cd11df94}
+- {name: org.jwcarman.codec.CodecFactoryTest$2, hash: 3110207883, hierarchicalHash: 15005e2ab}
+- {name: org.jwcarman.codec.CodecFactoryTest$2$1, hash: 332575443, hierarchicalHash: cd34b45e}
+- {name: org.jwcarman.codec.CodecFactoryTest$Appending, hash: 1635977786, hierarchicalHash: f826eb5a}
 - {name: org.jwcarman.codec.CodecTest, hash: 1156400512, hierarchicalHash: 44ed4580}
 - {name: org.jwcarman.codec.CodecTest$1, hash: 1872560425, hierarchicalHash: b48a46a9}
 - {name: org.jwcarman.codec.CodecTest$2, hash: 2105857030, hierarchicalHash: c2721986}
@@ -35,7 +39,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.codec.CodecTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.CodecTest]/[nested-class:And_then]/[method:applies_transform_after_encoding()]
       killingTestClass: org.jwcarman.codec.CodecTest
-      coveringTestClasses: [org.jwcarman.codec.CodecTest]
+      coveringTestClasses: [org.jwcarman.codec.CodecFactoryTest, org.jwcarman.codec.CodecTest]
     - line: 111
       method: nullSafe
       methodDesc: ()Lorg/jwcarman/codec/Codec;
@@ -64,7 +68,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.codec.CodecTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.CodecTest]/[nested-class:And_then]/[method:applies_transform_after_encoding()]
       killingTestClass: org.jwcarman.codec.CodecTest
-      coveringTestClasses: [org.jwcarman.codec.CodecTest]
+      coveringTestClasses: [org.jwcarman.codec.CodecFactoryTest, org.jwcarman.codec.CodecTest]
     - line: 92
       method: decode
       methodDesc: ([B)Ljava/lang/Object;
@@ -73,7 +77,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.codec.CodecTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.CodecTest]/[nested-class:And_then]/[method:inverts_transform_before_decoding()]
       killingTestClass: org.jwcarman.codec.CodecTest
-      coveringTestClasses: [org.jwcarman.codec.CodecTest]
+      coveringTestClasses: [org.jwcarman.codec.CodecFactoryTest, org.jwcarman.codec.CodecTest]
   - name: org.jwcarman.codec.Codec$2
     mutants:
     - line: 114
@@ -154,12 +158,41 @@ files:
   classes:
   - name: org.jwcarman.codec.CodecFactory
     mutants:
-    - line: 40
+    - line: 41
       method: create
       methodDesc: (Ljava/lang/Class;)Lorg/jwcarman/codec/Codec;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
       indexes: [7]
       status: KILLED
       killingTest: org.jwcarman.codec.CodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.CodecFactoryTest]/[method:defaultCreateClassShouldDelegateToCreateTypeRef()]
+      killingTestClass: org.jwcarman.codec.CodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.CodecFactoryTest]
+    - line: 63
+      method: andThen
+      methodDesc: (Lorg/jwcarman/codec/Codec;)Lorg/jwcarman/codec/CodecFactory;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [19]
+      status: KILLED
+      killingTest: org.jwcarman.codec.CodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.CodecFactoryTest]/[method:andThenShouldLeaveTheOriginalFactoryAlone()]
+      killingTestClass: org.jwcarman.codec.CodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.CodecFactoryTest]
+  - name: org.jwcarman.codec.CodecFactory$1
+    mutants:
+    - line: 66
+      method: create
+      methodDesc: (Lorg/jwcarman/specular/TypeRef;)Lorg/jwcarman/codec/Codec;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.codec.CodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.CodecFactoryTest]/[method:andThenShouldApplyTransformsInOrderAndUnwindThemInReverse()]
+      killingTestClass: org.jwcarman.codec.CodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.CodecFactoryTest]
+    - line: 71
+      method: create
+      methodDesc: (Ljava/lang/Class;)Lorg/jwcarman/codec/Codec;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.codec.CodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.CodecFactoryTest]/[method:andThenShouldApplyTransformsInOrderAndUnwindThemInReverse()]
       killingTestClass: org.jwcarman.codec.CodecFactoryTest
       coveringTestClasses: [org.jwcarman.codec.CodecFactoryTest]

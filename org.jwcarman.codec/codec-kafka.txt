@@ -4,7 +4,8 @@ classPath:
 - {name: org.jwcarman.codec.Codec$2, hash: 3954443433, hierarchicalHash: 1313f340a}
 - {name: org.jwcarman.codec.Codec$3, hash: 2273792704, hierarchicalHash: cd128221}
 - {name: org.jwcarman.codec.CodecException, hash: 1088324764, hierarchicalHash: 40de849c}
-- {name: org.jwcarman.codec.CodecFactory, hash: 2851528869, hierarchicalHash: a9f6e0a5}
+- {name: org.jwcarman.codec.CodecFactory, hash: 2054462915, hierarchicalHash: 7a749dc3}
+- {name: org.jwcarman.codec.CodecFactory$1, hash: 1058779053, hierarchicalHash: b9904d70}
 - {name: org.jwcarman.codec.InvalidPayloadException, hash: 984322563, hierarchicalHash: 7b8a169f}
 - {name: org.jwcarman.codec.InvalidValueException, hash: 3593113482, hierarchicalHash: '117091426'}
 - {name: org.jwcarman.codec.TransientCodecException, hash: 1377079830, hierarchicalHash: 92f316b2}

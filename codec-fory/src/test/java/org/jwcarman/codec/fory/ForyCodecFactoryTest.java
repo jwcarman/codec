@@ -40,7 +40,7 @@ import org.junit.jupiter.api.Test;
 import org.jwcarman.codec.Codec;
 import org.jwcarman.codec.InvalidPayloadException;
 import org.jwcarman.codec.InvalidValueException;
-import org.jwcarman.codec.TypeRef;
+import org.jwcarman.specular.TypeRef;
 
 @DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
 class ForyCodecFactoryTest {
@@ -274,10 +274,16 @@ class ForyCodecFactoryTest {
     }
 
     @Test
-    void a_generic_array_type_is_rejected() {
+    void an_unregistered_class_inside_a_generic_array_is_rejected() {
+      TypeRef<List<Unregistered>[]> type = new TypeRef<>() {};
       assertThatIllegalArgumentException()
-          .isThrownBy(() -> factory.create(new TypeRef<List<String>[]>() {}))
-          .withMessageContaining("Unsupported type");
+          .isThrownBy(() -> factory.create(type))
+          .withMessageContaining(Unregistered.class.getName());
+    }
+
+    @Test
+    void a_generic_array_of_registered_classes_is_accepted() {
+      assertThat(factory.create(new TypeRef<List<Person>[]>() {})).isNotNull();
     }
 
     @Test

@@ -42,6 +42,10 @@
             <version>${project.version}</version>
         </dependency>
         <dependency>
+            <groupId>org.jwcarman</groupId>
+            <artifactId>specular</artifactId>
+        </dependency>
+        <dependency>
             <groupId>org.apache.fory</groupId>
             <artifactId>fory-core</artifactId>
             <version>${fory.version}</version>

@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Breaking changes
+- **`TypeRef` is now [Specular](https://jwcarman.org/specular/)'s.** `codec-core`
+  no longer has its own, and brings `org.jwcarman:specular` as its only
+  dependency. Migration is two find-and-replaces: `org.jwcarman.codec.TypeRef`
+  to `org.jwcarman.specular.TypeRef`, and `getType()` to `type()`. Every other
+  method codec's had is there under the same name. New with it: `TypeRef.of(Type)`
+  for a type only known at run time, and `where`, which builds a reference to a
+  generic class of your own with the compiler checking it
+- The Jackson modules write a value as the type its codec was created for, as
+  they always read it. A subclass of that type which Jackson has no type
+  information for is written without the fields it adds. They were already lost
+  on reading
+
+### Added
+- `codec-fory` accepts a generic array such as `List<String>[]`, and checks that the
+  classes inside it are registered
+
+### Fixed
+- **Polymorphic values inside a generic type could not be read back.**
+  `codec-jackson` and `codec-jackson2` wrote a `List<Shape>` without saying which
+  kind of `Shape` each element was, whatever `@JsonTypeInfo` said, so decoding
+  failed with `InvalidPayloadException`. A `Shape` on its own was not affected
+
 ## [0.10.0] - 2026-09-20
 
 ### Breaking changes

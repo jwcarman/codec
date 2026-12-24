@@ -29,13 +29,17 @@
 
     <artifactId>codec-core</artifactId>
     <name>Codec Core</name>
-    <description>SPI, TypeRef, and built-in codecs</description>
+    <description>The Codec and CodecFactory interfaces</description>
 
     <properties>
         <module.name>org.jwcarman.codec.core</module.name>
     </properties>
 
     <dependencies>
+        <dependency>
+            <groupId>org.jwcarman</groupId>
+            <artifactId>specular</artifactId>
+        </dependency>
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>

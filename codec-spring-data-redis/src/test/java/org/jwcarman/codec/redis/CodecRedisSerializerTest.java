@@ -30,7 +30,7 @@ import org.junit.jupiter.api.Test;
 import org.jwcarman.codec.Codec;
 import org.jwcarman.codec.CodecFactory;
 import org.jwcarman.codec.InvalidPayloadException;
-import org.jwcarman.codec.TypeRef;
+import org.jwcarman.specular.TypeRef;
 import org.springframework.data.redis.serializer.RedisSerializationContext.SerializationPair;
 
 @DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)

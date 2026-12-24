@@ -130,7 +130,7 @@ public class MyService {
 }
 ```
 
-For generic types, use `TypeRef`:
+For generic types, use `TypeRef`, from [Specular](https://jwcarman.org/specular/):
 
 ```java
 Codec<List<Person>> codec = codecFactory.create(new TypeRef<List<Person>>() {});
@@ -166,7 +166,7 @@ Codec<Person> codec = VersionedCodec.<Person>builder()
 
 | Module | What it is | Artifact |
 |--------|------------|----------|
-| Core | Core interfaces (`Codec`, `CodecFactory`, `TypeRef`) | `codec-core` |
+| Core | Core interfaces (`Codec`, `CodecFactory`) | `codec-core` |
 | Transforms | Byte transforms with no dependencies beyond `codec-core`: gzip, deflate, Base64, Base32, hex, checksum, text | `codec-transforms` |
 | Versioned | Format versioning: a version header that lets the storage strategy change | `codec-versioned` |
 | Jackson | Jackson 3.x JSON (`tools.jackson`) | `codec-jackson` |
@@ -217,9 +217,12 @@ public interface CodecFactory {
 
 ### `TypeRef<T>`
 
-A super type token that captures generic type information at runtime:
+A super type token that captures generic type information at runtime. It comes from
+[Specular](https://jwcarman.org/specular/), which `codec-core` brings with it:
 
 ```java
+import org.jwcarman.specular.TypeRef;
+
 // Simple types
 TypeRef<String> ref = TypeRef.of(String.class);
 
@@ -228,6 +231,9 @@ TypeRef<List<String>> ref = new TypeRef<>() {};
 
 // Nested generics
 TypeRef<Map<String, List<Integer>>> ref = new TypeRef<>() {};
+
+// A type only known at run time
+TypeRef<?> ref = TypeRef.of(field.getGenericType());
 ```
 
 `TypeRef` implements `equals()` and `hashCode()` based on the captured `Type`,

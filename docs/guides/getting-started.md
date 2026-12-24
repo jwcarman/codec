@@ -105,9 +105,12 @@ public class PersonStore {
 ## Generic types
 
 Java erases generics at runtime, so `create(List.class)` cannot know it holds
-`Person`. `TypeRef` captures the full type through an anonymous subclass:
+`Person`. `TypeRef`, from [Specular](https://jwcarman.org/specular/), captures the
+full type through an anonymous subclass:
 
 ```java
+import org.jwcarman.specular.TypeRef;
+
 Codec<List<Person>> codec = codecFactory.create(new TypeRef<List<Person>>() {});
 Codec<Map<String, Integer>> mapCodec =
     codecFactory.create(new TypeRef<Map<String, Integer>>() {});
@@ -127,26 +130,27 @@ reference you were given:
 ```
 
 `listOf`, `setOf`, `optionalOf` and `mapOf` cover the JDK collections and nest
-to any depth. For a generic class of your own, `parameterized` takes the class
-and one reference per type parameter; the compiler checks that the class you
-name is the one in the declared type, and the argument count is checked when
-the reference is built:
+to any depth. For a generic class of your own, capture it with the type variable
+still in it, and say what the variable stands for:
 
 ```java
 record Envelope<O>(String id, O payload) {}
 
 <O> Codec<Envelope<O>> envelopeCodec(TypeRef<O> element) {
-    return codecFactory.create(TypeRef.parameterized(Envelope.class, element));
+    return codecFactory.create(
+        new TypeRef<Envelope<O>>() {}
+            .where(new TypeParameter<>() {}, element)
+            .resolved());
 }
 ```
 
-A built reference equals the same type captured by an anonymous subclass, so a
-factory cache sees one type, not two. What the compiler cannot check is that the
-arguments match the declared type's own, in identity and order, or a declared
-type more specific than the class you name (`TypeRef<LinkedList<O>>` from
-`List.class`). Such a mismatch does not fail inside the codec: decode succeeds
-with a value of the built type, and the `ClassCastException` appears where that
-value is first used. Round-trip a `parameterized` reference once in a test.
+The compiler checks every step, and `resolved` fails if a variable is left over.
+A reference built this way equals the same type captured by an anonymous
+subclass, so a factory cache sees one type, not two.
+
+A type found by reflection works too: `TypeRef.of(field.getGenericType())`. Call
+`resolved()` on it if it might still have a type variable in it, because a codec
+cannot know what the variable stands for.
 
 ## Without Spring
 

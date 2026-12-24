@@ -18,6 +18,7 @@ package org.jwcarman.codec;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import org.junit.jupiter.api.Test;
+import org.jwcarman.specular.TypeRef;
 
 class CodecFactoryTest {
 
@@ -27,7 +28,7 @@ class CodecFactoryTest {
         new CodecFactory() {
           @Override
           public <T> Codec<T> create(TypeRef<T> typeRef) {
-            assertThat(typeRef.getType()).isEqualTo(String.class);
+            assertThat(typeRef.type()).isEqualTo(String.class);
             return new Codec<>() {
               @Override
               public byte[] encode(T value) {

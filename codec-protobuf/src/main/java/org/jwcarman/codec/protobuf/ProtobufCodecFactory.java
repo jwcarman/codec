@@ -21,7 +21,7 @@ import java.lang.reflect.Method;
 import java.lang.reflect.Type;
 import org.jwcarman.codec.Codec;
 import org.jwcarman.codec.CodecFactory;
-import org.jwcarman.codec.TypeRef;
+import org.jwcarman.specular.TypeRef;
 
 /**
  * Produces codecs for Protocol Buffers messages ({@link GeneratedMessage} subclasses), using each
@@ -36,7 +36,7 @@ public class ProtobufCodecFactory implements CodecFactory {
 
   @Override
   public <T> Codec<T> create(TypeRef<T> typeRef) {
-    Type type = typeRef.getType();
+    Type type = typeRef.type();
     if (!(type instanceof Class<?>)) {
       throw new IllegalArgumentException(
           "Protobuf codecs do not support parameterized types: " + type);

@@ -15,6 +15,7 @@
  */
 package org.jwcarman.codec.fory;
 
+import java.lang.reflect.GenericArrayType;
 import java.lang.reflect.Modifier;
 import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;
@@ -26,7 +27,7 @@ import org.apache.fory.ThreadSafeFory;
 import org.apache.fory.config.Language;
 import org.jwcarman.codec.Codec;
 import org.jwcarman.codec.CodecFactory;
-import org.jwcarman.codec.TypeRef;
+import org.jwcarman.specular.TypeRef;
 
 /**
  * A {@link CodecFactory} backed by <a href="https://fory.apache.org">Apache Fory</a>: fast binary
@@ -109,7 +110,7 @@ public class ForyCodecFactory implements CodecFactory {
   @Override
   public <T> Codec<T> create(TypeRef<T> typeRef) {
     Objects.requireNonNull(typeRef, "typeRef must not be null");
-    requireRegistered(typeRef.getType());
+    requireRegistered(typeRef.type());
     return new ForyCodec<>(fory, typeRef.rawClass());
   }
 
@@ -162,6 +163,8 @@ public class ForyCodecFactory implements CodecFactory {
       for (Type argument : parameterized.getActualTypeArguments()) {
         collectUnregistered(argument, unregistered);
       }
+    } else if (type instanceof GenericArrayType array) {
+      collectUnregistered(array.getGenericComponentType(), unregistered);
     }
   }
 }

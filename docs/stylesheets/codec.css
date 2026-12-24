@@ -1,8 +1,15 @@
 /*
- * codec-specific styles layered on the shared jwcarman theme: the hex tape on
- * the landing page (the project's name rendered as its bytes, swept once on
- * load by a write head). Rendered by javascripts/hex-tape.js.
+ * codec-specific styles layered on the shared jwcarman theme: the logo and the
+ * hex tape on the landing page (the project's name rendered as its bytes, swept
+ * once on load by a write head). The tape is rendered by javascripts/hex-tape.js.
  */
+
+/* ---------- The logo above the landing page title ---------- */
+
+.md-typeset .jw-hero__logo {
+  margin: 0 0 0.25rem;
+  line-height: 0;
+}
 
 /* ---------- The hex tape: the project's name as its bytes ---------- */
 

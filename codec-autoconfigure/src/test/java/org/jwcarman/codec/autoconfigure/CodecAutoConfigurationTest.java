@@ -59,22 +59,20 @@ class CodecAutoConfigurationTest {
 
     @Test
     void jackson_wins_when_all_backends_are_present() {
-      contextRunner.run(
-          context -> {
-            assertThat(context).hasSingleBean(CodecFactory.class);
-            assertThat(context).hasSingleBean(JacksonCodecFactory.class);
-          });
+      contextRunner.run(context -> {
+        assertThat(context).hasSingleBean(CodecFactory.class);
+        assertThat(context).hasSingleBean(JacksonCodecFactory.class);
+      });
     }
 
     @Test
     void jackson2_wins_when_jackson_is_absent() {
       contextRunner
           .withClassLoader(new FilteredClassLoader(ObjectMapper.class))
-          .run(
-              context -> {
-                assertThat(context).hasSingleBean(CodecFactory.class);
-                assertThat(context).hasSingleBean(Jackson2CodecFactory.class);
-              });
+          .run(context -> {
+            assertThat(context).hasSingleBean(CodecFactory.class);
+            assertThat(context).hasSingleBean(Jackson2CodecFactory.class);
+          });
     }
 
     @Test
@@ -83,11 +81,10 @@ class CodecAutoConfigurationTest {
           .withClassLoader(
               new FilteredClassLoader(
                   ObjectMapper.class, com.fasterxml.jackson.databind.ObjectMapper.class))
-          .run(
-              context -> {
-                assertThat(context).hasSingleBean(CodecFactory.class);
-                assertThat(context).hasSingleBean(GsonCodecFactory.class);
-              });
+          .run(context -> {
+            assertThat(context).hasSingleBean(CodecFactory.class);
+            assertThat(context).hasSingleBean(GsonCodecFactory.class);
+          });
     }
 
     @Test
@@ -98,11 +95,10 @@ class CodecAutoConfigurationTest {
                   ObjectMapper.class,
                   com.fasterxml.jackson.databind.ObjectMapper.class,
                   com.google.gson.Gson.class))
-          .run(
-              context -> {
-                assertThat(context).hasSingleBean(CodecFactory.class);
-                assertThat(context).hasSingleBean(JsonbCodecFactory.class);
-              });
+          .run(context -> {
+            assertThat(context).hasSingleBean(CodecFactory.class);
+            assertThat(context).hasSingleBean(JsonbCodecFactory.class);
+          });
     }
 
     @Test
@@ -114,11 +110,10 @@ class CodecAutoConfigurationTest {
                   com.fasterxml.jackson.databind.ObjectMapper.class,
                   com.google.gson.Gson.class,
                   jakarta.json.bind.Jsonb.class))
-          .run(
-              context -> {
-                assertThat(context).hasSingleBean(CodecFactory.class);
-                assertThat(context).hasSingleBean(ProtobufCodecFactory.class);
-              });
+          .run(context -> {
+            assertThat(context).hasSingleBean(CodecFactory.class);
+            assertThat(context).hasSingleBean(ProtobufCodecFactory.class);
+          });
     }
 
     @Test
@@ -142,20 +137,18 @@ class CodecAutoConfigurationTest {
     void an_explicit_thread_safe_fory_bean_wins_over_every_classpath_backend() {
       contextRunner
           .withUserConfiguration(ForyBeanConfig.class)
-          .run(
-              context -> {
-                assertThat(context).hasSingleBean(CodecFactory.class);
-                assertThat(context).hasSingleBean(ForyCodecFactory.class);
-              });
+          .run(context -> {
+            assertThat(context).hasSingleBean(CodecFactory.class);
+            assertThat(context).hasSingleBean(ForyCodecFactory.class);
+          });
     }
 
     @Test
     void fory_on_the_classpath_without_a_bean_changes_nothing() {
-      contextRunner.run(
-          context -> {
-            assertThat(context).hasSingleBean(CodecFactory.class);
-            assertThat(context).doesNotHaveBean(ForyCodecFactory.class);
-          });
+      contextRunner.run(context -> {
+        assertThat(context).hasSingleBean(CodecFactory.class);
+        assertThat(context).doesNotHaveBean(ForyCodecFactory.class);
+      });
     }
   }
 
@@ -178,14 +171,13 @@ class CodecAutoConfigurationTest {
     void user_defined_codec_factory_wins_over_every_backend() {
       contextRunner
           .withUserConfiguration(CustomCodecFactoryConfig.class)
-          .run(
-              context -> {
-                assertThat(context).hasSingleBean(CodecFactory.class);
-                assertThat(context).doesNotHaveBean(JacksonCodecFactory.class);
-                assertThat(context).doesNotHaveBean(Jackson2CodecFactory.class);
-                assertThat(context).doesNotHaveBean(GsonCodecFactory.class);
-                assertThat(context).doesNotHaveBean(ProtobufCodecFactory.class);
-              });
+          .run(context -> {
+            assertThat(context).hasSingleBean(CodecFactory.class);
+            assertThat(context).doesNotHaveBean(JacksonCodecFactory.class);
+            assertThat(context).doesNotHaveBean(Jackson2CodecFactory.class);
+            assertThat(context).doesNotHaveBean(GsonCodecFactory.class);
+            assertThat(context).doesNotHaveBean(ProtobufCodecFactory.class);
+          });
     }
   }
 
@@ -196,16 +188,15 @@ class CodecAutoConfigurationTest {
     void jackson_uses_the_object_mapper_bean_when_one_exists() {
       contextRunner
           .withUserConfiguration(CustomObjectMapperConfig.class)
-          .run(
-              context -> {
-                assertThat(context).hasSingleBean(JacksonCodecFactory.class);
-                byte[] encoded =
-                    context
-                        .getBean(JacksonCodecFactory.class)
-                        .create(new TypeRef<Map<String, Integer>>() {})
-                        .encode(Map.of("a", 1));
-                assertThat(new String(encoded, StandardCharsets.UTF_8)).contains("\n");
-              });
+          .run(context -> {
+            assertThat(context).hasSingleBean(JacksonCodecFactory.class);
+            byte[] encoded =
+                context
+                    .getBean(JacksonCodecFactory.class)
+                    .create(new TypeRef<Map<String, Integer>>() {})
+                    .encode(Map.of("a", 1));
+            assertThat(new String(encoded, StandardCharsets.UTF_8)).contains("\n");
+          });
     }
   }
 

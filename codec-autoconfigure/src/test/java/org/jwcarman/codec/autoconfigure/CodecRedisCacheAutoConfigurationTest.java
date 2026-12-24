@@ -74,27 +74,24 @@ class CodecRedisCacheAutoConfigurationTest {
     void backs_off_without_a_codec_factory() {
       new ApplicationContextRunner()
           .withConfiguration(AutoConfigurations.of(CodecRedisCacheAutoConfiguration.class))
-          .run(
-              context ->
-                  assertThat(context).doesNotHaveBean(RedisCacheManagerBuilderCustomizer.class));
+          .run(context ->
+              assertThat(context).doesNotHaveBean(RedisCacheManagerBuilderCustomizer.class));
     }
 
     @Test
     void backs_off_when_spring_data_redis_is_absent() {
       contextRunner
           .withClassLoader(new FilteredClassLoader(RedisCacheConfiguration.class))
-          .run(
-              context ->
-                  assertThat(context).doesNotHaveBean(RedisCacheManagerBuilderCustomizer.class));
+          .run(context ->
+              assertThat(context).doesNotHaveBean(RedisCacheManagerBuilderCustomizer.class));
     }
 
     @Test
     void backs_off_when_disabled() {
       contextRunner
           .withPropertyValues("codec.redis.cache.enabled=false")
-          .run(
-              context ->
-                  assertThat(context).doesNotHaveBean(RedisCacheManagerBuilderCustomizer.class));
+          .run(context ->
+              assertThat(context).doesNotHaveBean(RedisCacheManagerBuilderCustomizer.class));
     }
   }
 
@@ -108,15 +105,13 @@ class CodecRedisCacheAutoConfigurationTest {
               "codec.redis.cache.enabled=true",
               "codec.redis.cache.default-type=java.lang.Object",
               "codec.redis.cache.caches.people=" + Person.class.getName())
-          .run(
-              context -> {
-                CodecRedisCacheProperties properties =
-                    context.getBean(CodecRedisCacheProperties.class);
+          .run(context -> {
+            CodecRedisCacheProperties properties = context.getBean(CodecRedisCacheProperties.class);
 
-                assertThat(properties.isEnabled()).isTrue();
-                assertThat(properties.getDefaultType()).isEqualTo("java.lang.Object");
-                assertThat(properties.getCaches()).containsEntry("people", Person.class.getName());
-              });
+            assertThat(properties.isEnabled()).isTrue();
+            assertThat(properties.getDefaultType()).isEqualTo("java.lang.Object");
+            assertThat(properties.getCaches()).containsEntry("people", Person.class.getName());
+          });
     }
   }
 
@@ -127,72 +122,68 @@ class CodecRedisCacheAutoConfigurationTest {
     void a_listed_cache_serializes_values_through_the_factory_and_keeps_the_other_defaults() {
       contextRunner
           .withPropertyValues("codec.redis.cache.caches.people=" + Person.class.getName())
-          .run(
-              context -> {
-                RedisCacheManagerBuilder builder =
-                    customized(context.getBean(RedisCacheManagerBuilderCustomizer.class));
-                CodecFactory factory = context.getBean(CodecFactory.class);
-                Person alice = new Person("Alice", 30);
+          .run(context -> {
+            RedisCacheManagerBuilder builder =
+                customized(context.getBean(RedisCacheManagerBuilderCustomizer.class));
+            CodecFactory factory = context.getBean(CodecFactory.class);
+            Person alice = new Person("Alice", 30);
 
-                RedisCacheConfiguration people =
-                    builder.getCacheConfigurationFor("people").orElseThrow();
-                SerializationPair<Object> values = people.getValueSerializationPair();
-                assertThat(bytes(values.write(alice)))
-                    .isEqualTo(factory.create(Person.class).encode(alice));
-                assertThat(values.read(ByteBuffer.wrap(factory.create(Person.class).encode(alice))))
-                    .isEqualTo(alice);
-                assertThat(people.getTtlFunction().getTimeToLive("k", null))
-                    .isEqualTo(Duration.ofMinutes(7));
-              });
+            RedisCacheConfiguration people =
+                builder.getCacheConfigurationFor("people").orElseThrow();
+            SerializationPair<Object> values = people.getValueSerializationPair();
+            assertThat(bytes(values.write(alice)))
+                .isEqualTo(factory.create(Person.class).encode(alice));
+            assertThat(values.read(ByteBuffer.wrap(factory.create(Person.class).encode(alice))))
+                .isEqualTo(alice);
+            assertThat(people.getTtlFunction().getTimeToLive("k", null))
+                .isEqualTo(Duration.ofMinutes(7));
+          });
     }
 
     @Test
     void unlisted_caches_keep_the_default_serializer_unless_a_default_type_is_set() {
       contextRunner
           .withPropertyValues("codec.redis.cache.caches.people=" + Person.class.getName())
-          .run(
-              context -> {
-                RedisCacheManagerBuilder builder =
-                    customized(context.getBean(RedisCacheManagerBuilderCustomizer.class));
+          .run(context -> {
+            RedisCacheManagerBuilder builder =
+                customized(context.getBean(RedisCacheManagerBuilderCustomizer.class));
 
-                assertThat(builder.getCacheConfigurationFor("orders")).isEmpty();
-                assertThat(bytes(builder.cacheDefaults().getValueSerializationPair().write("x")))
-                    .isNotEqualTo("\"x\"".getBytes());
-              });
+            assertThat(builder.getCacheConfigurationFor("orders")).isEmpty();
+            assertThat(bytes(builder.cacheDefaults().getValueSerializationPair().write("x")))
+                .isNotEqualTo("\"x\"".getBytes());
+          });
     }
 
     @Test
     void a_default_type_serializes_every_cache_through_the_factory() {
       contextRunner
           .withPropertyValues("codec.redis.cache.default-type=" + Person.class.getName())
-          .run(
-              context -> {
-                RedisCacheManagerBuilder builder =
-                    customized(context.getBean(RedisCacheManagerBuilderCustomizer.class));
-                CodecFactory factory = context.getBean(CodecFactory.class);
-                Person alice = new Person("Alice", 30);
+          .run(context -> {
+            RedisCacheManagerBuilder builder =
+                customized(context.getBean(RedisCacheManagerBuilderCustomizer.class));
+            CodecFactory factory = context.getBean(CodecFactory.class);
+            Person alice = new Person("Alice", 30);
 
-                assertThat(bytes(builder.cacheDefaults().getValueSerializationPair().write(alice)))
-                    .isEqualTo(factory.create(Person.class).encode(alice));
-                assertThat(builder.cacheDefaults().getTtlFunction().getTimeToLive("k", null))
-                    .isEqualTo(Duration.ofMinutes(7));
-              });
+            assertThat(bytes(builder.cacheDefaults().getValueSerializationPair().write(alice)))
+                .isEqualTo(factory.create(Person.class).encode(alice));
+            assertThat(builder.cacheDefaults().getTtlFunction().getTimeToLive("k", null))
+                .isEqualTo(Duration.ofMinutes(7));
+          });
     }
 
     @Test
     void an_unknown_value_type_fails_with_the_property_named() {
       contextRunner
           .withPropertyValues("codec.redis.cache.caches.people=com.example.Missing")
-          .run(
-              context -> {
-                RedisCacheManagerBuilderCustomizer customizer =
-                    context.getBean(RedisCacheManagerBuilderCustomizer.class);
+          .run(context -> {
+            RedisCacheManagerBuilderCustomizer customizer =
+                context.getBean(RedisCacheManagerBuilderCustomizer.class);
 
-                assertThatIllegalStateException()
-                    .isThrownBy(() -> customized(customizer))
-                    .withMessageContaining("codec.redis.cache")
-                    .withMessageContaining("com.example.Missing");
-              });
+            assertThatIllegalStateException()
+                .isThrownBy(() -> customized(customizer))
+                .withMessageContaining("codec.redis.cache")
+                .withMessageContaining("com.example.Missing");
+          });
     }
   }
 }

@@ -384,13 +384,11 @@ class ForyCodecFactoryTest {
       try (ExecutorService pool = Executors.newFixedThreadPool(8)) {
         List<Future<Boolean>> results =
             IntStream.range(0, 200)
-                .mapToObj(
-                    i ->
-                        pool.submit(
-                            () -> {
-                              Person p = new Person("p" + i, i, i % 2 == 0);
-                              return codec.decode(codec.encode(p)).equals(p);
-                            }))
+                .mapToObj(i ->
+                    pool.submit(() -> {
+                      Person p = new Person("p" + i, i, i % 2 == 0);
+                      return codec.decode(codec.encode(p)).equals(p);
+                    }))
                 .toList();
         for (Future<Boolean> result : results) {
           assertThat(result.get()).isTrue();

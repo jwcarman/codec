@@ -129,23 +129,21 @@ class GsonCodecFactoryTest {
     try (ExecutorService executor = Executors.newFixedThreadPool(threadCount)) {
       for (int t = 0; t < threadCount; t++) {
         int threadIndex = t;
-        executor.submit(
-            () -> {
-              try {
-                for (int i = 0; i < iterationsPerThread; i++) {
-                  Person original =
-                      new Person(
-                          "Thread-" + threadIndex + "-" + i, threadIndex * 100 + i, i % 2 == 0);
-                  byte[] encoded = codec.encode(original);
-                  Person decoded = codec.decode(encoded);
-                  assertThat(decoded).isEqualTo(original);
-                }
-              } catch (Throwable e) {
-                errors.add(e);
-              } finally {
-                latch.countDown();
-              }
-            });
+        executor.submit(() -> {
+          try {
+            for (int i = 0; i < iterationsPerThread; i++) {
+              Person original =
+                  new Person("Thread-" + threadIndex + "-" + i, threadIndex * 100 + i, i % 2 == 0);
+              byte[] encoded = codec.encode(original);
+              Person decoded = codec.decode(encoded);
+              assertThat(decoded).isEqualTo(original);
+            }
+          } catch (Throwable e) {
+            errors.add(e);
+          } finally {
+            latch.countDown();
+          }
+        });
       }
       latch.await();
     }

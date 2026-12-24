@@ -118,18 +118,17 @@ public final class JceDataKeyProvider implements DataKeyProvider {
     if (!this.keks.containsKey(currentKeyId)) {
       throw new IllegalArgumentException("currentKeyId is not in the KEK map: " + currentKeyId);
     }
-    this.keks.forEach(
-        (id, key) -> {
-          if (!AES.equals(key.getAlgorithm())) {
-            throw new IllegalArgumentException(
-                "KEK " + id + " is not an AES key: algorithm is " + key.getAlgorithm());
-          }
-          byte[] encoded = key.getEncoded();
-          if (encoded != null && encoded.length != DEK_LENGTH_BYTES) {
-            throw new IllegalArgumentException(
-                "KEK " + id + " is not AES-256: encoded length is " + encoded.length + " bytes");
-          }
-        });
+    this.keks.forEach((id, key) -> {
+      if (!AES.equals(key.getAlgorithm())) {
+        throw new IllegalArgumentException(
+            "KEK " + id + " is not an AES key: algorithm is " + key.getAlgorithm());
+      }
+      byte[] encoded = key.getEncoded();
+      if (encoded != null && encoded.length != DEK_LENGTH_BYTES) {
+        throw new IllegalArgumentException(
+            "KEK " + id + " is not AES-256: encoded length is " + encoded.length + " bytes");
+      }
+    });
     this.currentKeyId = currentKeyId;
     this.provider = provider;
     try {

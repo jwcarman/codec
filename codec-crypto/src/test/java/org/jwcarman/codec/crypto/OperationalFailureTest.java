@@ -314,10 +314,9 @@ class OperationalFailureTest {
       byte[] envelope = writer.encode(PLAINTEXT);
       EnvelopeCodec reader =
           EnvelopeCodec.builder(providerOf(aes256()))
-              .allowedKeyIds(
-                  keyId -> {
-                    throw new IllegalStateException("policy service down");
-                  })
+              .allowedKeyIds(keyId -> {
+                throw new IllegalStateException("policy service down");
+              })
               .build();
 
       assertThatExceptionOfType(KeyAccessException.class)

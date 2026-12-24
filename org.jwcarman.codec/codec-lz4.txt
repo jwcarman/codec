@@ -1,0 +1,109 @@
+classPath:
+- {name: org.jwcarman.codec.Codec, hash: 1166749537, hierarchicalHash: 458b2f61}
+- {name: org.jwcarman.codec.Codec$1, hash: 3063159247, hierarchicalHash: fc1f4930}
+- {name: org.jwcarman.codec.Codec$2, hash: 3954443433, hierarchicalHash: 1313f340a}
+- {name: org.jwcarman.codec.Codec$3, hash: 2273792704, hierarchicalHash: cd128221}
+- {name: org.jwcarman.codec.CodecException, hash: 1088324764, hierarchicalHash: 40de849c}
+- {name: org.jwcarman.codec.CodecFactory, hash: 2851528869, hierarchicalHash: a9f6e0a5}
+- {name: org.jwcarman.codec.InvalidPayloadException, hash: 984322563, hierarchicalHash: 7b8a169f}
+- {name: org.jwcarman.codec.InvalidValueException, hash: 3593113482, hierarchicalHash: '117091426'}
+- {name: org.jwcarman.codec.TransientCodecException, hash: 1377079830, hierarchicalHash: 92f316b2}
+- {name: org.jwcarman.codec.UnsupportedFormatException, hash: 2737477267, hierarchicalHash: e4091b2f}
+- {name: org.jwcarman.codec.lz4.Lz4Codec, hash: 3797724690, hierarchicalHash: '163672619'}
+- {name: org.jwcarman.codec.lz4.Lz4Codec$FrameDescriptorSafeInputStream, hash: 2068909055,
+  hierarchicalHash: 15dadba11}
+- {name: org.jwcarman.codec.lz4.Lz4CodecTest, hash: 1852614206, hierarchicalHash: 6e6ca63e}
+- {name: org.jwcarman.codec.lz4.Lz4CodecTest$An_lz4_java_that_throws_a_runtime_exception,
+  hash: 3370079631, hierarchicalHash: 1374bfbcd}
+- {name: org.jwcarman.codec.lz4.Lz4CodecTest$Composed_with_and_then, hash: 2521237506,
+  hierarchicalHash: 104b3ae40}
+- {name: org.jwcarman.codec.lz4.Lz4CodecTest$Decode, hash: 1092862240, hierarchicalHash: af90675e}
+- {name: org.jwcarman.codec.lz4.Lz4CodecTest$Decoded_size_cap, hash: 158527678, hierarchicalHash: 77df96fc}
+- {name: org.jwcarman.codec.lz4.Lz4CodecTest$Encode, hash: 92297555, hierarchicalHash: 73ecff91}
+- {name: org.jwcarman.codec.lz4.Lz4CodecTest$The_frame_descriptor_guard, hash: 3853411193,
+  hierarchicalHash: 1541b09b7}
+- {name: org.jwcarman.codec.lz4.Lz4CodecTest$ThrowingInputStream, hash: 1285794009,
+  hierarchicalHash: bb104f17}
+- {name: org.jwcarman.codec.lz4.package-info, hash: 4223934862, hierarchicalHash: fbc4218e}
+- {name: org.jwcarman.codec.package-info, hash: 1421287489, hierarchicalHash: 54b72041}
+- {name: org.jwcarman.codec.transform.checksum.ChecksumCodec, hash: 3844913561, hierarchicalHash: e52cb999}
+- {name: org.jwcarman.codec.transform.checksum.package-info, hash: 819865569, hierarchicalHash: 30de27e1}
+- {name: org.jwcarman.codec.transform.compress.CompressionStreamCodec, hash: 2164946951,
+  hierarchicalHash: 810a7807}
+- {name: org.jwcarman.codec.transform.compress.DeflateCodec, hash: 355916683, hierarchicalHash: '96415392'}
+- {name: org.jwcarman.codec.transform.compress.DeflateCodec$LeveledDeflaterOutputStream,
+  hash: 37736811, hierarchicalHash: 1776acf6}
+- {name: org.jwcarman.codec.transform.compress.GzipCodec, hash: 4234078703, hierarchicalHash: 17d6961f6}
+- {name: org.jwcarman.codec.transform.compress.package-info, hash: 982067194, hierarchicalHash: 3a8927fa}
+- {name: org.jwcarman.codec.transform.encoding.Base32Codec, hash: 3613691175, hierarchicalHash: d7648d27}
+- {name: org.jwcarman.codec.transform.encoding.Base64Codec, hash: 1033699877, hierarchicalHash: 3d9d0225}
+- {name: org.jwcarman.codec.transform.encoding.HexCodec, hash: 2787302760, hierarchicalHash: a622dd68}
+- {name: org.jwcarman.codec.transform.encoding.package-info, hash: 748562389, hierarchicalHash: 2c9e27d5}
+- {name: org.jwcarman.codec.transform.text.StringCodec, hash: 3840942691, hierarchicalHash: e4f02263}
+- {name: org.jwcarman.codec.transform.text.package-info, hash: 1480795727, hierarchicalHash: 5843264f}
+files:
+- name: Lz4Codec.java
+  classes:
+  - name: org.jwcarman.codec.lz4.Lz4Codec
+    mutants:
+    - line: 86
+      method: highCompression
+      methodDesc: ()Lorg/jwcarman/codec/lz4/Lz4Codec;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.codec.lz4.Lz4CodecTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.lz4.Lz4CodecTest]/[nested-class:Encode]/[method:high_compression_compresses_at_least_as_well()]
+      killingTestClass: org.jwcarman.codec.lz4.Lz4CodecTest
+      coveringTestClasses: [org.jwcarman.codec.lz4.Lz4CodecTest]
+    - line: 97
+      method: highCompression
+      methodDesc: (J)Lorg/jwcarman/codec/lz4/Lz4Codec;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [9]
+      status: KILLED
+      killingTest: org.jwcarman.codec.lz4.Lz4CodecTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.lz4.Lz4CodecTest]/[nested-class:Encode]/[method:high_compression_compresses_at_least_as_well()]
+      killingTestClass: org.jwcarman.codec.lz4.Lz4CodecTest
+      coveringTestClasses: [org.jwcarman.codec.lz4.Lz4CodecTest]
+    - line: 102
+      method: compressing
+      methodDesc: (Ljava/io/OutputStream;)Ljava/io/OutputStream;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [27]
+      status: KILLED
+      killingTest: org.jwcarman.codec.lz4.Lz4CodecTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.lz4.Lz4CodecTest]/[nested-class:Encode]/[method:produces_an_lz4_frame()]
+      killingTestClass: org.jwcarman.codec.lz4.Lz4CodecTest
+      coveringTestClasses: [org.jwcarman.codec.lz4.Lz4CodecTest]
+    - line: 114
+      method: decompressing
+      methodDesc: (Ljava/io/InputStream;)Ljava/io/InputStream;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.codec.lz4.Lz4CodecTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.lz4.Lz4CodecTest]/[nested-class:The_frame_descriptor_guard]/[method:single_byte_read_on_a_corrupt_frame_descriptor_is_an_io_exception()]
+      killingTestClass: org.jwcarman.codec.lz4.Lz4CodecTest
+      coveringTestClasses: [org.jwcarman.codec.lz4.Lz4CodecTest]
+  - name: org.jwcarman.codec.lz4.Lz4Codec$FrameDescriptorSafeInputStream
+    mutants:
+    - line: 135
+      method: read
+      methodDesc: ()I
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.codec.lz4.Lz4CodecTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.lz4.Lz4CodecTest]/[nested-class:The_frame_descriptor_guard]/[method:skip_advances_past_decompressed_bytes_for_a_later_single_byte_read()]
+      killingTestClass: org.jwcarman.codec.lz4.Lz4CodecTest
+      coveringTestClasses: [org.jwcarman.codec.lz4.Lz4CodecTest]
+    - line: 144
+      method: read
+      methodDesc: ([BII)I
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator
+      indexes: [10]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.codec.lz4.Lz4CodecTest]
+    - line: 153
+      method: skip
+      methodDesc: (J)J
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator
+      indexes: [8]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.codec.lz4.Lz4CodecTest]

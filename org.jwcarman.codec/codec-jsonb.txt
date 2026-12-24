@@ -1,0 +1,78 @@
+classPath:
+- {name: org.jwcarman.codec.Codec, hash: 1166749537, hierarchicalHash: 458b2f61}
+- {name: org.jwcarman.codec.Codec$1, hash: 3063159247, hierarchicalHash: fc1f4930}
+- {name: org.jwcarman.codec.Codec$2, hash: 3954443433, hierarchicalHash: 1313f340a}
+- {name: org.jwcarman.codec.Codec$3, hash: 2273792704, hierarchicalHash: cd128221}
+- {name: org.jwcarman.codec.CodecException, hash: 1088324764, hierarchicalHash: 40de849c}
+- {name: org.jwcarman.codec.CodecFactory, hash: 2851528869, hierarchicalHash: a9f6e0a5}
+- {name: org.jwcarman.codec.InvalidPayloadException, hash: 984322563, hierarchicalHash: 7b8a169f}
+- {name: org.jwcarman.codec.InvalidValueException, hash: 3593113482, hierarchicalHash: '117091426'}
+- {name: org.jwcarman.codec.TransientCodecException, hash: 1377079830, hierarchicalHash: 92f316b2}
+- {name: org.jwcarman.codec.UnsupportedFormatException, hash: 2737477267, hierarchicalHash: e4091b2f}
+- {name: org.jwcarman.codec.jsonb.JsonbCodec, hash: 2991383352, hierarchicalHash: b24ce338}
+- {name: org.jwcarman.codec.jsonb.JsonbCodecFactory, hash: 2806338481, hierarchicalHash: a74553b1}
+- {name: org.jwcarman.codec.jsonb.JsonbCodecFactoryTest, hash: 1933145378, hierarchicalHash: '73397522'}
+- {name: org.jwcarman.codec.jsonb.JsonbCodecFactoryTest$Envelope, hash: 2572019235,
+  hierarchicalHash: 10c875b45}
+- {name: org.jwcarman.codec.jsonb.JsonbCodecFactoryTest$Failures, hash: 3779936059,
+  hierarchicalHash: 15486b45d}
+- {name: org.jwcarman.codec.jsonb.JsonbCodecFactoryTest$Failures$JsonExceptionJsonb,
+  hash: 3541499102, hierarchicalHash: 1b4643c19}
+- {name: org.jwcarman.codec.jsonb.JsonbCodecFactoryTest$Failures$ThrowingGetter, hash: 880067390,
+  hierarchicalHash: 115c20279}
+- {name: org.jwcarman.codec.jsonb.JsonbCodecFactoryTest$Output, hash: 3632618918, hierarchicalHash: 14bbed2c8}
+- {name: org.jwcarman.codec.jsonb.JsonbCodecFactoryTest$Person, hash: 998612458, hierarchicalHash: aebf130c}
+- {name: org.jwcarman.codec.jsonb.JsonbCodecFactoryTest$Renamed, hash: 329824642, hierarchicalHash: 86e22ea4}
+- {name: org.jwcarman.codec.jsonb.JsonbCodecFactoryTest$Round_tripping, hash: 3442883717,
+  hierarchicalHash: 1406fb1a7}
+- {name: org.jwcarman.codec.jsonb.JsonbCodecFactoryTest$Round_tripping$1, hash: 1475301910,
+  hierarchicalHash: 1c33ede0e}
+- {name: org.jwcarman.codec.jsonb.JsonbCodecFactoryTest$Round_tripping$2, hash: 3366533231,
+  hierarchicalHash: 233f8c467}
+- {name: org.jwcarman.codec.jsonb.package-info, hash: 1948525202, hierarchicalHash: '74242292'}
+- {name: org.jwcarman.codec.package-info, hash: 1421287489, hierarchicalHash: 54b72041}
+files:
+- name: JsonbCodec.java
+  classes:
+  - name: org.jwcarman.codec.jsonb.JsonbCodec
+    mutants:
+    - line: 46
+      method: encode
+      methodDesc: (Ljava/lang/Object;)[B
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [15]
+      status: KILLED
+      killingTest: org.jwcarman.codec.jsonb.JsonbCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.jsonb.JsonbCodecFactoryTest]/[nested-class:Round_tripping]/[method:round_trips_a_record()]
+      killingTestClass: org.jwcarman.codec.jsonb.JsonbCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.jsonb.JsonbCodecFactoryTest]
+    - line: 52
+      method: encode
+      methodDesc: (Ljava/lang/Object;)[B
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [36]
+      status: KILLED
+      killingTest: org.jwcarman.codec.jsonb.JsonbCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.jsonb.JsonbCodecFactoryTest]/[nested-class:Round_tripping]/[method:round_trips_a_record()]
+      killingTestClass: org.jwcarman.codec.jsonb.JsonbCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.jsonb.JsonbCodecFactoryTest]
+    - line: 58
+      method: decode
+      methodDesc: ([B)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [13]
+      status: KILLED
+      killingTest: org.jwcarman.codec.jsonb.JsonbCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.jsonb.JsonbCodecFactoryTest]/[nested-class:Round_tripping]/[method:round_trips_a_record()]
+      killingTestClass: org.jwcarman.codec.jsonb.JsonbCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.jsonb.JsonbCodecFactoryTest]
+- name: JsonbCodecFactory.java
+  classes:
+  - name: org.jwcarman.codec.jsonb.JsonbCodecFactory
+    mutants:
+    - line: 55
+      method: create
+      methodDesc: (Lorg/jwcarman/specular/TypeRef;)Lorg/jwcarman/codec/Codec;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [16]
+      status: KILLED
+      killingTest: org.jwcarman.codec.jsonb.JsonbCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.jsonb.JsonbCodecFactoryTest]/[nested-class:Round_tripping]/[method:round_trips_a_record()]
+      killingTestClass: org.jwcarman.codec.jsonb.JsonbCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.jsonb.JsonbCodecFactoryTest]

@@ -1,0 +1,98 @@
+classPath:
+- {name: org.jwcarman.codec.Codec, hash: 1166749537, hierarchicalHash: 458b2f61}
+- {name: org.jwcarman.codec.Codec$1, hash: 3063159247, hierarchicalHash: fc1f4930}
+- {name: org.jwcarman.codec.Codec$2, hash: 3954443433, hierarchicalHash: 1313f340a}
+- {name: org.jwcarman.codec.Codec$3, hash: 2273792704, hierarchicalHash: cd128221}
+- {name: org.jwcarman.codec.CodecException, hash: 1088324764, hierarchicalHash: 40de849c}
+- {name: org.jwcarman.codec.CodecFactory, hash: 2851528869, hierarchicalHash: a9f6e0a5}
+- {name: org.jwcarman.codec.InvalidPayloadException, hash: 984322563, hierarchicalHash: 7b8a169f}
+- {name: org.jwcarman.codec.InvalidValueException, hash: 3593113482, hierarchicalHash: '117091426'}
+- {name: org.jwcarman.codec.TransientCodecException, hash: 1377079830, hierarchicalHash: 92f316b2}
+- {name: org.jwcarman.codec.UnsupportedFormatException, hash: 2737477267, hierarchicalHash: e4091b2f}
+- {name: org.jwcarman.codec.jackson2.Jackson2Codec, hash: 882772280, hierarchicalHash: '349e0938'}
+- {name: org.jwcarman.codec.jackson2.Jackson2CodecFactory, hash: 3747736404, hierarchicalHash: df61eb54}
+- {name: org.jwcarman.codec.jackson2.Jackson2CodecFactoryTest, hash: 2420175427, hierarchicalHash: 9040f243}
+- {name: org.jwcarman.codec.jackson2.Jackson2CodecFactoryTest$Argument_validation, hash: 3907264802,
+  hierarchicalHash: '179251365'}
+- {name: org.jwcarman.codec.jackson2.Jackson2CodecFactoryTest$Box, hash: 3688810398,
+  hierarchicalHash: 16c1fb9e1}
+- {name: org.jwcarman.codec.jackson2.Jackson2CodecFactoryTest$Circle, hash: 1361551318,
+  hierarchicalHash: e1689219}
+- {name: org.jwcarman.codec.jackson2.Jackson2CodecFactoryTest$Decoding_invalid_input,
+  hash: 2919887539, hierarchicalHash: 13e4ae4f6}
+- {name: org.jwcarman.codec.jackson2.Jackson2CodecFactoryTest$Encoding_unsupported_values,
+  hash: 874364271, hierarchicalHash: c45eafb2}
+- {name: org.jwcarman.codec.jackson2.Jackson2CodecFactoryTest$Person, hash: 1807788801,
+  hierarchicalHash: fc019d44}
+- {name: org.jwcarman.codec.jackson2.Jackson2CodecFactoryTest$Round_tripping, hash: 2362753335,
+  hierarchicalHash: 11d15b37a}
+- {name: org.jwcarman.codec.jackson2.Jackson2CodecFactoryTest$Round_tripping$1, hash: 4283260802,
+  hierarchicalHash: 22a3b702c}
+- {name: org.jwcarman.codec.jackson2.Jackson2CodecFactoryTest$Round_tripping$2, hash: 2764913490,
+  hierarchicalHash: 1cfbb4bfc}
+- {name: org.jwcarman.codec.jackson2.Jackson2CodecFactoryTest$Round_tripping$3, hash: 3659346271,
+  hierarchicalHash: 2050b4209}
+- {name: org.jwcarman.codec.jackson2.Jackson2CodecFactoryTest$Sealed_types_inside_a_generic_type,
+  hash: 683121334, hierarchicalHash: b8f88cf9}
+- {name: org.jwcarman.codec.jackson2.Jackson2CodecFactoryTest$Sealed_types_inside_a_generic_type$1,
+  hash: 2827652271, hierarchicalHash: 16f5b76d8}
+- {name: org.jwcarman.codec.jackson2.Jackson2CodecFactoryTest$Sealed_types_inside_a_generic_type$2,
+  hash: 1464643765, hierarchicalHash: 11e1d9ade}
+- {name: org.jwcarman.codec.jackson2.Jackson2CodecFactoryTest$Shape, hash: 2974234405,
+  hierarchicalHash: '141882968'}
+- {name: org.jwcarman.codec.jackson2.Jackson2DataformatsTest, hash: 587299475, hierarchicalHash: 23017a93}
+- {name: org.jwcarman.codec.jackson2.Jackson2DataformatsTest$Binary_formats, hash: 1676165184,
+  hierarchicalHash: 86e9bad3}
+- {name: org.jwcarman.codec.jackson2.Jackson2DataformatsTest$Binary_formats$1, hash: 208166649,
+  hierarchicalHash: 10e69eeac}
+- {name: org.jwcarman.codec.jackson2.Jackson2DataformatsTest$Every_dataformat, hash: 2311339763,
+  hierarchicalHash: acc5b986}
+- {name: org.jwcarman.codec.jackson2.Jackson2DataformatsTest$Every_dataformat$1, hash: 2193128611,
+  hierarchicalHash: 1aa960b09}
+- {name: org.jwcarman.codec.jackson2.Jackson2DataformatsTest$Person, hash: 2677844261,
+  hierarchicalHash: c29e23b8}
+- {name: org.jwcarman.codec.jackson2.Jackson2DataformatsTest$Text_formats, hash: 4127996346,
+  hierarchicalHash: 1190db44d}
+- {name: org.jwcarman.codec.jackson2.package-info, hash: 4208665492, hierarchicalHash: fadb2394}
+- {name: org.jwcarman.codec.package-info, hash: 1421287489, hierarchicalHash: 54b72041}
+files:
+- name: Jackson2Codec.java
+  classes:
+  - name: org.jwcarman.codec.jackson2.Jackson2Codec
+    mutants:
+    - line: 44
+      method: encode
+      methodDesc: (Ljava/lang/Object;)[B
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [11]
+      status: KILLED
+      killingTest: org.jwcarman.codec.jackson2.Jackson2DataformatsTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.jackson2.Jackson2DataformatsTest]/[nested-class:Every_dataformat]/[test-template:output_is_not_json(java.lang.String,
+        com.fasterxml.jackson.databind.ObjectMapper)]/[test-template-invocation:#2]
+      killingTestClass: org.jwcarman.codec.jackson2.Jackson2DataformatsTest
+      coveringTestClasses: [org.jwcarman.codec.jackson2.Jackson2CodecFactoryTest,
+        org.jwcarman.codec.jackson2.Jackson2DataformatsTest]
+    - line: 53
+      method: decode
+      methodDesc: ([B)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.codec.jackson2.Jackson2DataformatsTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.jackson2.Jackson2DataformatsTest]/[nested-class:Every_dataformat]/[test-template:round_trips_a_record(java.lang.String,
+        com.fasterxml.jackson.databind.ObjectMapper)]/[test-template-invocation:#2]
+      killingTestClass: org.jwcarman.codec.jackson2.Jackson2DataformatsTest
+      coveringTestClasses: [org.jwcarman.codec.jackson2.Jackson2CodecFactoryTest,
+        org.jwcarman.codec.jackson2.Jackson2DataformatsTest]
+- name: Jackson2CodecFactory.java
+  classes:
+  - name: org.jwcarman.codec.jackson2.Jackson2CodecFactory
+    mutants:
+    - line: 43
+      method: create
+      methodDesc: (Lorg/jwcarman/specular/TypeRef;)Lorg/jwcarman/codec/Codec;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [24]
+      status: KILLED
+      killingTest: org.jwcarman.codec.jackson2.Jackson2CodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.jackson2.Jackson2CodecFactoryTest]/[nested-class:Decoding_invalid_input]/[method:reports_malformed_json_as_invalid_payload()]
+      killingTestClass: org.jwcarman.codec.jackson2.Jackson2CodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.jackson2.Jackson2CodecFactoryTest,
+        org.jwcarman.codec.jackson2.Jackson2DataformatsTest]

@@ -1,0 +1,339 @@
+classPath:
+- {name: org.jwcarman.codec.Codec, hash: 1166749537, hierarchicalHash: 458b2f61}
+- {name: org.jwcarman.codec.Codec$1, hash: 3063159247, hierarchicalHash: fc1f4930}
+- {name: org.jwcarman.codec.Codec$2, hash: 3954443433, hierarchicalHash: 1313f340a}
+- {name: org.jwcarman.codec.Codec$3, hash: 2273792704, hierarchicalHash: cd128221}
+- {name: org.jwcarman.codec.CodecException, hash: 1088324764, hierarchicalHash: 40de849c}
+- {name: org.jwcarman.codec.CodecFactory, hash: 2851528869, hierarchicalHash: a9f6e0a5}
+- {name: org.jwcarman.codec.InvalidPayloadException, hash: 984322563, hierarchicalHash: 7b8a169f}
+- {name: org.jwcarman.codec.InvalidValueException, hash: 3593113482, hierarchicalHash: '117091426'}
+- {name: org.jwcarman.codec.TransientCodecException, hash: 1377079830, hierarchicalHash: 92f316b2}
+- {name: org.jwcarman.codec.UnsupportedFormatException, hash: 2737477267, hierarchicalHash: e4091b2f}
+- {name: org.jwcarman.codec.package-info, hash: 1421287489, hierarchicalHash: 54b72041}
+- {name: org.jwcarman.codec.versioned.UnknownVersionException, hash: 1478430615, hierarchicalHash: fb49a62a}
+- {name: org.jwcarman.codec.versioned.UnknownVersionExceptionTest, hash: 1601369576,
+  hierarchicalHash: 5f72f5e8}
+- {name: org.jwcarman.codec.versioned.UnknownVersionExceptionTest$An_unknown_version,
+  hash: 181183206, hierarchicalHash: 6a3f98ce}
+- {name: org.jwcarman.codec.versioned.VersionedCodec, hash: 430040281, hierarchicalHash: 19a1e4d9}
+- {name: org.jwcarman.codec.versioned.VersionedCodec$Builder, hash: 441474592, hierarchicalHash: 33f242f9}
+- {name: org.jwcarman.codec.versioned.VersionedCodec$Dispatcher, hash: 1210523432, hierarchicalHash: 61c90401}
+- {name: org.jwcarman.codec.versioned.VersionedCodecTest, hash: 3479522233, hierarchicalHash: cf654bb9}
+- {name: org.jwcarman.codec.versioned.VersionedCodecTest$1, hash: 926701500, hierarchicalHash: 106a1a375}
+- {name: org.jwcarman.codec.versioned.VersionedCodecTest$2, hash: 2900765019, hierarchicalHash: 17c4b7514}
+- {name: org.jwcarman.codec.versioned.VersionedCodecTest$A_buffer_that_is_not_a_versioned_payload,
+  hash: 2041908387, hierarchicalHash: 1491a585c}
+- {name: org.jwcarman.codec.versioned.VersionedCodecTest$A_version_with_no_registered_codec,
+  hash: 3919473, hierarchicalHash: cfa11a2a}
+- {name: org.jwcarman.codec.versioned.VersionedCodecTest$A_versioned_byte_transform,
+  hash: 2619606616, hierarchicalHash: 16b895211}
+- {name: org.jwcarman.codec.versioned.VersionedCodecTest$A_versioned_byte_transform$1,
+  hash: 1881745233, hierarchicalHash: 10c4d2da9}
+- {name: org.jwcarman.codec.versioned.VersionedCodecTest$A_versioned_byte_transform$2,
+  hash: 3731037413, hierarchicalHash: 17a87233d}
+- {name: org.jwcarman.codec.versioned.VersionedCodecTest$A_versioned_codec, hash: 1218528088,
+  hierarchicalHash: 118068f11}
+- {name: org.jwcarman.codec.versioned.VersionedCodecTest$A_versioned_codec$1, hash: 889951828,
+  hierarchicalHash: 7dacd9ac}
+- {name: org.jwcarman.codec.versioned.VersionedCodecTest$The_builder, hash: 3346884772,
+  hierarchicalHash: 196e2b45d}
+- {name: org.jwcarman.codec.versioned.VersionedFormatException, hash: 730366466, hierarchicalHash: '66341405'}
+- {name: org.jwcarman.codec.versioned.package-info, hash: 1283204169, hierarchicalHash: 4c7c2449}
+files:
+- name: UnknownVersionException.java
+  classes:
+  - name: org.jwcarman.codec.versioned.UnknownVersionException
+    mutants:
+    - line: 53
+      method: version
+      methodDesc: ()I
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.codec.versioned.UnknownVersionExceptionTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.versioned.UnknownVersionExceptionTest]/[nested-class:An_unknown_version]/[method:reports_the_offending_version()]
+      killingTestClass: org.jwcarman.codec.versioned.UnknownVersionExceptionTest
+      coveringTestClasses: [org.jwcarman.codec.versioned.UnknownVersionExceptionTest,
+        org.jwcarman.codec.versioned.VersionedCodecTest]
+- name: VersionedCodec.java
+  classes:
+  - name: org.jwcarman.codec.versioned.VersionedCodec
+    mutants:
+    - line: 98
+      method: builder
+      methodDesc: ()Lorg/jwcarman/codec/versioned/VersionedCodec$Builder;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.codec.versioned.VersionedCodecTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.versioned.VersionedCodecTest]/[nested-class:The_builder]/[test-template:rejects_a_write_version_outside_the_valid_range(int)]/[test-template-invocation:#3]
+      killingTestClass: org.jwcarman.codec.versioned.VersionedCodecTest
+      coveringTestClasses: [org.jwcarman.codec.versioned.VersionedCodecTest]
+  - name: org.jwcarman.codec.versioned.VersionedCodec$Builder
+    mutants:
+    - line: 124
+      method: version
+      methodDesc: (ILorg/jwcarman/codec/Codec;)Lorg/jwcarman/codec/versioned/VersionedCodec$Builder;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.codec.versioned.VersionedCodecTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.versioned.VersionedCodecTest]/[nested-class:The_builder]/[method:rejects_building_without_a_write_version()]
+      killingTestClass: org.jwcarman.codec.versioned.VersionedCodecTest
+      coveringTestClasses: [org.jwcarman.codec.versioned.VersionedCodecTest]
+    - line: 124
+      method: version
+      methodDesc: (ILorg/jwcarman/codec/Codec;)Lorg/jwcarman/codec/versioned/VersionedCodec$Builder;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_IF
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.codec.versioned.VersionedCodecTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.versioned.VersionedCodecTest]/[nested-class:The_builder]/[test-template:rejects_a_version_outside_the_valid_range(int)]/[test-template-invocation:#2]
+      killingTestClass: org.jwcarman.codec.versioned.VersionedCodecTest
+      coveringTestClasses: [org.jwcarman.codec.versioned.VersionedCodecTest]
+    - line: 124
+      method: version
+      methodDesc: (ILorg/jwcarman/codec/Codec;)Lorg/jwcarman/codec/versioned/VersionedCodec$Builder;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [8]
+      status: KILLED
+      killingTest: org.jwcarman.codec.versioned.VersionedCodecTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.versioned.VersionedCodecTest]/[nested-class:A_version_with_no_registered_codec]/[method:reads_the_version_byte_as_unsigned()]
+      killingTestClass: org.jwcarman.codec.versioned.VersionedCodecTest
+      coveringTestClasses: [org.jwcarman.codec.versioned.VersionedCodecTest]
+    - line: 124
+      method: version
+      methodDesc: (ILorg/jwcarman/codec/Codec;)Lorg/jwcarman/codec/versioned/VersionedCodec$Builder;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
+      indexes: [8]
+      status: KILLED
+      killingTest: org.jwcarman.codec.versioned.VersionedCodecTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.versioned.VersionedCodecTest]/[nested-class:The_builder]/[test-template:rejects_a_version_outside_the_valid_range(int)]/[test-template-invocation:#3]
+      killingTestClass: org.jwcarman.codec.versioned.VersionedCodecTest
+      coveringTestClasses: [org.jwcarman.codec.versioned.VersionedCodecTest]
+    - line: 129
+      method: version
+      methodDesc: (ILorg/jwcarman/codec/Codec;)Lorg/jwcarman/codec/versioned/VersionedCodec$Builder;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [32]
+      status: KILLED
+      killingTest: org.jwcarman.codec.versioned.VersionedCodecTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.versioned.VersionedCodecTest]/[nested-class:The_builder]/[method:rejects_registering_the_same_version_twice()]
+      killingTestClass: org.jwcarman.codec.versioned.VersionedCodecTest
+      coveringTestClasses: [org.jwcarman.codec.versioned.VersionedCodecTest]
+    - line: 129
+      method: version
+      methodDesc: (ILorg/jwcarman/codec/Codec;)Lorg/jwcarman/codec/versioned/VersionedCodec$Builder;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [32]
+      status: KILLED
+      killingTest: org.jwcarman.codec.versioned.VersionedCodecTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.versioned.VersionedCodecTest]/[nested-class:The_builder]/[method:rejects_building_without_a_write_version()]
+      killingTestClass: org.jwcarman.codec.versioned.VersionedCodecTest
+      coveringTestClasses: [org.jwcarman.codec.versioned.VersionedCodecTest]
+    - line: 133
+      method: version
+      methodDesc: (ILorg/jwcarman/codec/Codec;)Lorg/jwcarman/codec/versioned/VersionedCodec$Builder;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [54]
+      status: KILLED
+      killingTest: org.jwcarman.codec.versioned.VersionedCodecTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.versioned.VersionedCodecTest]/[nested-class:The_builder]/[method:rejects_building_without_a_write_version()]
+      killingTestClass: org.jwcarman.codec.versioned.VersionedCodecTest
+      coveringTestClasses: [org.jwcarman.codec.versioned.VersionedCodecTest]
+    - line: 145
+      method: writing
+      methodDesc: (I)Lorg/jwcarman/codec/versioned/VersionedCodec$Builder;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.codec.versioned.VersionedCodecTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.versioned.VersionedCodecTest]/[nested-class:The_builder]/[method:rejects_building_with_no_versions_registered()]
+      killingTestClass: org.jwcarman.codec.versioned.VersionedCodecTest
+      coveringTestClasses: [org.jwcarman.codec.versioned.VersionedCodecTest]
+    - line: 145
+      method: writing
+      methodDesc: (I)Lorg/jwcarman/codec/versioned/VersionedCodec$Builder;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_IF
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.codec.versioned.VersionedCodecTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.versioned.VersionedCodecTest]/[nested-class:The_builder]/[test-template:rejects_a_write_version_outside_the_valid_range(int)]/[test-template-invocation:#2]
+      killingTestClass: org.jwcarman.codec.versioned.VersionedCodecTest
+      coveringTestClasses: [org.jwcarman.codec.versioned.VersionedCodecTest]
+    - line: 145
+      method: writing
+      methodDesc: (I)Lorg/jwcarman/codec/versioned/VersionedCodec$Builder;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [8]
+      status: KILLED
+      killingTest: org.jwcarman.codec.versioned.VersionedCodecTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.versioned.VersionedCodecTest]/[nested-class:A_version_with_no_registered_codec]/[method:reads_the_version_byte_as_unsigned()]
+      killingTestClass: org.jwcarman.codec.versioned.VersionedCodecTest
+      coveringTestClasses: [org.jwcarman.codec.versioned.VersionedCodecTest]
+    - line: 145
+      method: writing
+      methodDesc: (I)Lorg/jwcarman/codec/versioned/VersionedCodec$Builder;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
+      indexes: [8]
+      status: KILLED
+      killingTest: org.jwcarman.codec.versioned.VersionedCodecTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.versioned.VersionedCodecTest]/[nested-class:The_builder]/[test-template:rejects_a_write_version_outside_the_valid_range(int)]/[test-template-invocation:#3]
+      killingTestClass: org.jwcarman.codec.versioned.VersionedCodecTest
+      coveringTestClasses: [org.jwcarman.codec.versioned.VersionedCodecTest]
+    - line: 150
+      method: writing
+      methodDesc: (I)Lorg/jwcarman/codec/versioned/VersionedCodec$Builder;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [27]
+      status: KILLED
+      killingTest: org.jwcarman.codec.versioned.VersionedCodecTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.versioned.VersionedCodecTest]/[nested-class:The_builder]/[method:rejects_building_with_no_versions_registered()]
+      killingTestClass: org.jwcarman.codec.versioned.VersionedCodecTest
+      coveringTestClasses: [org.jwcarman.codec.versioned.VersionedCodecTest]
+    - line: 161
+      method: build
+      methodDesc: ()Lorg/jwcarman/codec/Codec;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.codec.versioned.VersionedCodecTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.versioned.VersionedCodecTest]/[nested-class:The_builder]/[method:rejects_building_with_no_versions_registered()]
+      killingTestClass: org.jwcarman.codec.versioned.VersionedCodecTest
+      coveringTestClasses: [org.jwcarman.codec.versioned.VersionedCodecTest]
+    - line: 161
+      method: build
+      methodDesc: ()Lorg/jwcarman/codec/Codec;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.codec.versioned.VersionedCodecTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.versioned.VersionedCodecTest]/[nested-class:A_versioned_codec]/[method:rejects_a_null_value_on_encode()]
+      killingTestClass: org.jwcarman.codec.versioned.VersionedCodecTest
+      coveringTestClasses: [org.jwcarman.codec.versioned.VersionedCodecTest]
+    - line: 164
+      method: build
+      methodDesc: ()Lorg/jwcarman/codec/Codec;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [19]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.codec.versioned.VersionedCodecTest]
+    - line: 164
+      method: build
+      methodDesc: ()Lorg/jwcarman/codec/Codec;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
+      indexes: [19]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.codec.versioned.VersionedCodecTest]
+    - line: 167
+      method: build
+      methodDesc: ()Lorg/jwcarman/codec/Codec;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [36]
+      status: KILLED
+      killingTest: org.jwcarman.codec.versioned.VersionedCodecTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.versioned.VersionedCodecTest]/[nested-class:The_builder]/[method:rejects_a_write_version_with_no_registered_codec()]
+      killingTestClass: org.jwcarman.codec.versioned.VersionedCodecTest
+      coveringTestClasses: [org.jwcarman.codec.versioned.VersionedCodecTest]
+    - line: 167
+      method: build
+      methodDesc: ()Lorg/jwcarman/codec/Codec;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [36]
+      status: KILLED
+      killingTest: org.jwcarman.codec.versioned.VersionedCodecTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.versioned.VersionedCodecTest]/[nested-class:A_versioned_codec]/[method:rejects_a_null_value_on_encode()]
+      killingTestClass: org.jwcarman.codec.versioned.VersionedCodecTest
+      coveringTestClasses: [org.jwcarman.codec.versioned.VersionedCodecTest]
+    - line: 170
+      method: build
+      methodDesc: ()Lorg/jwcarman/codec/Codec;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [57]
+      status: KILLED
+      killingTest: org.jwcarman.codec.versioned.VersionedCodecTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.versioned.VersionedCodecTest]/[nested-class:A_buffer_that_is_not_a_versioned_payload]/[method:is_rejected_when_only_the_first_magic_byte_matches()]
+      killingTestClass: org.jwcarman.codec.versioned.VersionedCodecTest
+      coveringTestClasses: [org.jwcarman.codec.versioned.VersionedCodecTest]
+  - name: org.jwcarman.codec.versioned.VersionedCodec$Dispatcher
+    mutants:
+    - line: 181
+      method: encode
+      methodDesc: (Ljava/lang/Object;)[B
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
+      indexes: [24]
+      status: KILLED
+      killingTest: org.jwcarman.codec.versioned.VersionedCodecTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.versioned.VersionedCodecTest]/[nested-class:The_builder]/[method:lets_a_later_writing_call_replace_an_earlier_one()]
+      killingTestClass: org.jwcarman.codec.versioned.VersionedCodecTest
+      coveringTestClasses: [org.jwcarman.codec.versioned.VersionedCodecTest]
+    - line: 185
+      method: encode
+      methodDesc: (Ljava/lang/Object;)[B
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [55]
+      status: KILLED
+      killingTest: org.jwcarman.codec.versioned.VersionedCodecTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.versioned.VersionedCodecTest]/[nested-class:A_versioned_codec]/[method:round_trips_through_the_write_version()]
+      killingTestClass: org.jwcarman.codec.versioned.VersionedCodecTest
+      coveringTestClasses: [org.jwcarman.codec.versioned.VersionedCodecTest]
+    - line: 186
+      method: encode
+      methodDesc: (Ljava/lang/Object;)[B
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [59]
+      status: KILLED
+      killingTest: org.jwcarman.codec.versioned.VersionedCodecTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.versioned.VersionedCodecTest]/[nested-class:The_builder]/[method:lets_a_later_writing_call_replace_an_earlier_one()]
+      killingTestClass: org.jwcarman.codec.versioned.VersionedCodecTest
+      coveringTestClasses: [org.jwcarman.codec.versioned.VersionedCodecTest]
+    - line: 192
+      method: decode
+      methodDesc: ([B)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [12]
+      status: KILLED
+      killingTest: org.jwcarman.codec.versioned.VersionedCodecTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.versioned.VersionedCodecTest]/[nested-class:A_buffer_that_is_not_a_versioned_payload]/[method:is_rejected_when_only_the_first_magic_byte_matches()]
+      killingTestClass: org.jwcarman.codec.versioned.VersionedCodecTest
+      coveringTestClasses: [org.jwcarman.codec.versioned.VersionedCodecTest]
+    - line: 192
+      method: decode
+      methodDesc: ([B)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
+      indexes: [12]
+      status: KILLED
+      killingTest: org.jwcarman.codec.versioned.VersionedCodecTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.versioned.VersionedCodecTest]/[nested-class:A_buffer_that_is_not_a_versioned_payload]/[test-template:is_rejected_when_shorter_than_the_header(int)]/[test-template-invocation:#2]
+      killingTestClass: org.jwcarman.codec.versioned.VersionedCodecTest
+      coveringTestClasses: [org.jwcarman.codec.versioned.VersionedCodecTest]
+    - line: 199
+      method: decode
+      methodDesc: ([B)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [29]
+      status: KILLED
+      killingTest: org.jwcarman.codec.versioned.VersionedCodecTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.versioned.VersionedCodecTest]/[nested-class:A_versioned_codec]/[method:hands_an_empty_payload_to_the_delegate()]
+      killingTestClass: org.jwcarman.codec.versioned.VersionedCodecTest
+      coveringTestClasses: [org.jwcarman.codec.versioned.VersionedCodecTest]
+    - line: 199
+      method: decode
+      methodDesc: ([B)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [34]
+      status: KILLED
+      killingTest: org.jwcarman.codec.versioned.VersionedCodecTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.versioned.VersionedCodecTest]/[nested-class:A_buffer_that_is_not_a_versioned_payload]/[method:is_rejected_when_only_the_first_magic_byte_matches()]
+      killingTestClass: org.jwcarman.codec.versioned.VersionedCodecTest
+      coveringTestClasses: [org.jwcarman.codec.versioned.VersionedCodecTest]
+    - line: 202
+      method: decode
+      methodDesc: ([B)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
+      indexes: [50]
+      status: KILLED
+      killingTest: org.jwcarman.codec.versioned.VersionedCodecTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.versioned.VersionedCodecTest]/[nested-class:A_versioned_codec]/[method:hands_an_empty_payload_to_the_delegate()]
+      killingTestClass: org.jwcarman.codec.versioned.VersionedCodecTest
+      coveringTestClasses: [org.jwcarman.codec.versioned.VersionedCodecTest]
+    - line: 204
+      method: decode
+      methodDesc: ([B)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [64]
+      status: KILLED
+      killingTest: org.jwcarman.codec.versioned.VersionedCodecTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.versioned.VersionedCodecTest]/[nested-class:A_version_with_no_registered_codec]/[method:is_rejected_for_the_reserved_zero_version()]
+      killingTestClass: org.jwcarman.codec.versioned.VersionedCodecTest
+      coveringTestClasses: [org.jwcarman.codec.versioned.VersionedCodecTest]
+    - line: 204
+      method: decode
+      methodDesc: ([B)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [64]
+      status: KILLED
+      killingTest: org.jwcarman.codec.versioned.VersionedCodecTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.versioned.VersionedCodecTest]/[nested-class:A_versioned_codec]/[method:hands_an_empty_payload_to_the_delegate()]
+      killingTestClass: org.jwcarman.codec.versioned.VersionedCodecTest
+      coveringTestClasses: [org.jwcarman.codec.versioned.VersionedCodecTest]
+    - line: 207
+      method: decode
+      methodDesc: ([B)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [82]
+      status: KILLED
+      killingTest: org.jwcarman.codec.versioned.VersionedCodecTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.versioned.VersionedCodecTest]/[nested-class:A_versioned_codec]/[method:hands_an_empty_payload_to_the_delegate()]
+      killingTestClass: org.jwcarman.codec.versioned.VersionedCodecTest
+      coveringTestClasses: [org.jwcarman.codec.versioned.VersionedCodecTest]

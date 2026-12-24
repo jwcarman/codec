@@ -1,0 +1,62 @@
+classPath:
+- {name: org.jwcarman.codec.Codec, hash: 1166749537, hierarchicalHash: 458b2f61}
+- {name: org.jwcarman.codec.Codec$1, hash: 3063159247, hierarchicalHash: fc1f4930}
+- {name: org.jwcarman.codec.Codec$2, hash: 3954443433, hierarchicalHash: 1313f340a}
+- {name: org.jwcarman.codec.Codec$3, hash: 2273792704, hierarchicalHash: cd128221}
+- {name: org.jwcarman.codec.CodecException, hash: 1088324764, hierarchicalHash: 40de849c}
+- {name: org.jwcarman.codec.CodecFactory, hash: 2851528869, hierarchicalHash: a9f6e0a5}
+- {name: org.jwcarman.codec.InvalidPayloadException, hash: 984322563, hierarchicalHash: 7b8a169f}
+- {name: org.jwcarman.codec.InvalidValueException, hash: 3593113482, hierarchicalHash: '117091426'}
+- {name: org.jwcarman.codec.TransientCodecException, hash: 1377079830, hierarchicalHash: 92f316b2}
+- {name: org.jwcarman.codec.UnsupportedFormatException, hash: 2737477267, hierarchicalHash: e4091b2f}
+- {name: org.jwcarman.codec.gson.GsonCodec, hash: 4084846386, hierarchicalHash: f379cf32}
+- {name: org.jwcarman.codec.gson.GsonCodecFactory, hash: 1904364333, hierarchicalHash: 71824b2d}
+- {name: org.jwcarman.codec.gson.GsonCodecFactoryTest, hash: 3086340063, hierarchicalHash: b7f5cfdf}
+- {name: org.jwcarman.codec.gson.GsonCodecFactoryTest$1, hash: 3766479413, hierarchicalHash: 2368f0987}
+- {name: org.jwcarman.codec.gson.GsonCodecFactoryTest$2, hash: 2115040116, hierarchicalHash: 1d42012c6}
+- {name: org.jwcarman.codec.gson.GsonCodecFactoryTest$3, hash: 909315806, hierarchicalHash: 18c422e30}
+- {name: org.jwcarman.codec.gson.GsonCodecFactoryTest$4, hash: 4055755348, hierarchicalHash: 247cd09a6}
+- {name: org.jwcarman.codec.gson.GsonCodecFactoryTest$5, hash: 1730543444, hierarchicalHash: 1bd351ea6}
+- {name: org.jwcarman.codec.gson.GsonCodecFactoryTest$6, hash: 785178833, hierarchicalHash: 12ab83496}
+- {name: org.jwcarman.codec.gson.GsonCodecFactoryTest$Base, hash: 1333035799, hierarchicalHash: 1076a52f6}
+- {name: org.jwcarman.codec.gson.GsonCodecFactoryTest$Envelope, hash: 1678500490, hierarchicalHash: 11c01b269}
+- {name: org.jwcarman.codec.gson.GsonCodecFactoryTest$Extended, hash: 30058225, hierarchicalHash: 10934f9e7}
+- {name: org.jwcarman.codec.gson.GsonCodecFactoryTest$Person, hash: 728668366, hierarchicalHash: e36468ad}
+- {name: org.jwcarman.codec.gson.package-info, hash: 1107108396, hierarchicalHash: 41fd222c}
+- {name: org.jwcarman.codec.package-info, hash: 1421287489, hierarchicalHash: 54b72041}
+files:
+- name: GsonCodec.java
+  classes:
+  - name: org.jwcarman.codec.gson.GsonCodec
+    mutants:
+    - line: 44
+      method: encode
+      methodDesc: (Ljava/lang/Object;)[B
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [12]
+      status: KILLED
+      killingTest: org.jwcarman.codec.gson.GsonCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.gson.GsonCodecFactoryTest]/[method:shouldRoundTripPojoWithNullFields()]
+      killingTestClass: org.jwcarman.codec.gson.GsonCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.gson.GsonCodecFactoryTest]
+    - line: 53
+      method: decode
+      methodDesc: ([B)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [14]
+      status: KILLED
+      killingTest: org.jwcarman.codec.gson.GsonCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.gson.GsonCodecFactoryTest]/[method:shouldRoundTripPojoWithNullFields()]
+      killingTestClass: org.jwcarman.codec.gson.GsonCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.gson.GsonCodecFactoryTest]
+- name: GsonCodecFactory.java
+  classes:
+  - name: org.jwcarman.codec.gson.GsonCodecFactory
+    mutants:
+    - line: 41
+      method: create
+      methodDesc: (Lorg/jwcarman/specular/TypeRef;)Lorg/jwcarman/codec/Codec;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [16]
+      status: KILLED
+      killingTest: org.jwcarman.codec.gson.GsonCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.gson.GsonCodecFactoryTest]/[method:shouldRoundTripListOfRecords()]
+      killingTestClass: org.jwcarman.codec.gson.GsonCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.gson.GsonCodecFactoryTest]

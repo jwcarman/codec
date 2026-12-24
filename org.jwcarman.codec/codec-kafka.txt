@@ -1,0 +1,75 @@
+classPath:
+- {name: org.jwcarman.codec.Codec, hash: 1166749537, hierarchicalHash: 458b2f61}
+- {name: org.jwcarman.codec.Codec$1, hash: 3063159247, hierarchicalHash: fc1f4930}
+- {name: org.jwcarman.codec.Codec$2, hash: 3954443433, hierarchicalHash: 1313f340a}
+- {name: org.jwcarman.codec.Codec$3, hash: 2273792704, hierarchicalHash: cd128221}
+- {name: org.jwcarman.codec.CodecException, hash: 1088324764, hierarchicalHash: 40de849c}
+- {name: org.jwcarman.codec.CodecFactory, hash: 2851528869, hierarchicalHash: a9f6e0a5}
+- {name: org.jwcarman.codec.InvalidPayloadException, hash: 984322563, hierarchicalHash: 7b8a169f}
+- {name: org.jwcarman.codec.InvalidValueException, hash: 3593113482, hierarchicalHash: '117091426'}
+- {name: org.jwcarman.codec.TransientCodecException, hash: 1377079830, hierarchicalHash: 92f316b2}
+- {name: org.jwcarman.codec.UnsupportedFormatException, hash: 2737477267, hierarchicalHash: e4091b2f}
+- {name: org.jwcarman.codec.kafka.CodecDeserializer, hash: 1957515326, hierarchicalHash: 74ad503e}
+- {name: org.jwcarman.codec.kafka.CodecKafkaAdaptersTest, hash: 3852370879, hierarchicalHash: e59e83bf}
+- {name: org.jwcarman.codec.kafka.CodecKafkaAdaptersTest$1, hash: 1088494674, hierarchicalHash: 1267fa011}
+- {name: org.jwcarman.codec.kafka.CodecKafkaAdaptersTest$Deserializer, hash: 4073352856,
+  hierarchicalHash: 1d868f257}
+- {name: org.jwcarman.codec.kafka.CodecKafkaAdaptersTest$Deserializer$1, hash: 819108272,
+  hierarchicalHash: 1239d0848}
+- {name: org.jwcarman.codec.kafka.CodecKafkaAdaptersTest$Serde_pair, hash: 2572454585,
+  hierarchicalHash: 17ef30e78}
+- {name: org.jwcarman.codec.kafka.CodecKafkaAdaptersTest$Serializer, hash: 460217792,
+  hierarchicalHash: 1010ce17f}
+- {name: org.jwcarman.codec.kafka.CodecSerde, hash: 3588341997, hierarchicalHash: d5e1c0ed}
+- {name: org.jwcarman.codec.kafka.CodecSerializer, hash: 3312931362, hierarchicalHash: c5775222}
+- {name: org.jwcarman.codec.kafka.package-info, hash: 1759060596, hierarchicalHash: 68d92274}
+- {name: org.jwcarman.codec.package-info, hash: 1421287489, hierarchicalHash: 54b72041}
+files:
+- name: CodecDeserializer.java
+  classes:
+  - name: org.jwcarman.codec.kafka.CodecDeserializer
+    mutants:
+    - line: 48
+      method: deserialize
+      methodDesc: (Ljava/lang/String;[B)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.codec.kafka.CodecKafkaAdaptersTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.kafka.CodecKafkaAdaptersTest]/[nested-class:Deserializer]/[method:deserializes_through_the_codec_ignoring_the_topic()]
+      killingTestClass: org.jwcarman.codec.kafka.CodecKafkaAdaptersTest
+      coveringTestClasses: [org.jwcarman.codec.kafka.CodecKafkaAdaptersTest]
+- name: CodecSerde.java
+  classes:
+  - name: org.jwcarman.codec.kafka.CodecSerde
+    mutants:
+    - line: 54
+      method: serializer
+      methodDesc: ()Lorg/apache/kafka/common/serialization/Serializer;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.codec.kafka.CodecKafkaAdaptersTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.kafka.CodecKafkaAdaptersTest]/[nested-class:Serde_pair]/[method:round_trips_through_its_serializer_and_deserializer()]
+      killingTestClass: org.jwcarman.codec.kafka.CodecKafkaAdaptersTest
+      coveringTestClasses: [org.jwcarman.codec.kafka.CodecKafkaAdaptersTest]
+    - line: 59
+      method: deserializer
+      methodDesc: ()Lorg/apache/kafka/common/serialization/Deserializer;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.codec.kafka.CodecKafkaAdaptersTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.kafka.CodecKafkaAdaptersTest]/[nested-class:Serde_pair]/[method:round_trips_through_its_serializer_and_deserializer()]
+      killingTestClass: org.jwcarman.codec.kafka.CodecKafkaAdaptersTest
+      coveringTestClasses: [org.jwcarman.codec.kafka.CodecKafkaAdaptersTest]
+- name: CodecSerializer.java
+  classes:
+  - name: org.jwcarman.codec.kafka.CodecSerializer
+    mutants:
+    - line: 49
+      method: serialize
+      methodDesc: (Ljava/lang/String;Ljava/lang/Object;)[B
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.codec.kafka.CodecKafkaAdaptersTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.kafka.CodecKafkaAdaptersTest]/[nested-class:Serializer]/[method:serializes_through_the_codec_ignoring_the_topic()]
+      killingTestClass: org.jwcarman.codec.kafka.CodecKafkaAdaptersTest
+      coveringTestClasses: [org.jwcarman.codec.kafka.CodecKafkaAdaptersTest]

@@ -1,0 +1,427 @@
+classPath:
+- {name: org.jwcarman.codec.Codec, hash: 1166749537, hierarchicalHash: 458b2f61}
+- {name: org.jwcarman.codec.Codec$1, hash: 3063159247, hierarchicalHash: fc1f4930}
+- {name: org.jwcarman.codec.Codec$2, hash: 3954443433, hierarchicalHash: 1313f340a}
+- {name: org.jwcarman.codec.Codec$3, hash: 2273792704, hierarchicalHash: cd128221}
+- {name: org.jwcarman.codec.CodecException, hash: 1088324764, hierarchicalHash: 40de849c}
+- {name: org.jwcarman.codec.CodecFactory, hash: 2851528869, hierarchicalHash: a9f6e0a5}
+- {name: org.jwcarman.codec.InvalidPayloadException, hash: 984322563, hierarchicalHash: 7b8a169f}
+- {name: org.jwcarman.codec.InvalidValueException, hash: 3593113482, hierarchicalHash: '117091426'}
+- {name: org.jwcarman.codec.TransientCodecException, hash: 1377079830, hierarchicalHash: 92f316b2}
+- {name: org.jwcarman.codec.UnsupportedFormatException, hash: 2737477267, hierarchicalHash: e4091b2f}
+- {name: org.jwcarman.codec.fory.ForyCodec, hash: 2268983789, hierarchicalHash: 873df1ed}
+- {name: org.jwcarman.codec.fory.ForyCodecFactory, hash: 4239280481, hierarchicalHash: fcae4961}
+- {name: org.jwcarman.codec.fory.ForyCodecFactoryTest, hash: 154929146, hierarchicalHash: 93c07fa}
+- {name: org.jwcarman.codec.fory.ForyCodecFactoryTest$Failures, hash: 2415060388, hierarchicalHash: 992eed9e}
+- {name: org.jwcarman.codec.fory.ForyCodecFactoryTest$Order, hash: 1453398511, hierarchicalHash: 5fdd21e9}
+- {name: org.jwcarman.codec.fory.ForyCodecFactoryTest$Output, hash: 960906080, hierarchicalHash: 42824b5a}
+- {name: org.jwcarman.codec.fory.ForyCodecFactoryTest$Person, hash: 2416482595, hierarchicalHash: 9944a11d}
+- {name: org.jwcarman.codec.fory.ForyCodecFactoryTest$Registration_is_mandatory, hash: 3613650096,
+  hierarchicalHash: e09ff4aa}
+- {name: org.jwcarman.codec.fory.ForyCodecFactoryTest$Registration_is_mandatory$1, hash: 1045459689,
+  hierarchicalHash: 1b3cdaf0c}
+- {name: org.jwcarman.codec.fory.ForyCodecFactoryTest$Registration_is_mandatory$2, hash: 790315110,
+  hierarchicalHash: 1a4987c89}
+- {name: org.jwcarman.codec.fory.ForyCodecFactoryTest$Registration_is_mandatory$3, hash: 3810292784,
+  hierarchicalHash: 25899b053}
+- {name: org.jwcarman.codec.fory.ForyCodecFactoryTest$Registration_is_mandatory$4, hash: 3975309766,
+  hierarchicalHash: 2626fa5e9}
+- {name: org.jwcarman.codec.fory.ForyCodecFactoryTest$Round_tripping, hash: 73565570,
+  hierarchicalHash: d9e8d7c}
+- {name: org.jwcarman.codec.fory.ForyCodecFactoryTest$Round_tripping$1, hash: 801655778,
+  hierarchicalHash: d24420d7}
+- {name: org.jwcarman.codec.fory.ForyCodecFactoryTest$Round_tripping$2, hash: 3129168296,
+  hierarchicalHash: 15cff269d}
+- {name: org.jwcarman.codec.fory.ForyCodecFactoryTest$Schema_evolution, hash: 3224145816,
+  hierarchicalHash: c9689792}
+- {name: org.jwcarman.codec.fory.ForyCodecFactoryTest$Schema_evolution$Evolved, hash: 2713318070,
+  hierarchicalHash: 161e6824e}
+- {name: org.jwcarman.codec.fory.ForyCodecFactoryTest$Security_boundary, hash: 2455309083,
+  hierarchicalHash: 9b951315}
+- {name: org.jwcarman.codec.fory.ForyCodecFactoryTest$Security_boundary$Node, hash: 647293512,
+  hierarchicalHash: b8edf563}
+- {name: org.jwcarman.codec.fory.ForyCodecFactoryTest$Thread_safety, hash: 2938874741,
+  hierarchicalHash: b867b36f}
+- {name: org.jwcarman.codec.fory.ForyCodecFactoryTest$Unregistered, hash: 1633521476,
+  hierarchicalHash: 6a99973e}
+- {name: org.jwcarman.codec.fory.package-info, hash: 1162027573, hierarchicalHash: '45432235'}
+- {name: org.jwcarman.codec.package-info, hash: 1421287489, hierarchicalHash: 54b72041}
+files:
+- name: ForyCodec.java
+  classes:
+  - name: org.jwcarman.codec.fory.ForyCodec
+    mutants:
+    - line: 47
+      method: encode
+      methodDesc: (Ljava/lang/Object;)[B
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [8]
+      status: KILLED
+      killingTest: org.jwcarman.codec.fory.ForyCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.fory.ForyCodecFactoryTest]/[nested-class:Output]/[method:output_is_binary_not_json()]
+      killingTestClass: org.jwcarman.codec.fory.ForyCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.fory.ForyCodecFactoryTest]
+    - line: 70
+      method: decode
+      methodDesc: ([B)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [33]
+      status: KILLED
+      killingTest: org.jwcarman.codec.fory.ForyCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.fory.ForyCodecFactoryTest]/[nested-class:Failures]/[method:decoding_a_value_of_the_wrong_type_is_an_invalid_payload()]
+      killingTestClass: org.jwcarman.codec.fory.ForyCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.fory.ForyCodecFactoryTest]
+    - line: 70
+      method: decode
+      methodDesc: ([B)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [38]
+      status: KILLED
+      killingTest: org.jwcarman.codec.fory.ForyCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.fory.ForyCodecFactoryTest]/[nested-class:Failures]/[method:decoding_a_value_of_the_wrong_type_is_an_invalid_payload()]
+      killingTestClass: org.jwcarman.codec.fory.ForyCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.fory.ForyCodecFactoryTest]
+    - line: 74
+      method: decode
+      methodDesc: ([B)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [61]
+      status: KILLED
+      killingTest: org.jwcarman.codec.fory.ForyCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.fory.ForyCodecFactoryTest]/[nested-class:Registration_is_mandatory]/[method:a_wildcard_type_argument_is_not_a_registration_concern()]
+      killingTestClass: org.jwcarman.codec.fory.ForyCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.fory.ForyCodecFactoryTest]
+- name: ForyCodecFactory.java
+  classes:
+  - name: org.jwcarman.codec.fory.ForyCodecFactory
+    mutants:
+    - line: 105
+      method: of
+      methodDesc: ([Ljava/lang/Class;)Lorg/jwcarman/codec/fory/ForyCodecFactory;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [42]
+      status: KILLED
+      killingTest: org.jwcarman.codec.fory.ForyCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.fory.ForyCodecFactoryTest]/[nested-class:Registration_is_mandatory]/[method:supports_reports_registration()]
+      killingTestClass: org.jwcarman.codec.fory.ForyCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.fory.ForyCodecFactoryTest]
+    - line: 107
+      method: of
+      methodDesc: ([Ljava/lang/Class;)Lorg/jwcarman/codec/fory/ForyCodecFactory;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [54]
+      status: KILLED
+      killingTest: org.jwcarman.codec.fory.ForyCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.fory.ForyCodecFactoryTest]/[nested-class:Registration_is_mandatory]/[method:types_fory_handles_without_registration_are_always_supported()]
+      killingTestClass: org.jwcarman.codec.fory.ForyCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.fory.ForyCodecFactoryTest]
+    - line: 113
+      method: create
+      methodDesc: (Lorg/jwcarman/specular/TypeRef;)Lorg/jwcarman/codec/Codec;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [12]
+      status: KILLED
+      killingTest: org.jwcarman.codec.fory.ForyCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.fory.ForyCodecFactoryTest]/[nested-class:Registration_is_mandatory]/[method:creating_a_codec_for_an_unregistered_class_fails_fast()]
+      killingTestClass: org.jwcarman.codec.fory.ForyCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.fory.ForyCodecFactoryTest]
+    - line: 114
+      method: create
+      methodDesc: (Lorg/jwcarman/specular/TypeRef;)Lorg/jwcarman/codec/Codec;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [22]
+      status: KILLED
+      killingTest: org.jwcarman.codec.fory.ForyCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.fory.ForyCodecFactoryTest]/[nested-class:Registration_is_mandatory]/[method:a_generic_array_of_registered_classes_is_accepted()]
+      killingTestClass: org.jwcarman.codec.fory.ForyCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.fory.ForyCodecFactoryTest]
+    - line: 129
+      method: supports
+      methodDesc: (Ljava/lang/Class;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [11]
+      status: KILLED
+      killingTest: org.jwcarman.codec.fory.ForyCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.fory.ForyCodecFactoryTest]/[nested-class:Registration_is_mandatory]/[method:types_fory_handles_without_registration_are_always_supported()]
+      killingTestClass: org.jwcarman.codec.fory.ForyCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.fory.ForyCodecFactoryTest]
+    - line: 129
+      method: supports
+      methodDesc: (Ljava/lang/Class;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [11]
+      status: KILLED
+      killingTest: org.jwcarman.codec.fory.ForyCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.fory.ForyCodecFactoryTest]/[nested-class:Registration_is_mandatory]/[method:supports_reports_registration()]
+      killingTestClass: org.jwcarman.codec.fory.ForyCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.fory.ForyCodecFactoryTest]
+    - line: 130
+      method: supports
+      methodDesc: (Ljava/lang/Class;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [15]
+      status: KILLED
+      killingTest: org.jwcarman.codec.fory.ForyCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.fory.ForyCodecFactoryTest]/[nested-class:Registration_is_mandatory]/[method:types_fory_handles_without_registration_are_always_supported()]
+      killingTestClass: org.jwcarman.codec.fory.ForyCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.fory.ForyCodecFactoryTest]
+    - line: 132
+      method: supports
+      methodDesc: (Ljava/lang/Class;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [26]
+      status: KILLED
+      killingTest: org.jwcarman.codec.fory.ForyCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.fory.ForyCodecFactoryTest]/[nested-class:Registration_is_mandatory]/[method:supports_reports_registration()]
+      killingTestClass: org.jwcarman.codec.fory.ForyCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.fory.ForyCodecFactoryTest]
+    - line: 132
+      method: supports
+      methodDesc: (Ljava/lang/Class;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [26]
+      status: KILLED
+      killingTest: org.jwcarman.codec.fory.ForyCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.fory.ForyCodecFactoryTest]/[nested-class:Registration_is_mandatory]/[method:supports_reports_registration()]
+      killingTestClass: org.jwcarman.codec.fory.ForyCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.fory.ForyCodecFactoryTest]
+    - line: 133
+      method: lambda$supports$0
+      methodDesc: (Ljava/lang/Class;Lorg/apache/fory/Fory;)Ljava/lang/Boolean;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.codec.fory.ForyCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.fory.ForyCodecFactoryTest]/[nested-class:Registration_is_mandatory]/[method:supports_reports_registration()]
+      killingTestClass: org.jwcarman.codec.fory.ForyCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.fory.ForyCodecFactoryTest]
+    - line: 133
+      method: lambda$supports$0
+      methodDesc: (Ljava/lang/Class;Lorg/apache/fory/Fory;)Ljava/lang/Boolean;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.codec.fory.ForyCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.fory.ForyCodecFactoryTest]/[nested-class:Registration_is_mandatory]/[method:a_caller_supplied_fory_without_registration_is_still_a_fory_decision()]
+      killingTestClass: org.jwcarman.codec.fory.ForyCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.fory.ForyCodecFactoryTest]
+    - line: 133
+      method: lambda$supports$0
+      methodDesc: (Ljava/lang/Class;Lorg/apache/fory/Fory;)Ljava/lang/Boolean;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [11]
+      status: KILLED
+      killingTest: org.jwcarman.codec.fory.ForyCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.fory.ForyCodecFactoryTest]/[nested-class:Registration_is_mandatory]/[method:supports_reports_registration()]
+      killingTestClass: org.jwcarman.codec.fory.ForyCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.fory.ForyCodecFactoryTest]
+    - line: 133
+      method: lambda$supports$0
+      methodDesc: (Ljava/lang/Class;Lorg/apache/fory/Fory;)Ljava/lang/Boolean;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [11]
+      status: KILLED
+      killingTest: org.jwcarman.codec.fory.ForyCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.fory.ForyCodecFactoryTest]/[nested-class:Registration_is_mandatory]/[method:supports_reports_registration()]
+      killingTestClass: org.jwcarman.codec.fory.ForyCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.fory.ForyCodecFactoryTest]
+    - line: 133
+      method: lambda$supports$0
+      methodDesc: (Ljava/lang/Class;Lorg/apache/fory/Fory;)Ljava/lang/Boolean;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [22]
+      status: KILLED
+      killingTest: org.jwcarman.codec.fory.ForyCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.fory.ForyCodecFactoryTest]/[nested-class:Registration_is_mandatory]/[method:supports_reports_registration()]
+      killingTestClass: org.jwcarman.codec.fory.ForyCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.fory.ForyCodecFactoryTest]
+    - line: 138
+      method: needsRegistration
+      methodDesc: (Ljava/lang/Class;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.codec.fory.ForyCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.fory.ForyCodecFactoryTest]/[nested-class:Registration_is_mandatory]/[method:supports_reports_registration()]
+      killingTestClass: org.jwcarman.codec.fory.ForyCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.fory.ForyCodecFactoryTest]
+    - line: 138
+      method: needsRegistration
+      methodDesc: (Ljava/lang/Class;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [39]
+      status: KILLED
+      killingTest: org.jwcarman.codec.fory.ForyCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.fory.ForyCodecFactoryTest]/[nested-class:Registration_is_mandatory]/[method:types_fory_handles_without_registration_are_always_supported()]
+      killingTestClass: org.jwcarman.codec.fory.ForyCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.fory.ForyCodecFactoryTest]
+    - line: 139
+      method: needsRegistration
+      methodDesc: (Ljava/lang/Class;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.codec.fory.ForyCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.fory.ForyCodecFactoryTest]/[nested-class:Registration_is_mandatory]/[method:supports_reports_registration()]
+      killingTestClass: org.jwcarman.codec.fory.ForyCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.fory.ForyCodecFactoryTest]
+    - line: 139
+      method: needsRegistration
+      methodDesc: (Ljava/lang/Class;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [10]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.codec.fory.ForyCodecFactoryTest]
+    - line: 140
+      method: needsRegistration
+      methodDesc: (Ljava/lang/Class;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [16]
+      status: KILLED
+      killingTest: org.jwcarman.codec.fory.ForyCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.fory.ForyCodecFactoryTest]/[nested-class:Registration_is_mandatory]/[method:supports_reports_registration()]
+      killingTestClass: org.jwcarman.codec.fory.ForyCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.fory.ForyCodecFactoryTest]
+    - line: 140
+      method: needsRegistration
+      methodDesc: (Ljava/lang/Class;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [16]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.codec.fory.ForyCodecFactoryTest]
+    - line: 141
+      method: needsRegistration
+      methodDesc: (Ljava/lang/Class;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [23]
+      status: KILLED
+      killingTest: org.jwcarman.codec.fory.ForyCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.fory.ForyCodecFactoryTest]/[nested-class:Registration_is_mandatory]/[method:supports_reports_registration()]
+      killingTestClass: org.jwcarman.codec.fory.ForyCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.fory.ForyCodecFactoryTest]
+    - line: 141
+      method: needsRegistration
+      methodDesc: (Ljava/lang/Class;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [23]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.codec.fory.ForyCodecFactoryTest]
+    - line: 142
+      method: needsRegistration
+      methodDesc: (Ljava/lang/Class;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [30]
+      status: KILLED
+      killingTest: org.jwcarman.codec.fory.ForyCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.fory.ForyCodecFactoryTest]/[nested-class:Registration_is_mandatory]/[method:supports_reports_registration()]
+      killingTestClass: org.jwcarman.codec.fory.ForyCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.fory.ForyCodecFactoryTest]
+    - line: 142
+      method: needsRegistration
+      methodDesc: (Ljava/lang/Class;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [30]
+      status: KILLED
+      killingTest: org.jwcarman.codec.fory.ForyCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.fory.ForyCodecFactoryTest]/[nested-class:Registration_is_mandatory]/[method:types_fory_handles_without_registration_are_always_supported()]
+      killingTestClass: org.jwcarman.codec.fory.ForyCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.fory.ForyCodecFactoryTest]
+    - line: 147
+      method: requireRegistered
+      methodDesc: (Ljava/lang/reflect/Type;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [12]
+      status: KILLED
+      killingTest: org.jwcarman.codec.fory.ForyCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.fory.ForyCodecFactoryTest]/[nested-class:Registration_is_mandatory]/[method:creating_a_codec_for_an_unregistered_class_fails_fast()]
+      killingTestClass: org.jwcarman.codec.fory.ForyCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.fory.ForyCodecFactoryTest]
+    - line: 148
+      method: requireRegistered
+      methodDesc: (Ljava/lang/reflect/Type;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [17]
+      status: KILLED
+      killingTest: org.jwcarman.codec.fory.ForyCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.fory.ForyCodecFactoryTest]/[nested-class:Registration_is_mandatory]/[method:creating_a_codec_for_an_unregistered_class_fails_fast()]
+      killingTestClass: org.jwcarman.codec.fory.ForyCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.fory.ForyCodecFactoryTest]
+    - line: 148
+      method: requireRegistered
+      methodDesc: (Ljava/lang/reflect/Type;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [17]
+      status: KILLED
+      killingTest: org.jwcarman.codec.fory.ForyCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.fory.ForyCodecFactoryTest]/[nested-class:Failures]/[method:decoding_null_is_a_programmer_error()]
+      killingTestClass: org.jwcarman.codec.fory.ForyCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.fory.ForyCodecFactoryTest]
+    - line: 157
+      method: collectUnregistered
+      methodDesc: (Ljava/lang/reflect/Type;Ljava/util/List;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.codec.fory.ForyCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.fory.ForyCodecFactoryTest]/[nested-class:Registration_is_mandatory]/[method:creating_a_codec_for_an_unregistered_class_fails_fast()]
+      killingTestClass: org.jwcarman.codec.fory.ForyCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.fory.ForyCodecFactoryTest]
+    - line: 157
+      method: collectUnregistered
+      methodDesc: (Ljava/lang/reflect/Type;Ljava/util/List;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.codec.fory.ForyCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.fory.ForyCodecFactoryTest]/[nested-class:Registration_is_mandatory]/[method:a_generic_array_of_registered_classes_is_accepted()]
+      killingTestClass: org.jwcarman.codec.fory.ForyCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.fory.ForyCodecFactoryTest]
+    - line: 158
+      method: collectUnregistered
+      methodDesc: (Ljava/lang/reflect/Type;Ljava/util/List;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [14]
+      status: KILLED
+      killingTest: org.jwcarman.codec.fory.ForyCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.fory.ForyCodecFactoryTest]/[nested-class:Registration_is_mandatory]/[method:creating_a_codec_for_an_unregistered_class_fails_fast()]
+      killingTestClass: org.jwcarman.codec.fory.ForyCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.fory.ForyCodecFactoryTest]
+    - line: 158
+      method: collectUnregistered
+      methodDesc: (Ljava/lang/reflect/Type;Ljava/util/List;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [14]
+      status: KILLED
+      killingTest: org.jwcarman.codec.fory.ForyCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.fory.ForyCodecFactoryTest]/[nested-class:Failures]/[method:decoding_null_is_a_programmer_error()]
+      killingTestClass: org.jwcarman.codec.fory.ForyCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.fory.ForyCodecFactoryTest]
+    - line: 161
+      method: collectUnregistered
+      methodDesc: (Ljava/lang/reflect/Type;Ljava/util/List;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [27]
+      status: KILLED
+      killingTest: org.jwcarman.codec.fory.ForyCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.fory.ForyCodecFactoryTest]/[nested-class:Registration_is_mandatory]/[method:an_unregistered_type_argument_is_caught_at_creation()]
+      killingTestClass: org.jwcarman.codec.fory.ForyCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.fory.ForyCodecFactoryTest]
+    - line: 161
+      method: collectUnregistered
+      methodDesc: (Ljava/lang/reflect/Type;Ljava/util/List;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [27]
+      status: KILLED
+      killingTest: org.jwcarman.codec.fory.ForyCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.fory.ForyCodecFactoryTest]/[nested-class:Registration_is_mandatory]/[method:a_generic_array_of_registered_classes_is_accepted()]
+      killingTestClass: org.jwcarman.codec.fory.ForyCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.fory.ForyCodecFactoryTest]
+    - line: 162
+      method: collectUnregistered
+      methodDesc: (Ljava/lang/reflect/Type;Ljava/util/List;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [37]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.codec.fory.ForyCodecFactoryTest]
+    - line: 164
+      method: collectUnregistered
+      methodDesc: (Ljava/lang/reflect/Type;Ljava/util/List;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [62]
+      status: KILLED
+      killingTest: org.jwcarman.codec.fory.ForyCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.fory.ForyCodecFactoryTest]/[nested-class:Registration_is_mandatory]/[method:an_unregistered_type_argument_is_caught_at_creation()]
+      killingTestClass: org.jwcarman.codec.fory.ForyCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.fory.ForyCodecFactoryTest]
+    - line: 166
+      method: collectUnregistered
+      methodDesc: (Ljava/lang/reflect/Type;Ljava/util/List;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [75]
+      status: KILLED
+      killingTest: org.jwcarman.codec.fory.ForyCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.fory.ForyCodecFactoryTest]/[nested-class:Registration_is_mandatory]/[method:an_unregistered_class_inside_a_generic_array_is_rejected()]
+      killingTestClass: org.jwcarman.codec.fory.ForyCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.fory.ForyCodecFactoryTest]
+    - line: 166
+      method: collectUnregistered
+      methodDesc: (Ljava/lang/reflect/Type;Ljava/util/List;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [75]
+      status: KILLED
+      killingTest: org.jwcarman.codec.fory.ForyCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.fory.ForyCodecFactoryTest]/[nested-class:Registration_is_mandatory]/[method:a_wildcard_type_argument_is_not_a_registration_concern()]
+      killingTestClass: org.jwcarman.codec.fory.ForyCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.fory.ForyCodecFactoryTest]
+    - line: 167
+      method: collectUnregistered
+      methodDesc: (Ljava/lang/reflect/Type;Ljava/util/List;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [85]
+      status: KILLED
+      killingTest: org.jwcarman.codec.fory.ForyCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.fory.ForyCodecFactoryTest]/[nested-class:Registration_is_mandatory]/[method:an_unregistered_class_inside_a_generic_array_is_rejected()]
+      killingTestClass: org.jwcarman.codec.fory.ForyCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.fory.ForyCodecFactoryTest]

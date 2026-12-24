@@ -1,0 +1,114 @@
+classPath:
+- {name: org.jwcarman.codec.Codec, hash: 1166749537, hierarchicalHash: 458b2f61}
+- {name: org.jwcarman.codec.Codec$1, hash: 3063159247, hierarchicalHash: fc1f4930}
+- {name: org.jwcarman.codec.Codec$2, hash: 3954443433, hierarchicalHash: 1313f340a}
+- {name: org.jwcarman.codec.Codec$3, hash: 2273792704, hierarchicalHash: cd128221}
+- {name: org.jwcarman.codec.CodecException, hash: 1088324764, hierarchicalHash: 40de849c}
+- {name: org.jwcarman.codec.CodecFactory, hash: 2851528869, hierarchicalHash: a9f6e0a5}
+- {name: org.jwcarman.codec.InvalidPayloadException, hash: 984322563, hierarchicalHash: 7b8a169f}
+- {name: org.jwcarman.codec.InvalidValueException, hash: 3593113482, hierarchicalHash: '117091426'}
+- {name: org.jwcarman.codec.TransientCodecException, hash: 1377079830, hierarchicalHash: 92f316b2}
+- {name: org.jwcarman.codec.UnsupportedFormatException, hash: 2737477267, hierarchicalHash: e4091b2f}
+- {name: org.jwcarman.codec.package-info, hash: 1421287489, hierarchicalHash: 54b72041}
+- {name: org.jwcarman.codec.protobuf.ProtobufCodec, hash: 3076181865, hierarchicalHash: b75acf69}
+- {name: org.jwcarman.codec.protobuf.ProtobufCodecFactory, hash: 85512398, hierarchicalHash: 518d0ce}
+- {name: org.jwcarman.codec.protobuf.ProtobufCodecFactoryTest, hash: 1910603452, hierarchicalHash: 71e17ebc}
+- {name: org.jwcarman.codec.protobuf.ProtobufCodecFactoryTest$1, hash: 450242030, hierarchicalHash: 12ad0f41d}
+- {name: org.jwcarman.codec.protobuf.ProtobufCodecFactoryTest$2, hash: 607583940, hierarchicalHash: 13431ccf3}
+- {name: org.jwcarman.codec.protobuf.ProtobufCodecFactoryTest$BrokenMessage, hash: 3018169120,
+  hierarchicalHash: 188deb0b9}
+- {name: org.jwcarman.codec.protobuf.TestMessages, hash: 2855869268, hierarchicalHash: 1766abe15}
+- {name: org.jwcarman.codec.protobuf.TestMessages$Address, hash: 3041144887, hierarchicalHash: 1c294e268}
+- {name: org.jwcarman.codec.protobuf.TestMessages$Address$1, hash: 3802984456, hierarchicalHash: 25e1d22ba}
+- {name: org.jwcarman.codec.protobuf.TestMessages$Address$Builder, hash: 2608279227,
+  hierarchicalHash: 24e0c3e6f}
+- {name: org.jwcarman.codec.protobuf.TestMessages$AddressOrBuilder, hash: 3827531118,
+  hierarchicalHash: 18e5c98c2}
+- {name: org.jwcarman.codec.protobuf.TestMessages$Person, hash: 1304075665, hierarchicalHash: 15b0b4fc2}
+- {name: org.jwcarman.codec.protobuf.TestMessages$Person$1, hash: 608693790, hierarchicalHash: 1382e8e2a}
+- {name: org.jwcarman.codec.protobuf.TestMessages$Person$Builder, hash: 2004837938,
+  hierarchicalHash: 1c28ae340}
+- {name: org.jwcarman.codec.protobuf.TestMessages$PersonOrBuilder, hash: 724362510,
+  hierarchicalHash: d5660062}
+- {name: org.jwcarman.codec.protobuf.package-info, hash: 458171370, hierarchicalHash: 1b4f23ea}
+files:
+- name: ProtobufCodec.java
+  classes:
+  - name: org.jwcarman.codec.protobuf.ProtobufCodec
+    mutants:
+    - line: 44
+      method: encode
+      methodDesc: (Ljava/lang/Object;)[B
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [8]
+      status: KILLED
+      killingTest: org.jwcarman.codec.protobuf.ProtobufCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.protobuf.ProtobufCodecFactoryTest]/[method:shouldHandleEmptyMessage()]
+      killingTestClass: org.jwcarman.codec.protobuf.ProtobufCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.protobuf.ProtobufCodecFactoryTest]
+    - line: 50
+      method: decode
+      methodDesc: ([B)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [11]
+      status: KILLED
+      killingTest: org.jwcarman.codec.protobuf.ProtobufCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.protobuf.ProtobufCodecFactoryTest]/[method:shouldHandleEmptyMessage()]
+      killingTestClass: org.jwcarman.codec.protobuf.ProtobufCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.protobuf.ProtobufCodecFactoryTest]
+- name: ProtobufCodecFactory.java
+  classes:
+  - name: org.jwcarman.codec.protobuf.ProtobufCodecFactory
+    mutants:
+    - line: 40
+      method: create
+      methodDesc: (Lorg/jwcarman/specular/TypeRef;)Lorg/jwcarman/codec/Codec;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.codec.protobuf.ProtobufCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.protobuf.ProtobufCodecFactoryTest]/[method:shouldThrowForParameterizedType()]
+      killingTestClass: org.jwcarman.codec.protobuf.ProtobufCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.protobuf.ProtobufCodecFactoryTest]
+    - line: 40
+      method: create
+      methodDesc: (Lorg/jwcarman/specular/TypeRef;)Lorg/jwcarman/codec/Codec;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.codec.protobuf.ProtobufCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.protobuf.ProtobufCodecFactoryTest]/[method:shouldThrowForNonProtobufType()]
+      killingTestClass: org.jwcarman.codec.protobuf.ProtobufCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.protobuf.ProtobufCodecFactoryTest]
+    - line: 45
+      method: create
+      methodDesc: (Lorg/jwcarman/specular/TypeRef;)Lorg/jwcarman/codec/Codec;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [31]
+      status: KILLED
+      killingTest: org.jwcarman.codec.protobuf.ProtobufCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.protobuf.ProtobufCodecFactoryTest]/[method:shouldThrowForNonProtobufType()]
+      killingTestClass: org.jwcarman.codec.protobuf.ProtobufCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.protobuf.ProtobufCodecFactoryTest]
+    - line: 45
+      method: create
+      methodDesc: (Lorg/jwcarman/specular/TypeRef;)Lorg/jwcarman/codec/Codec;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [31]
+      status: KILLED
+      killingTest: org.jwcarman.codec.protobuf.ProtobufCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.protobuf.ProtobufCodecFactoryTest]/[method:shouldThrowWhenParserReflectionFails()]
+      killingTestClass: org.jwcarman.codec.protobuf.ProtobufCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.protobuf.ProtobufCodecFactoryTest]
+    - line: 50
+      method: create
+      methodDesc: (Lorg/jwcarman/specular/TypeRef;)Lorg/jwcarman/codec/Codec;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [58]
+      status: KILLED
+      killingTest: org.jwcarman.codec.protobuf.ProtobufCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.protobuf.ProtobufCodecFactoryTest]/[method:shouldReportInvalidBytesAsInvalidPayload()]
+      killingTestClass: org.jwcarman.codec.protobuf.ProtobufCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.protobuf.ProtobufCodecFactoryTest]
+    - line: 58
+      method: getParser
+      methodDesc: (Ljava/lang/Class;)Lcom/google/protobuf/Parser;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [23]
+      status: KILLED
+      killingTest: org.jwcarman.codec.protobuf.ProtobufCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.protobuf.ProtobufCodecFactoryTest]/[method:shouldReportInvalidBytesAsInvalidPayload()]
+      killingTestClass: org.jwcarman.codec.protobuf.ProtobufCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.protobuf.ProtobufCodecFactoryTest]

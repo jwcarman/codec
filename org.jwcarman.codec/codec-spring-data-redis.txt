@@ -1,0 +1,96 @@
+classPath:
+- {name: org.jwcarman.codec.Codec, hash: 1166749537, hierarchicalHash: 458b2f61}
+- {name: org.jwcarman.codec.Codec$1, hash: 3063159247, hierarchicalHash: fc1f4930}
+- {name: org.jwcarman.codec.Codec$2, hash: 3954443433, hierarchicalHash: 1313f340a}
+- {name: org.jwcarman.codec.Codec$3, hash: 2273792704, hierarchicalHash: cd128221}
+- {name: org.jwcarman.codec.CodecException, hash: 1088324764, hierarchicalHash: 40de849c}
+- {name: org.jwcarman.codec.CodecFactory, hash: 2851528869, hierarchicalHash: a9f6e0a5}
+- {name: org.jwcarman.codec.InvalidPayloadException, hash: 984322563, hierarchicalHash: 7b8a169f}
+- {name: org.jwcarman.codec.InvalidValueException, hash: 3593113482, hierarchicalHash: '117091426'}
+- {name: org.jwcarman.codec.TransientCodecException, hash: 1377079830, hierarchicalHash: 92f316b2}
+- {name: org.jwcarman.codec.UnsupportedFormatException, hash: 2737477267, hierarchicalHash: e4091b2f}
+- {name: org.jwcarman.codec.package-info, hash: 1421287489, hierarchicalHash: 54b72041}
+- {name: org.jwcarman.codec.redis.CodecRedisSerializer, hash: 1864162117, hierarchicalHash: 6f1cdb45}
+- {name: org.jwcarman.codec.redis.CodecRedisSerializerTest, hash: 574539083, hierarchicalHash: 223ec54b}
+- {name: org.jwcarman.codec.redis.CodecRedisSerializerTest$1, hash: 2454593707, hierarchicalHash: b48ce5f6}
+- {name: org.jwcarman.codec.redis.CodecRedisSerializerTest$Adapting, hash: 2073062580,
+  hierarchicalHash: 9dcf31ff}
+- {name: org.jwcarman.codec.redis.CodecRedisSerializerTest$Adapting$1, hash: 1974048392,
+  hierarchicalHash: f13a033c}
+- {name: org.jwcarman.codec.redis.CodecRedisSerializerTest$Serialization_pair, hash: 2906065197,
+  hierarchicalHash: cf75ce78}
+- {name: org.jwcarman.codec.redis.CodecRedisSerializerTest$Target_type, hash: 2071746916,
+  hierarchicalHash: 9dbb1eaf}
+- {name: org.jwcarman.codec.redis.CodecRedisSerializerTest$Target_type$1, hash: 221453694,
+  hierarchicalHash: 88af76e2}
+- {name: org.jwcarman.codec.redis.CodecRedisSerializerTest$Validation, hash: 4104203201,
+  hierarchicalHash: 116dff10c}
+- {name: org.jwcarman.codec.redis.package-info, hash: 1915298445, hierarchicalHash: 7229228d}
+files:
+- name: CodecRedisSerializer.java
+  classes:
+  - name: org.jwcarman.codec.redis.CodecRedisSerializer
+    mutants:
+    - line: 60
+      method: of
+      methodDesc: (Lorg/jwcarman/codec/Codec;)Lorg/jwcarman/codec/redis/CodecRedisSerializer;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [15]
+      status: KILLED
+      killingTest: org.jwcarman.codec.redis.CodecRedisSerializerTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.redis.CodecRedisSerializerTest]/[nested-class:Target_type]/[method:is_object_when_the_type_is_not_given()]
+      killingTestClass: org.jwcarman.codec.redis.CodecRedisSerializerTest
+      coveringTestClasses: [org.jwcarman.codec.redis.CodecRedisSerializerTest]
+    - line: 75
+      method: of
+      methodDesc: (Lorg/jwcarman/codec/Codec;Ljava/lang/Class;)Lorg/jwcarman/codec/redis/CodecRedisSerializer;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [20]
+      status: KILLED
+      killingTest: org.jwcarman.codec.redis.CodecRedisSerializerTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.redis.CodecRedisSerializerTest]/[nested-class:Target_type]/[method:is_the_given_type()]
+      killingTestClass: org.jwcarman.codec.redis.CodecRedisSerializerTest
+      coveringTestClasses: [org.jwcarman.codec.redis.CodecRedisSerializerTest]
+    - line: 92
+      method: of
+      methodDesc: (Lorg/jwcarman/codec/CodecFactory;Ljava/lang/Class;)Lorg/jwcarman/codec/redis/CodecRedisSerializer;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [20]
+      status: KILLED
+      killingTest: org.jwcarman.codec.redis.CodecRedisSerializerTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.redis.CodecRedisSerializerTest]/[nested-class:Target_type]/[method:is_taken_from_the_factory_form()]
+      killingTestClass: org.jwcarman.codec.redis.CodecRedisSerializerTest
+      coveringTestClasses: [org.jwcarman.codec.redis.CodecRedisSerializerTest]
+    - line: 106
+      method: serializationPair
+      methodDesc: ()Lorg/springframework/data/redis/serializer/RedisSerializationContext$SerializationPair;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.codec.redis.CodecRedisSerializerTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.redis.CodecRedisSerializerTest]/[nested-class:Serialization_pair]/[method:reads_and_writes_through_the_serializer()]
+      killingTestClass: org.jwcarman.codec.redis.CodecRedisSerializerTest
+      coveringTestClasses: [org.jwcarman.codec.redis.CodecRedisSerializerTest]
+    - line: 111
+      method: serialize
+      methodDesc: (Ljava/lang/Object;)[B
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.codec.redis.CodecRedisSerializerTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.redis.CodecRedisSerializerTest]/[nested-class:Target_type]/[method:is_taken_from_the_factory_form()]
+      killingTestClass: org.jwcarman.codec.redis.CodecRedisSerializerTest
+      coveringTestClasses: [org.jwcarman.codec.redis.CodecRedisSerializerTest]
+    - line: 116
+      method: deserialize
+      methodDesc: ([B)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.codec.redis.CodecRedisSerializerTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.redis.CodecRedisSerializerTest]/[nested-class:Adapting]/[method:deserializes_through_the_codec()]
+      killingTestClass: org.jwcarman.codec.redis.CodecRedisSerializerTest
+      coveringTestClasses: [org.jwcarman.codec.redis.CodecRedisSerializerTest]
+    - line: 121
+      method: getTargetType
+      methodDesc: ()Ljava/lang/Class;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.codec.redis.CodecRedisSerializerTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.redis.CodecRedisSerializerTest]/[nested-class:Target_type]/[method:is_object_when_the_type_is_not_given()]
+      killingTestClass: org.jwcarman.codec.redis.CodecRedisSerializerTest
+      coveringTestClasses: [org.jwcarman.codec.redis.CodecRedisSerializerTest]

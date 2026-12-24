@@ -269,15 +269,12 @@ class BoundedDataKeyStrategyTest {
         var futures = new java.util.ArrayList<java.util.concurrent.Future<?>>();
         for (int t = 0; t < threads; t++) {
           futures.add(
-              executor.submit(
-                  () -> {
-                    for (int i = 0; i < perThread; i++) {
-                      DataKey dk = strategy.acquire(provider);
-                      results
-                          .computeIfAbsent(dk.keyId(), k -> new AtomicInteger())
-                          .incrementAndGet();
-                    }
-                  }));
+              executor.submit(() -> {
+                for (int i = 0; i < perThread; i++) {
+                  DataKey dk = strategy.acquire(provider);
+                  results.computeIfAbsent(dk.keyId(), k -> new AtomicInteger()).incrementAndGet();
+                }
+              }));
         }
         for (var f : futures) {
           f.get();

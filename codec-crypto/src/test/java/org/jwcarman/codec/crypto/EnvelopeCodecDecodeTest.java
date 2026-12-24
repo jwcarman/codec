@@ -393,13 +393,12 @@ class EnvelopeCodecDecodeTest {
           EnvelopeCodec.builder(malicious).allowedKeyIds(id -> false).build();
       assertThatExceptionOfType(DecryptionException.class)
           .isThrownBy(() -> restrictive.decode(message))
-          .satisfies(
-              e -> {
-                String msg = e.getMessage();
-                assertThat(msg.length()).isLessThanOrEqualTo(100);
-                boolean hasControlChar = msg.chars().anyMatch(c -> c < 0x20 || c == 0x7F);
-                assertThat(hasControlChar).isFalse();
-              });
+          .satisfies(e -> {
+            String msg = e.getMessage();
+            assertThat(msg.length()).isLessThanOrEqualTo(100);
+            boolean hasControlChar = msg.chars().anyMatch(c -> c < 0x20 || c == 0x7F);
+            assertThat(hasControlChar).isFalse();
+          });
     }
   }
 

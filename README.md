@@ -1,4 +1,9 @@
-# Codec
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo/lockup-dark.svg">
+    <img alt="Codec" src="docs/assets/logo/lockup.svg" width="420">
+  </picture>
+</h1>
 
 [![CI](https://github.com/jwcarman/codec/actions/workflows/maven.yml/badge.svg)](https://github.com/jwcarman/codec/actions/workflows/maven.yml)
 [![Maven Central](https://img.shields.io/maven-central/v/org.jwcarman.codec/codec-core)](https://central.sonatype.com/namespace/org.jwcarman.codec)

@@ -28,14 +28,18 @@ validation:
   links:
     absolute_links: warn
 
-# Process artifacts (specs) and internal working notes stay out of the site.
+# Process artifacts (specs), internal working notes and the theme overrides stay out of the site.
 exclude_docs: |
+  /overrides/
   /requirements.*
   /superpowers/
   /native-image-hints.md
 
 theme:
   name: material
+  custom_dir: docs/overrides
+  logo: assets/logo/bytes-small-dark.svg
+  favicon: assets/logo/favicon.svg
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default

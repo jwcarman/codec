@@ -6,6 +6,11 @@ hide:
 
 <div class="jw-hero" markdown>
 
+<p class="jw-hero__logo">
+  <img src="assets/logo/bytes.svg#only-light" alt="" width="112" height="112">
+  <img src="assets/logo/bytes-dark.svg#only-dark" alt="" width="112" height="112">
+</p>
+
 # Codec
 
 <p class="jw-hero__tagline">Type-safe serialization abstraction for Java.</p>

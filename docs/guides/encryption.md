@@ -365,10 +365,10 @@ availability failures — must propagate as an ordinary runtime exception, which
 
 `codec-crypto` is checked against external references and mechanical
 adversaries, not only against its own tests. The `ci` Maven profile runs
-known-answer tests against NIST and RFC vectors, mutation testing (PIT, 85%
-mutation / 90% line-coverage thresholds), and static security analysis
+known-answer tests against NIST and RFC vectors, and static security analysis
 (SpotBugs with the findsecbugs plugin) for this module; the `fuzz` profile
-runs the decoder's Jazzer fuzz targets live for a bounded duration. See the
+runs the decoder's Jazzer fuzz targets live for a bounded duration. A separate
+workflow runs mutation testing (PIT). See the
 [Threat Model](threat-model.md) for what this program does and does not cover,
 what's defended and how, and an independent-review checklist for an outside
 cryptographer.

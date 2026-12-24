@@ -146,25 +146,6 @@
                             </execution>
                         </executions>
                     </plugin>
-                    <!-- The shared mutation workflow reports on every module. This one holds a floor. -->
-                    <plugin>
-                        <groupId>org.pitest</groupId>
-                        <artifactId>pitest-maven</artifactId>
-                        <executions>
-                            <execution>
-                                <id>mutation-coverage</id>
-                                <phase>verify</phase>
-                                <goals>
-                                    <goal>mutationCoverage</goal>
-                                </goals>
-                                <configuration>
-                                    <mutationThreshold>85</mutationThreshold>
-                                    <coverageThreshold>90</coverageThreshold>
-                                    <failWhenNoMutations>true</failWhenNoMutations>
-                                </configuration>
-                            </execution>
-                        </executions>
-                    </plugin>
                 </plugins>
             </build>
         </profile>

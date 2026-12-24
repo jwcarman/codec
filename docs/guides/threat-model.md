@@ -99,8 +99,10 @@ combination:
   fuzzes both targets live, 120 seconds each, and a scheduled GitHub Actions
   workflow (`fuzz.yml`) runs it nightly, uploading any crashing input as a
   build artifact.
-- **Mutation testing**: PIT runs in the `ci` profile and fails the build below
-  85% mutation / 90% line coverage.
+- **Mutation testing**: a GitHub Actions workflow (`mutation.yml`) runs PIT over the
+  changed lines of every pull request and reports the mutants no test caught,
+  and over the whole module on every push to `main`. It reports; it does not
+  fail the build.
 - **Static analysis**: SpotBugs with the findsecbugs plugin runs in the `ci`
   profile at `effort=Max`, `threshold=Low`. One finding is excluded:
   `CIPHER_INTEGRITY` on `JceDataKeyProvider.wrapCipher`, a documented false

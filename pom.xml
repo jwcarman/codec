@@ -61,6 +61,7 @@
         <jacocoArgLine></jacocoArgLine>
 
         <!-- Dependency versions -->
+        <specular.version>0.6.0</specular.version>
         <spring-boot.version>4.1.1</spring-boot.version>
         <protobuf.version>4.36.2</protobuf.version>
         <fory.version>1.7.4</fory.version>
@@ -128,6 +129,11 @@
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
+            <dependency>
+                <groupId>org.jwcarman</groupId>
+                <artifactId>specular</artifactId>
+                <version>${specular.version}</version>
+            </dependency>
             <!-- The native compressors codec ships with. kafka-clients declares older versions of both
                  (lz4-java <= 1.11.0 carries GHSA-xx22-p4ch-683r); managing them here keeps every module,
                  and every transitive path, on the versions codec tests against. -->
@@ -164,15 +170,12 @@
                     <configuration>
                         <showWarnings>true</showWarnings>
                         <compilerArgs>
-                            <!-- Every lint category javac has, as errors, except:
-                                 - processing: "no processor claimed these annotations" from the JMH
+                            <!-- Every lint category javac has, as errors, except
+                                 processing: "no processor claimed these annotations" from the JMH
                                    annotation processor in codec-benchmarks; no defect semantics.
-                                 - unchecked: deliberately off. The one unchecked cast in the codebase
-                                   is TypeRef.rawClass(), the type-token bridge the type system cannot
-                                   express, and Java cannot write an unchecked cast without a warning.
-                                   Every other cast is a checked Class.cast or none. See spec 009 and
-                                   CLAUDE.md. -->
-                            <arg>-Xlint:all,-processing,-unchecked</arg>
+                                 Every cast is a checked Class.cast or none. See spec 009 and
+                                 CLAUDE.md. -->
+                            <arg>-Xlint:all,-processing</arg>
                             <arg>-Werror</arg>
                         </compilerArgs>
                     </configuration>
@@ -452,6 +455,9 @@ limitations under the License.]]></inlineHeader>
                                              is reported here and under non-test-scoped. Retested under Boot 4.1.1
                                              with dependency-plugin 3.11.0: both entries are still required. -->
                                         <ignoredUsedUndeclaredDependency>org.springframework.boot:spring-boot</ignoredUsedUndeclaredDependency>
+                                        <!-- Comes with codec-core, whose CodecFactory needs it to compile. The modules
+                                             that use a CodecFactory name TypeRef only in their tests. -->
+                                        <ignoredUsedUndeclaredDependency>org.jwcarman:specular</ignoredUsedUndeclaredDependency>
                                     </ignoredUsedUndeclaredDependencies>
                                     <ignoredUnusedDeclaredDependencies>
                                         <!-- The junit-jupiter aggregator supplies the engine at test runtime. -->
@@ -461,6 +467,9 @@ limitations under the License.]]></inlineHeader>
                                         <!-- Only test code references spring-boot classes directly, but it is a
                                              compile-scope transitive of spring-boot-autoconfigure, which is required. -->
                                         <ignoredNonTestScopedDependency>org.springframework.boot:spring-boot</ignoredNonTestScopedDependency>
+                                        <!-- Comes with codec-core, whose CodecFactory needs it to compile. The modules
+                                             that use a CodecFactory name TypeRef only in their tests. -->
+                                        <ignoredNonTestScopedDependency>org.jwcarman:specular</ignoredNonTestScopedDependency>
                                     </ignoredNonTestScopedDependencies>
                                 </configuration>
                             </execution>

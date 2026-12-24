@@ -15,6 +15,8 @@
  */
 package org.jwcarman.codec;
 
+import org.jwcarman.specular.TypeRef;
+
 /** Produces {@link Codec} instances for arbitrary types, backed by a serialization library. */
 public interface CodecFactory {
 

@@ -33,7 +33,7 @@ import org.junit.jupiter.api.Test;
 import org.jwcarman.codec.Codec;
 import org.jwcarman.codec.InvalidPayloadException;
 import org.jwcarman.codec.InvalidValueException;
-import org.jwcarman.codec.TypeRef;
+import org.jwcarman.specular.TypeRef;
 import tools.jackson.core.JacksonException;
 import tools.jackson.databind.ObjectMapper;
 

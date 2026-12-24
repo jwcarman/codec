@@ -19,7 +19,7 @@ import com.google.gson.Gson;
 import java.util.Objects;
 import org.jwcarman.codec.Codec;
 import org.jwcarman.codec.CodecFactory;
-import org.jwcarman.codec.TypeRef;
+import org.jwcarman.specular.TypeRef;
 
 /** Produces JSON codecs backed by a shared {@link Gson} instance. */
 public class GsonCodecFactory implements CodecFactory {
@@ -38,6 +38,6 @@ public class GsonCodecFactory implements CodecFactory {
   @Override
   public <T> Codec<T> create(TypeRef<T> typeRef) {
     Objects.requireNonNull(typeRef, "typeRef must not be null");
-    return new GsonCodec<>(gson, typeRef.getType());
+    return new GsonCodec<>(gson, typeRef.type());
   }
 }

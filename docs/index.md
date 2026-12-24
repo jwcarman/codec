@@ -98,7 +98,7 @@ tiny and pushes the backend decision to the classpath.
 
 | Module | What it is |
 |--------|------------|
-| `codec-core` | The SPI: `Codec`, `CodecFactory`, `TypeRef` — nothing else |
+| `codec-core` | The SPI: `Codec` and `CodecFactory`. Its one dependency is [Specular](https://jwcarman.org/specular/), for `TypeRef` |
 | `codec-transforms` | `Codec<byte[]>` transforms with no dependencies beyond `codec-core`: gzip, deflate, Base64, Base32, hex, checksum, text |
 | `codec-versioned` | Format versioning: a version header that lets the storage strategy change |
 | `codec-jackson` | Jackson 3.x (`tools.jackson`) JSON backend |

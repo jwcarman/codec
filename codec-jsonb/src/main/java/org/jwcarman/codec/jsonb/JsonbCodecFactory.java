@@ -19,7 +19,7 @@ import jakarta.json.bind.Jsonb;
 import java.util.Objects;
 import org.jwcarman.codec.Codec;
 import org.jwcarman.codec.CodecFactory;
-import org.jwcarman.codec.TypeRef;
+import org.jwcarman.specular.TypeRef;
 
 /**
  * A {@link CodecFactory} backed by Jakarta JSON Binding (JSON-B). Bring any {@link Jsonb} instance
@@ -52,6 +52,6 @@ public class JsonbCodecFactory implements CodecFactory {
   @Override
   public <T> Codec<T> create(TypeRef<T> typeRef) {
     Objects.requireNonNull(typeRef, "typeRef must not be null");
-    return new JsonbCodec<>(jsonb, typeRef.getType());
+    return new JsonbCodec<>(jsonb, typeRef.type());
   }
 }

@@ -20,7 +20,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.Objects;
 import org.jwcarman.codec.Codec;
 import org.jwcarman.codec.CodecFactory;
-import org.jwcarman.codec.TypeRef;
+import org.jwcarman.specular.TypeRef;
 
 /** Produces JSON codecs backed by a shared Jackson 2.x {@link ObjectMapper}. */
 public class Jackson2CodecFactory implements CodecFactory {
@@ -39,7 +39,7 @@ public class Jackson2CodecFactory implements CodecFactory {
   @Override
   public <T> Codec<T> create(TypeRef<T> typeRef) {
     Objects.requireNonNull(typeRef, "typeRef must not be null");
-    JavaType javaType = objectMapper.getTypeFactory().constructType(typeRef.getType());
+    JavaType javaType = objectMapper.getTypeFactory().constructType(typeRef.type());
     return new Jackson2Codec<>(objectMapper, javaType);
   }
 }

@@ -18,6 +18,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `CodecFactoryCustomizer`, a bean that adjusts the auto-configured `CodecFactory`, whichever
   backend it is for
 
+### Documentation
+- The Fory guide warns that class registration order is part of the stored format, and shows
+  how to give each class a fixed number
+
 ## [0.11.0] - 2026-12-24
 
 ### Breaking changes

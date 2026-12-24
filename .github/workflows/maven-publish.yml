@@ -1,53 +1,38 @@
-name: Publish package to the Maven Central Repository
+#
+# Copyright © 2026 James Carman
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+
+name: Publish to Maven Central
+
 on:
   release:
-    types: [created]
+    types:
+      - created
 
 permissions:
   contents: read
 
 jobs:
+  # Validates the tag, refuses a tag not on main, deploys signed artifacts with SBOMs, and
+  # attaches SLSA build provenance to the release. Secrets come from oss-secrets.
   publish:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-
-      # A release is cut from main only. main is protected (PR + green build), so this is what
-      # makes that protection reach Maven Central: a tag on any other commit stops here.
-      - name: Require the tagged commit to be on main
-        run: |
-          git fetch --no-tags origin main
-          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
-            echo "::error::$GITHUB_SHA is not on main; releases are cut from main only"
-            exit 1
-          fi
-
-      - name: Set up Maven Central Repository
-        uses: actions/setup-java@v6
-        with:
-          java-version: '25'
-          distribution: 'liberica'
-          server-id: central
-          server-username: MAVEN_USERNAME
-          server-password: MAVEN_PASSWORD
-          gpg-private-key: ${{ secrets.GPG_SIGNING_KEY }}
-          gpg-passphrase-env-var: MAVEN_GPG_PASSPHRASE
-
-      # processAllModules is required: codec-bom is deliberately parentless, and versions:set walks
-      # parent references, so without it the BOM keeps its -SNAPSHOT version and publishes that way.
-      # Maven Central artifacts are immutable, so this cannot be corrected after the fact.
-      # The tag name is passed through env rather than interpolated into the run: script, so that a
-      # tag containing shell metacharacters cannot inject commands.
-      - name: Set version
-        env:
-          RELEASE_TAG: ${{ github.event.release.tag_name }}
-        run: ./mvnw versions:set -DnewVersion="$RELEASE_TAG" -DprocessAllModules=true
-
-      - name: Publish package
-        run: ./mvnw -P release --batch-mode deploy
-        env:
-          MAVEN_USERNAME: ${{ secrets.CENTRAL_TOKEN_USERNAME }}
-          MAVEN_PASSWORD: ${{ secrets.CENTRAL_TOKEN_PASSWORD }}
-          MAVEN_GPG_PASSPHRASE: ${{ secrets.GPG_SIGNING_KEY_PASSWORD }}
+    uses: jwcarman/.github/.github/workflows/maven-publish.yml@951fc683634dbf10dd0317ae2c338589b0e627dc # 1.4.0
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    with:
+      tag: ${{ github.event.release.tag_name }}
+    secrets: inherit

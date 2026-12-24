@@ -29,6 +29,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `kafka-clients` 4.4.0 (from 4.2.1)
 - `lz4-java` 1.12.1 (from 1.11.3), `zstd-jni` 1.5.7-24 (from 1.5.7-17) and Fory 1.7.7
   (from 1.7.4)
+- Each release now carries an SBOM for every module, and build provenance showing which
+  commit and workflow produced it
 
 ### Fixed
 - **Polymorphic values inside a generic type could not be read back.**

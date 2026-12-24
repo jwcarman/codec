@@ -76,6 +76,24 @@
         </dependency>
     </dependencies>
 
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.pitest</groupId>
+                    <artifactId>pitest-maven</artifactId>
+                    <configuration>
+                        <!-- Jazzer runs these, and its agent does not work inside PIT. -->
+                        <excludedTestClasses>
+                            <param>org.jwcarman.codec.crypto.EnvelopeCodecDecodeFuzzTest</param>
+                            <param>org.jwcarman.codec.crypto.EnvelopeCodecMutationFuzzTest</param>
+                        </excludedTestClasses>
+                    </configuration>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+
     <profiles>
         <profile>
             <id>fuzz</id>
@@ -128,34 +146,10 @@
                             </execution>
                         </executions>
                     </plugin>
+                    <!-- The shared mutation workflow reports on every module. This one holds a floor. -->
                     <plugin>
                         <groupId>org.pitest</groupId>
                         <artifactId>pitest-maven</artifactId>
-                        <version>1.30.1</version>
-                        <dependencies>
-                            <dependency>
-                                <groupId>org.pitest</groupId>
-                                <artifactId>pitest-junit5-plugin</artifactId>
-                                <version>1.2.3</version>
-                            </dependency>
-                        </dependencies>
-                        <configuration>
-                            <targetClasses>
-                                <param>org.jwcarman.codec.crypto.*</param>
-                            </targetClasses>
-                            <excludedTestClasses>
-                                <param>org.jwcarman.codec.crypto.EnvelopeCodecDecodeFuzzTest</param>
-                                <param>org.jwcarman.codec.crypto.EnvelopeCodecMutationFuzzTest</param>
-                            </excludedTestClasses>
-                            <mutationThreshold>85</mutationThreshold>
-                            <coverageThreshold>90</coverageThreshold>
-                            <timestampedReports>false</timestampedReports>
-                            <outputFormats>
-                                <param>XML</param>
-                                <param>HTML</param>
-                            </outputFormats>
-                            <failWhenNoMutations>true</failWhenNoMutations>
-                        </configuration>
                         <executions>
                             <execution>
                                 <id>mutation-coverage</id>
@@ -163,6 +157,11 @@
                                 <goals>
                                     <goal>mutationCoverage</goal>
                                 </goals>
+                                <configuration>
+                                    <mutationThreshold>85</mutationThreshold>
+                                    <coverageThreshold>90</coverageThreshold>
+                                    <failWhenNoMutations>true</failWhenNoMutations>
+                                </configuration>
                             </execution>
                         </executions>
                     </plugin>

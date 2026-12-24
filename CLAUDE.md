@@ -13,4 +13,4 @@ though it is (a 64-bit ICV verified on unwrap) — a documented gap in the detec
 list, not a real finding, and specs 005/006 mandate AES-KW as the wrap scheme for this provider.
 See the comment in that file for the full analysis. Any other suppression remains forbidden.
 
-The build enforces this: javac runs with `-Xlint:all,-processing -Werror`, so any warning in an enabled category fails compilation. No unchecked cast is permitted: every cast is a checked `Class.cast` or none, and the type-token bridge the type system cannot express lives in Specular's `TypeRef.rawClass()`. A change that needs an unchecked cast is a design problem, not a candidate for an annotation.
+The build enforces this: javac runs with `-Xlint:all -Werror` (from oss-parent), so any warning fails compilation. Only `codec-benchmarks` turns one category off, `processing`, for the JMH annotation processor. No unchecked cast is permitted: every cast is a checked `Class.cast` or none, and the type-token bridge the type system cannot express lives in Specular's `TypeRef.rawClass()`. A change that needs an unchecked cast is a design problem, not a candidate for an annotation.

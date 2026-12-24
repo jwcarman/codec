@@ -50,11 +50,14 @@ public class JsonbCodecAutoConfiguration {
    * Creates the factory, reusing the application's {@link Jsonb} bean when one exists.
    *
    * @param jsonb provider of the application's JSON-B instance, if any
+   * @param customizers what the application adjusts about the factory
    * @return the codec factory
    */
   @Bean
   @ConditionalOnMissingBean(CodecFactory.class)
-  public JsonbCodecFactory jsonbCodecFactory(ObjectProvider<Jsonb> jsonb) {
-    return new JsonbCodecFactory(jsonb.getIfAvailable(JsonbBuilder::create));
+  public CodecFactory jsonbCodecFactory(
+      ObjectProvider<Jsonb> jsonb, ObjectProvider<CodecFactoryCustomizer> customizers) {
+    return CodecFactoryCustomizers.customize(
+        new JsonbCodecFactory(jsonb.getIfAvailable(JsonbBuilder::create)), customizers);
   }
 }

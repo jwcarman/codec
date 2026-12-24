@@ -20,6 +20,8 @@ The rules an agent needs:
 - Compression, encryption and text encodings are `Codec<byte[]>` transforms added with `andThen`,
   and decoding undoes them in reverse. Compress first, then encrypt, then encode as text:
   `codec.andThen(new GzipCodec()).andThen(envelope).andThen(Base64Codec.urlSafe())`.
+- `CodecFactory.andThen` adds a transform to every codec the factory creates. It returns a new factory.
+  With Spring Boot, do that in a `CodecFactoryCustomizer` bean: `codecs -> codecs.andThen(…)`.
 - Compression transforms refuse to decode past 64 MiB. Pass another limit to the constructor.
 - Every failure is an unchecked `CodecException` in one of four families, by what to do next:
   `InvalidValueException` (fix the value), `InvalidPayloadException` (quarantine the bytes),

@@ -74,6 +74,26 @@ case (a backend arriving transitively from another library) predictable. If no
 backend is on the classpath, no `CodecFactory` bean exists and injection fails
 with `NoSuchBeanDefinitionException` — add exactly one of the modules above.
 
+## Customizing
+
+A `CodecFactoryCustomizer` bean adjusts the auto-configured factory, whichever
+backend it is for. This one compresses and encrypts everything:
+
+```java
+@Bean
+CodecFactoryCustomizer compressedAndEncrypted(EnvelopeCodec envelope) {
+    return codecs -> codecs.andThen(new GzipCodec()).andThen(envelope);
+}
+```
+
+It affects everything that uses the `CodecFactory` bean, caches included. To
+transform only some of it, leave the bean alone and call `andThen` where it is
+used.
+
+Several customizers are applied in `@Order` order. Keep transforms in one, so
+that [their order](composition.md#chaining) is plain to see. A factory you
+define yourself, as below, is not customized.
+
 ## Overriding
 
 Every auto-configuration backs off if a `CodecFactory` bean already exists, so

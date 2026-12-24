@@ -41,11 +41,15 @@ public class JacksonCodecAutoConfiguration {
    * Creates the factory, reusing the application's {@link ObjectMapper} bean when one exists.
    *
    * @param objectMapper provider of the application's mapper, if any
+   * @param customizers what the application adjusts about the factory
    * @return the codec factory
    */
   @Bean
   @ConditionalOnMissingBean(CodecFactory.class)
-  public JacksonCodecFactory jacksonCodecFactory(ObjectProvider<ObjectMapper> objectMapper) {
-    return new JacksonCodecFactory(objectMapper.getIfAvailable(ObjectMapper::new));
+  public CodecFactory jacksonCodecFactory(
+      ObjectProvider<ObjectMapper> objectMapper,
+      ObjectProvider<CodecFactoryCustomizer> customizers) {
+    return CodecFactoryCustomizers.customize(
+        new JacksonCodecFactory(objectMapper.getIfAvailable(ObjectMapper::new)), customizers);
   }
 }

@@ -115,16 +115,17 @@ public class Lz4Codec extends CompressionStreamCodec {
   }
 
   /**
-   * Translates lz4-java's frame-descriptor failures into {@link IOException}. lz4-java reports a
-   * corrupt frame descriptor as a bare {@link RuntimeException} (or {@link
-   * IllegalArgumentException}), and because the stream reads concatenated frames that can happen on
-   * any read, not only the first, so every read is wrapped. This is the one place the codebase
-   * catches {@code RuntimeException}, and only to convert it to the {@link IOException} the base
-   * class maps to an invalid-payload rejection.
+   * Translates lz4-java's frame-descriptor failures into {@link IOException}. Before 1.12, lz4-java
+   * reports a corrupt frame descriptor as a bare {@link RuntimeException} (or {@link
+   * IllegalArgumentException}), and an application can still resolve such a version: {@code
+   * kafka-clients} 4.4.0 asks for 1.11.2. Because the stream reads concatenated frames that can
+   * happen on any read, not only the first, so every read is wrapped. This is the one place the
+   * codebase catches {@code RuntimeException}, and only to convert it to the {@link IOException}
+   * the base class maps to an invalid-payload rejection.
    */
-  private static final class FrameDescriptorSafeInputStream extends FilterInputStream {
+  static final class FrameDescriptorSafeInputStream extends FilterInputStream {
 
-    private FrameDescriptorSafeInputStream(InputStream in) {
+    FrameDescriptorSafeInputStream(InputStream in) {
       super(in);
     }
 

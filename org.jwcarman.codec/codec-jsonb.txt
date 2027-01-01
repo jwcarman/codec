@@ -1,8 +1,9 @@
 classPath:
-- {name: org.jwcarman.codec.Codec, hash: 1166749537, hierarchicalHash: 458b2f61}
-- {name: org.jwcarman.codec.Codec$1, hash: 3063159247, hierarchicalHash: fc1f4930}
-- {name: org.jwcarman.codec.Codec$2, hash: 3954443433, hierarchicalHash: 1313f340a}
-- {name: org.jwcarman.codec.Codec$3, hash: 2273792704, hierarchicalHash: cd128221}
+- {name: org.jwcarman.codec.BoundCodecFactory, hash: 712700182, hierarchicalHash: 2a7af116}
+- {name: org.jwcarman.codec.Codec, hash: 3767123264, hierarchicalHash: e089bd40}
+- {name: org.jwcarman.codec.Codec$1, hash: 3063159247, hierarchicalHash: 1971dd70f}
+- {name: org.jwcarman.codec.Codec$2, hash: 784925934, hierarchicalHash: 10f52c22e}
+- {name: org.jwcarman.codec.Codec$3, hash: 3316863749, hierarchicalHash: 1a63d1045}
 - {name: org.jwcarman.codec.CodecException, hash: 1088324764, hierarchicalHash: 40de849c}
 - {name: org.jwcarman.codec.CodecFactory, hash: 2054462915, hierarchicalHash: 7a749dc3}
 - {name: org.jwcarman.codec.CodecFactory$1, hash: 1058779053, hierarchicalHash: b9904d70}

@@ -1,8 +1,9 @@
 classPath:
-- {name: org.jwcarman.codec.Codec, hash: 1166749537, hierarchicalHash: 458b2f61}
-- {name: org.jwcarman.codec.Codec$1, hash: 3063159247, hierarchicalHash: fc1f4930}
-- {name: org.jwcarman.codec.Codec$2, hash: 3954443433, hierarchicalHash: 1313f340a}
-- {name: org.jwcarman.codec.Codec$3, hash: 2273792704, hierarchicalHash: cd128221}
+- {name: org.jwcarman.codec.BoundCodecFactory, hash: 712700182, hierarchicalHash: 2a7af116}
+- {name: org.jwcarman.codec.Codec, hash: 3767123264, hierarchicalHash: e089bd40}
+- {name: org.jwcarman.codec.Codec$1, hash: 3063159247, hierarchicalHash: 1971dd70f}
+- {name: org.jwcarman.codec.Codec$2, hash: 784925934, hierarchicalHash: 10f52c22e}
+- {name: org.jwcarman.codec.Codec$3, hash: 3316863749, hierarchicalHash: 1a63d1045}
 - {name: org.jwcarman.codec.CodecException, hash: 1088324764, hierarchicalHash: 40de849c}
 - {name: org.jwcarman.codec.CodecFactory, hash: 2054462915, hierarchicalHash: 7a749dc3}
 - {name: org.jwcarman.codec.CodecFactory$1, hash: 1058779053, hierarchicalHash: b9904d70}
@@ -40,8 +41,8 @@ classPath:
 - {name: org.jwcarman.codec.crypto.DirectDataKeyStrategyTest$CountingProvider, hash: 4251992641,
   hierarchicalHash: 15e889ed8}
 - {name: org.jwcarman.codec.crypto.EncryptionException, hash: 2310117172, hierarchicalHash: dbc6294a}
-- {name: org.jwcarman.codec.crypto.EnvelopeCodec, hash: 3180123596, hierarchicalHash: bd8cd5cc}
-- {name: org.jwcarman.codec.crypto.EnvelopeCodec$Builder, hash: 1574792232, hierarchicalHash: 11b6a41f4}
+- {name: org.jwcarman.codec.crypto.EnvelopeCodec, hash: 2812806277, hierarchicalHash: a7a80485}
+- {name: org.jwcarman.codec.crypto.EnvelopeCodec$Builder, hash: 1624918930, hierarchicalHash: '108825017'}
 - {name: org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest, hash: 1951459235, hierarchicalHash: 7450e7a3}
 - {name: org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest$Aad_matrix, hash: 3907950373,
   hierarchicalHash: 15d3f7ec8}
@@ -53,6 +54,19 @@ classPath:
   hierarchicalHash: 138d82970}
 - {name: org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest$Tamper_matrix, hash: 2166287625,
   hierarchicalHash: f56fd4ac}
+- {name: org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, hash: 968570568, hierarchicalHash: 39bb36c8}
+- {name: org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest$Binding, hash: 3541949991,
+  hierarchicalHash: 10cd914ef}
+- {name: org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest$Builder_settings, hash: 1942638341,
+  hierarchicalHash: ad8585cd}
+- {name: org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest$Builder_settings$1,
+  hash: 972354629, hierarchicalHash: adbf434a}
+- {name: org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest$EmptyProvider, hash: 2604186486,
+  hierarchicalHash: d4f3f23e}
+- {name: org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest$Mistakes_are_refused_at_once,
+  hash: 2224295889, hierarchicalHash: be4f4699}
+- {name: org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest$Re_encrypting_stored_data,
+  hash: 179430934, hierarchicalHash: 446d1cde}
 - {name: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, hash: 1152633642, hierarchicalHash: 44b3cb2a}
 - {name: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest$1, hash: 115556960, hierarchicalHash: 4b970d8a}
 - {name: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest$Admission, hash: 1555834892,
@@ -161,8 +175,8 @@ classPath:
 - {name: org.jwcarman.codec.crypto.ProviderInjectionTest$Operational_call_sites, hash: 2538026692,
   hierarchicalHash: a2b1586f}
 - {name: org.jwcarman.codec.crypto.Providers, hash: 3772878144, hierarchicalHash: e0e18d40}
-- {name: org.jwcarman.codec.crypto.WireFormatVectorTest, hash: 2779099112, hierarchicalHash: a5a5afe8}
-- {name: org.jwcarman.codec.crypto.WireFormatVectorTest$1, hash: 1106488009, hierarchicalHash: e7995ab1}
+- {name: org.jwcarman.codec.crypto.WireFormatVectorTest, hash: 3078372095, hierarchicalHash: b77c3aff}
+- {name: org.jwcarman.codec.crypto.WireFormatVectorTest$1, hash: 1106488009, hierarchicalHash: f96fe5c8}
 - {name: org.jwcarman.codec.crypto.package-info, hash: 2993890072, hierarchicalHash: b2732318}
 - {name: org.jwcarman.codec.package-info, hash: 1421287489, hierarchicalHash: 54b72041}
 - {name: org.jwcarman.codec.transform.checksum.ChecksumCodec, hash: 3844913561, hierarchicalHash: e52cb999}
@@ -194,7 +208,8 @@ files:
       killingTest: org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest]/[nested-class:Rolling]/[method:provider_failure_during_roll_propagates_and_never_reuses_the_expired_key()]
       killingTestClass: org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest
       coveringTestClasses: [org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 122
       method: <init>
       methodDesc: (JLjava/time/Duration;Ljava/util/function/LongSupplier;)V
@@ -204,7 +219,8 @@ files:
       killingTest: org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest]/[nested-class:Construction]/[method:rejects_zero_message_cap()]
       killingTestClass: org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest
       coveringTestClasses: [org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 122
       method: <init>
       methodDesc: (JLjava/time/Duration;Ljava/util/function/LongSupplier;)V
@@ -214,7 +230,8 @@ files:
       killingTest: org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest]/[nested-class:Construction]/[method:accepts_the_ceiling_exactly()]
       killingTestClass: org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest
       coveringTestClasses: [org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 122
       method: <init>
       methodDesc: (JLjava/time/Duration;Ljava/util/function/LongSupplier;)V
@@ -224,7 +241,8 @@ files:
       killingTest: org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest]/[nested-class:Construction]/[method:rejects_message_cap_over_two_to_the_24()]
       killingTestClass: org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest
       coveringTestClasses: [org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 126
       method: <init>
       methodDesc: (JLjava/time/Duration;Ljava/util/function/LongSupplier;)V
@@ -234,7 +252,8 @@ files:
       killingTest: org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest]/[nested-class:Construction]/[method:accepts_the_ceiling_exactly()]
       killingTestClass: org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest
       coveringTestClasses: [org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 126
       method: <init>
       methodDesc: (JLjava/time/Duration;Ljava/util/function/LongSupplier;)V
@@ -244,7 +263,8 @@ files:
       killingTest: org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest]/[nested-class:Construction]/[method:rejects_a_negative_max_age()]
       killingTestClass: org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest
       coveringTestClasses: [org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 129
       method: <init>
       methodDesc: (JLjava/time/Duration;Ljava/util/function/LongSupplier;)V
@@ -254,7 +274,8 @@ files:
       killingTest: org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest]/[nested-class:Construction]/[method:accepts_the_largest_representable_max_age()]
       killingTestClass: org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest
       coveringTestClasses: [org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 129
       method: <init>
       methodDesc: (JLjava/time/Duration;Ljava/util/function/LongSupplier;)V
@@ -264,7 +285,8 @@ files:
       killingTest: org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest]/[nested-class:Construction]/[method:rejects_a_max_age_the_ticker_cannot_represent()]
       killingTestClass: org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest
       coveringTestClasses: [org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 141
       method: acquire
       methodDesc: (Lorg/jwcarman/codec/crypto/DataKeyProvider;)Lorg/jwcarman/codec/crypto/DataKey;
@@ -272,7 +294,8 @@ files:
       indexes: [17]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 141
       method: acquire
       methodDesc: (Lorg/jwcarman/codec/crypto/DataKeyProvider;)Lorg/jwcarman/codec/crypto/DataKey;
@@ -282,7 +305,8 @@ files:
       killingTest: org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest]/[nested-class:Rolling]/[method:rolls_after_the_message_cap()]
       killingTestClass: org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest
       coveringTestClasses: [org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 142
       method: acquire
       methodDesc: (Lorg/jwcarman/codec/crypto/DataKeyProvider;)Lorg/jwcarman/codec/crypto/DataKey;
@@ -292,7 +316,8 @@ files:
       killingTest: org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest]/[nested-class:Rolling]/[method:elapsed_age_is_the_difference_between_ticker_reads_not_their_sum()]
       killingTestClass: org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest
       coveringTestClasses: [org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 146
       method: acquire
       methodDesc: (Lorg/jwcarman/codec/crypto/DataKeyProvider;)Lorg/jwcarman/codec/crypto/DataKey;
@@ -302,7 +327,8 @@ files:
       killingTest: org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest]/[nested-class:Concurrency]/[method:a_thread_that_loses_the_roll_race_reuses_the_key_the_winner_installed()]
       killingTestClass: org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest
       coveringTestClasses: [org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 146
       method: acquire
       methodDesc: (Lorg/jwcarman/codec/crypto/DataKeyProvider;)Lorg/jwcarman/codec/crypto/DataKey;
@@ -330,7 +356,8 @@ files:
       killingTest: org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest]/[nested-class:Rolling]/[method:rolls_after_the_message_cap()]
       killingTestClass: org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest
       coveringTestClasses: [org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 151
       method: acquire
       methodDesc: (Lorg/jwcarman/codec/crypto/DataKeyProvider;)Lorg/jwcarman/codec/crypto/DataKey;
@@ -340,7 +367,8 @@ files:
       killingTest: org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest]/[nested-class:Rolling]/[method:rolls_after_the_message_cap()]
       killingTestClass: org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest
       coveringTestClasses: [org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 152
       method: acquire
       methodDesc: (Lorg/jwcarman/codec/crypto/DataKeyProvider;)Lorg/jwcarman/codec/crypto/DataKey;
@@ -350,7 +378,8 @@ files:
       killingTest: org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest]/[nested-class:Rolling]/[method:a_different_provider_instance_gets_its_own_key_not_the_cached_one()]
       killingTestClass: org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest
       coveringTestClasses: [org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 161
       method: usable
       methodDesc: (Lorg/jwcarman/codec/crypto/BoundedDataKeyStrategy$CachedKey;Lorg/jwcarman/codec/crypto/DataKeyProvider;)Z
@@ -360,7 +389,8 @@ files:
       killingTest: org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest]/[nested-class:Rolling]/[method:rolls_after_the_message_cap()]
       killingTestClass: org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest
       coveringTestClasses: [org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 161
       method: usable
       methodDesc: (Lorg/jwcarman/codec/crypto/BoundedDataKeyStrategy$CachedKey;Lorg/jwcarman/codec/crypto/DataKeyProvider;)Z
@@ -370,7 +400,8 @@ files:
       killingTest: org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest]/[nested-class:Rolling]/[method:a_different_provider_instance_gets_its_own_key_not_the_cached_one()]
       killingTestClass: org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest
       coveringTestClasses: [org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 162
       method: usable
       methodDesc: (Lorg/jwcarman/codec/crypto/BoundedDataKeyStrategy$CachedKey;Lorg/jwcarman/codec/crypto/DataKeyProvider;)Z
@@ -380,7 +411,8 @@ files:
       killingTest: org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest]/[nested-class:Rolling]/[method:elapsed_age_is_the_difference_between_ticker_reads_not_their_sum()]
       killingTestClass: org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest
       coveringTestClasses: [org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 162
       method: usable
       methodDesc: (Lorg/jwcarman/codec/crypto/BoundedDataKeyStrategy$CachedKey;Lorg/jwcarman/codec/crypto/DataKeyProvider;)Z
@@ -390,7 +422,8 @@ files:
       killingTest: org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest]/[nested-class:Rolling]/[method:rolls_exactly_at_the_age_boundary()]
       killingTestClass: org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest
       coveringTestClasses: [org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 162
       method: usable
       methodDesc: (Lorg/jwcarman/codec/crypto/BoundedDataKeyStrategy$CachedKey;Lorg/jwcarman/codec/crypto/DataKeyProvider;)Z
@@ -400,7 +433,8 @@ files:
       killingTest: org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest]/[nested-class:Rolling]/[method:rolls_after_the_message_cap()]
       killingTestClass: org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest
       coveringTestClasses: [org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 163
       method: usable
       methodDesc: (Lorg/jwcarman/codec/crypto/BoundedDataKeyStrategy$CachedKey;Lorg/jwcarman/codec/crypto/DataKeyProvider;)Z
@@ -410,7 +444,8 @@ files:
       killingTest: org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest]/[nested-class:Rolling]/[method:rolls_after_the_message_cap()]
       killingTestClass: org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest
       coveringTestClasses: [org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 163
       method: usable
       methodDesc: (Lorg/jwcarman/codec/crypto/BoundedDataKeyStrategy$CachedKey;Lorg/jwcarman/codec/crypto/DataKeyProvider;)Z
@@ -420,7 +455,8 @@ files:
       killingTest: org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest]/[nested-class:Rolling]/[method:rolls_after_the_message_cap()]
       killingTestClass: org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest
       coveringTestClasses: [org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
 - name: DataKey.java
   classes:
   - name: org.jwcarman.codec.crypto.DataKey
@@ -435,10 +471,10 @@ files:
       killingTestClass: org.jwcarman.codec.crypto.DataKeyTest
       coveringTestClasses: [org.jwcarman.codec.crypto.AesKeyWrapKnownAnswerTest, org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest,
         org.jwcarman.codec.crypto.DataKeyTest, org.jwcarman.codec.crypto.DirectDataKeyStrategyTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.JceDataKeyProviderTest,
-        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
-        org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest, org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
+        org.jwcarman.codec.crypto.JceDataKeyProviderTest, org.jwcarman.codec.crypto.OperationalFailureTest,
+        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 61
       method: <init>
       methodDesc: (Ljava/lang/String;Ljavax/crypto/SecretKey;[B)V
@@ -449,10 +485,10 @@ files:
       killingTestClass: org.jwcarman.codec.crypto.DataKeyTest
       coveringTestClasses: [org.jwcarman.codec.crypto.AesKeyWrapKnownAnswerTest, org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest,
         org.jwcarman.codec.crypto.DataKeyTest, org.jwcarman.codec.crypto.DirectDataKeyStrategyTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.JceDataKeyProviderTest,
-        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
-        org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest, org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
+        org.jwcarman.codec.crypto.JceDataKeyProviderTest, org.jwcarman.codec.crypto.OperationalFailureTest,
+        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 61
       method: <init>
       methodDesc: (Ljava/lang/String;Ljavax/crypto/SecretKey;[B)V
@@ -463,10 +499,10 @@ files:
       killingTestClass: org.jwcarman.codec.crypto.DataKeyTest
       coveringTestClasses: [org.jwcarman.codec.crypto.AesKeyWrapKnownAnswerTest, org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest,
         org.jwcarman.codec.crypto.DataKeyTest, org.jwcarman.codec.crypto.DirectDataKeyStrategyTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.JceDataKeyProviderTest,
-        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
-        org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest, org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
+        org.jwcarman.codec.crypto.JceDataKeyProviderTest, org.jwcarman.codec.crypto.OperationalFailureTest,
+        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 61
       method: <init>
       methodDesc: (Ljava/lang/String;Ljavax/crypto/SecretKey;[B)V
@@ -477,10 +513,10 @@ files:
       killingTestClass: org.jwcarman.codec.crypto.DataKeyTest
       coveringTestClasses: [org.jwcarman.codec.crypto.AesKeyWrapKnownAnswerTest, org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest,
         org.jwcarman.codec.crypto.DataKeyTest, org.jwcarman.codec.crypto.DirectDataKeyStrategyTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.JceDataKeyProviderTest,
-        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
-        org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest, org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
+        org.jwcarman.codec.crypto.JceDataKeyProviderTest, org.jwcarman.codec.crypto.OperationalFailureTest,
+        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 64
       method: <init>
       methodDesc: (Ljava/lang/String;Ljavax/crypto/SecretKey;[B)V
@@ -491,10 +527,10 @@ files:
       killingTestClass: org.jwcarman.codec.crypto.DataKeyTest
       coveringTestClasses: [org.jwcarman.codec.crypto.AesKeyWrapKnownAnswerTest, org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest,
         org.jwcarman.codec.crypto.DataKeyTest, org.jwcarman.codec.crypto.DirectDataKeyStrategyTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.JceDataKeyProviderTest,
-        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
-        org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest, org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
+        org.jwcarman.codec.crypto.JceDataKeyProviderTest, org.jwcarman.codec.crypto.OperationalFailureTest,
+        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 64
       method: <init>
       methodDesc: (Ljava/lang/String;Ljavax/crypto/SecretKey;[B)V
@@ -505,10 +541,10 @@ files:
       killingTestClass: org.jwcarman.codec.crypto.DataKeyTest
       coveringTestClasses: [org.jwcarman.codec.crypto.AesKeyWrapKnownAnswerTest, org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest,
         org.jwcarman.codec.crypto.DataKeyTest, org.jwcarman.codec.crypto.DirectDataKeyStrategyTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.JceDataKeyProviderTest,
-        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
-        org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest, org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
+        org.jwcarman.codec.crypto.JceDataKeyProviderTest, org.jwcarman.codec.crypto.OperationalFailureTest,
+        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 64
       method: <init>
       methodDesc: (Ljava/lang/String;Ljavax/crypto/SecretKey;[B)V
@@ -519,10 +555,10 @@ files:
       killingTestClass: org.jwcarman.codec.crypto.DataKeyTest
       coveringTestClasses: [org.jwcarman.codec.crypto.AesKeyWrapKnownAnswerTest, org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest,
         org.jwcarman.codec.crypto.DataKeyTest, org.jwcarman.codec.crypto.DirectDataKeyStrategyTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.JceDataKeyProviderTest,
-        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
-        org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest, org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
+        org.jwcarman.codec.crypto.JceDataKeyProviderTest, org.jwcarman.codec.crypto.OperationalFailureTest,
+        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 64
       method: <init>
       methodDesc: (Ljava/lang/String;Ljavax/crypto/SecretKey;[B)V
@@ -533,10 +569,10 @@ files:
       killingTestClass: org.jwcarman.codec.crypto.DataKeyTest
       coveringTestClasses: [org.jwcarman.codec.crypto.AesKeyWrapKnownAnswerTest, org.jwcarman.codec.crypto.BoundedDataKeyStrategyTest,
         org.jwcarman.codec.crypto.DataKeyTest, org.jwcarman.codec.crypto.DirectDataKeyStrategyTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.JceDataKeyProviderTest,
-        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
-        org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest, org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
+        org.jwcarman.codec.crypto.JceDataKeyProviderTest, org.jwcarman.codec.crypto.OperationalFailureTest,
+        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 78
       method: wrapped
       methodDesc: ()[B
@@ -546,10 +582,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.DataKeyTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.DataKeyTest]/[nested-class:Defensive_copies]/[method:mutating_the_accessor_result_does_not_affect_the_record()]
       killingTestClass: org.jwcarman.codec.crypto.DataKeyTest
       coveringTestClasses: [org.jwcarman.codec.crypto.AesKeyWrapKnownAnswerTest, org.jwcarman.codec.crypto.DataKeyTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.JceDataKeyProviderTest,
-        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
-        org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest, org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
+        org.jwcarman.codec.crypto.JceDataKeyProviderTest, org.jwcarman.codec.crypto.OperationalFailureTest,
+        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 83
       method: equals
       methodDesc: (Ljava/lang/Object;)Z
@@ -697,8 +733,9 @@ files:
       killingTest: org.jwcarman.codec.crypto.ExceptionTaxonomyTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.ExceptionTaxonomyTest]/[method:cryptographic_failures_share_one_uniform_message()]
       killingTestClass: org.jwcarman.codec.crypto.ExceptionTaxonomyTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.ExceptionTaxonomyTest,
-        org.jwcarman.codec.crypto.JceDataKeyProviderTest, org.jwcarman.codec.crypto.OperationalFailureTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.ExceptionTaxonomyTest, org.jwcarman.codec.crypto.JceDataKeyProviderTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest]
 - name: DirectDataKeyStrategy.java
   classes:
   - name: org.jwcarman.codec.crypto.DirectDataKeyStrategy
@@ -712,14 +749,14 @@ files:
       killingTest: org.jwcarman.codec.crypto.OperationalFailureTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.OperationalFailureTest]/[nested-class:Data_key_validation]/[method:a_key_whose_accessors_throw_is_an_encryption_failure_on_encode()]
       killingTestClass: org.jwcarman.codec.crypto.OperationalFailureTest
       coveringTestClasses: [org.jwcarman.codec.crypto.DirectDataKeyStrategyTest, org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
-        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
-        org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
+        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
 - name: EnvelopeCodec.java
   classes:
   - name: org.jwcarman.codec.crypto.EnvelopeCodec
     mutants:
-    - line: 116
+    - line: 117
       method: <init>
       methodDesc: (Lorg/jwcarman/codec/crypto/EnvelopeCodec$Builder;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -728,10 +765,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.OperationalFailureTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.OperationalFailureTest]/[nested-class:Data_key_validation]/[method:an_admission_predicate_that_throws_is_a_key_access_failure()]
       killingTestClass: org.jwcarman.codec.crypto.OperationalFailureTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
-        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
-        org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 116
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
+        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 117
       method: <init>
       methodDesc: (Lorg/jwcarman/codec/crypto/EnvelopeCodec$Builder;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -740,10 +777,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.WireFormatVectorTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.WireFormatVectorTest]/[method:the_frozen_vector_still_decodes()]
       killingTestClass: org.jwcarman.codec.crypto.WireFormatVectorTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
-        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
-        org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 128
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
+        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 139
       method: builder
       methodDesc: (Lorg/jwcarman/codec/crypto/DataKeyProvider;)Lorg/jwcarman/codec/crypto/EnvelopeCodec$Builder;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -752,10 +789,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.OperationalFailureTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.OperationalFailureTest]/[nested-class:Encrypt_failure]/[method:a_strategy_that_throws_an_encryption_exception_is_passed_through()]
       killingTestClass: org.jwcarman.codec.crypto.OperationalFailureTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
-        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
-        org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 148
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
+        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 159
       method: encode
       methodDesc: ([B)[B
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -764,10 +801,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest]/[nested-class:Encode_failures]/[method:a_16_byte_aes_data_key_is_rejected_as_not_aes_256()]
       killingTestClass: org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
-        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
-        org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 148
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
+        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 159
       method: encode
       methodDesc: ([B)[B
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -776,10 +813,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.OperationalFailureTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.OperationalFailureTest]/[nested-class:Encrypt_failure]/[method:a_provider_that_fails_to_encrypt_surfaces_as_an_encryption_exception()]
       killingTestClass: org.jwcarman.codec.crypto.OperationalFailureTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
-        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
-        org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 154
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
+        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 165
       method: encode
       methodDesc: ([B)[B
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -788,10 +825,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.WireFormatVectorTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.WireFormatVectorTest]/[method:the_wire_format_matches_the_frozen_vector_byte_for_byte()]
       killingTestClass: org.jwcarman.codec.crypto.WireFormatVectorTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
-        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
-        org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 156
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
+        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 167
       method: encode
       methodDesc: ([B)[B
       mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
@@ -800,10 +837,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.OperationalFailureTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.OperationalFailureTest]/[nested-class:Encrypt_failure]/[method:a_provider_that_fails_to_encrypt_surfaces_as_an_encryption_exception()]
       killingTestClass: org.jwcarman.codec.crypto.OperationalFailureTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
-        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
-        org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 156
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
+        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 167
       method: encode
       methodDesc: ([B)[B
       mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
@@ -812,10 +849,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.OperationalFailureTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.OperationalFailureTest]/[nested-class:Encrypt_failure]/[method:a_provider_that_fails_to_encrypt_surfaces_as_an_encryption_exception()]
       killingTestClass: org.jwcarman.codec.crypto.OperationalFailureTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
-        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
-        org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 157
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
+        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 168
       method: encode
       methodDesc: ([B)[B
       mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
@@ -824,10 +861,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.OperationalFailureTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.OperationalFailureTest]/[nested-class:Data_key_validation]/[method:an_unwrapped_key_of_the_wrong_length_is_a_key_access_failure_not_a_rejection()]
       killingTestClass: org.jwcarman.codec.crypto.OperationalFailureTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
-        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
-        org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 157
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
+        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 168
       method: encode
       methodDesc: ([B)[B
       mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
@@ -836,10 +873,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.OperationalFailureTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.OperationalFailureTest]/[nested-class:Encrypt_failure]/[method:a_provider_that_fails_to_encrypt_surfaces_as_an_encryption_exception()]
       killingTestClass: org.jwcarman.codec.crypto.OperationalFailureTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
-        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
-        org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 170
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
+        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 181
       method: encode
       methodDesc: ([B)[B
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -848,10 +885,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.WireFormatVectorTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.WireFormatVectorTest]/[method:the_wire_format_matches_the_frozen_vector_byte_for_byte()]
       killingTestClass: org.jwcarman.codec.crypto.WireFormatVectorTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
-        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
-        org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 174
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
+        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 185
       method: encode
       methodDesc: ([B)[B
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -860,10 +897,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.OperationalFailureTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.OperationalFailureTest]/[nested-class:Data_key_validation]/[method:an_unwrapped_key_of_the_wrong_length_is_a_key_access_failure_not_a_rejection()]
       killingTestClass: org.jwcarman.codec.crypto.OperationalFailureTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
-        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
-        org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 180
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
+        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 191
       method: decode
       methodDesc: ([B)[B
       mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
@@ -872,9 +909,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest]/[nested-class:Structural_rejection]/[method:a_two_byte_message_with_bad_magic_is_rejected_on_magic_not_length()]
       killingTestClass: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 180
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 191
       method: decode
       methodDesc: ([B)[B
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
@@ -883,9 +921,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest]/[nested-class:Structural_rejection]/[method:rejects_empty_input_as_too_short()]
       killingTestClass: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 183
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 194
       method: decode
       methodDesc: ([B)[B
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -894,18 +933,20 @@ files:
       killingTest: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest]/[nested-class:Structural_rejection]/[method:a_message_at_exactly_the_minimum_length_passes_the_length_check()]
       killingTestClass: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 183
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 194
       method: decode
       methodDesc: ([B)[B
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [34]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 186
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 197
       method: decode
       methodDesc: ([B)[B
       mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
@@ -914,9 +955,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest]/[nested-class:Structural_rejection]/[method:a_message_at_exactly_the_minimum_length_passes_the_length_check()]
       killingTestClass: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 186
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 197
       method: decode
       methodDesc: ([B)[B
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
@@ -925,9 +967,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest]/[nested-class:Structural_rejection]/[method:rejects_a_short_message_with_valid_magic_on_length()]
       killingTestClass: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 189
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 200
       method: decode
       methodDesc: ([B)[B
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -936,9 +979,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest]/[nested-class:Unsupported_format]/[method:the_version_is_checked_before_the_algorithm()]
       killingTestClass: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 189
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 200
       method: decode
       methodDesc: ([B)[B
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -947,9 +991,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest]/[nested-class:Structural_rejection]/[method:a_message_at_exactly_the_minimum_length_passes_the_length_check()]
       killingTestClass: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 193
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 204
       method: decode
       methodDesc: ([B)[B
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -958,9 +1003,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest]/[nested-class:Unsupported_format]/[method:an_unknown_algorithm_id_is_unsupported_not_invalid()]
       killingTestClass: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 193
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 204
       method: decode
       methodDesc: ([B)[B
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -969,9 +1015,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest]/[nested-class:Structural_rejection]/[method:a_message_at_exactly_the_minimum_length_passes_the_length_check()]
       killingTestClass: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 197
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 208
       method: decode
       methodDesc: ([B)[B
       mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
@@ -980,9 +1027,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest]/[nested-class:Structural_rejection]/[method:a_wrapped_length_that_overruns_the_buffer_is_rejected_precisely()]
       killingTestClass: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 197
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 208
       method: decode
       methodDesc: ([B)[B
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_IF
@@ -991,9 +1039,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest]/[nested-class:Structural_rejection]/[method:a_message_at_exactly_the_minimum_length_passes_the_length_check()]
       killingTestClass: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 197
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 208
       method: decode
       methodDesc: ([B)[B
       mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
@@ -1002,9 +1051,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest]/[nested-class:Structural_rejection]/[method:the_key_id_length_field_is_read_big_endian()]
       killingTestClass: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 197
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 208
       method: decode
       methodDesc: ([B)[B
       mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
@@ -1013,9 +1063,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest]/[nested-class:Structural_rejection]/[method:a_key_id_length_check_that_just_barely_overruns_the_buffer_is_rejected()]
       killingTestClass: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 197
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 208
       method: decode
       methodDesc: ([B)[B
       mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
@@ -1024,9 +1075,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest]/[nested-class:Structural_rejection]/[method:a_message_with_just_enough_bytes_for_the_wrapped_length_field_reads_it()]
       killingTestClass: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 197
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 208
       method: decode
       methodDesc: ([B)[B
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
@@ -1035,9 +1087,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest]/[nested-class:Structural_rejection]/[method:the_key_id_length_field_is_read_big_endian()]
       killingTestClass: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 200
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 211
       method: decode
       methodDesc: ([B)[B
       mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
@@ -1046,9 +1099,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest]/[nested-class:Structural_rejection]/[method:a_message_with_just_enough_bytes_for_the_wrapped_length_field_reads_it()]
       killingTestClass: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 202
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 213
       method: decode
       methodDesc: ([B)[B
       mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
@@ -1057,9 +1111,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.WireFormatVectorTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.WireFormatVectorTest]/[method:the_frozen_vector_still_decodes()]
       killingTestClass: org.jwcarman.codec.crypto.WireFormatVectorTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 202
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 213
       method: decode
       methodDesc: ([B)[B
       mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
@@ -1068,9 +1123,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.WireFormatVectorTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.WireFormatVectorTest]/[method:the_frozen_vector_still_decodes()]
       killingTestClass: org.jwcarman.codec.crypto.WireFormatVectorTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 203
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 214
       method: decode
       methodDesc: ([B)[B
       mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
@@ -1079,18 +1135,20 @@ files:
       killingTest: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest]/[nested-class:Structural_rejection]/[method:a_minimal_one_byte_wrapped_length_passes_the_length_check()]
       killingTestClass: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 203
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 214
       method: decode
       methodDesc: ([B)[B
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_IF
       indexes: [149]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 203
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 214
       method: decode
       methodDesc: ([B)[B
       mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
@@ -1099,9 +1157,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest]/[nested-class:Structural_rejection]/[method:a_wrapped_length_that_overruns_the_buffer_is_rejected_precisely()]
       killingTestClass: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 203
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 214
       method: decode
       methodDesc: ([B)[B
       mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
@@ -1110,9 +1169,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest]/[nested-class:Round_tripping]/[method:empty_plaintext_round_trips()]
       killingTestClass: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 203
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 214
       method: decode
       methodDesc: ([B)[B
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
@@ -1121,9 +1181,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest]/[nested-class:Structural_rejection]/[method:a_wrapped_length_that_overruns_the_buffer_is_rejected_precisely()]
       killingTestClass: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 207
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 218
       method: decode
       methodDesc: ([B)[B
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1132,9 +1193,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest]/[nested-class:Key_id_sanitization]/[method:control_characters_below_space_are_replaced_with_a_placeholder()]
       killingTestClass: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 207
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 218
       method: decode
       methodDesc: ([B)[B
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1143,9 +1205,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.WireFormatVectorTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.WireFormatVectorTest]/[method:the_frozen_vector_still_decodes()]
       killingTestClass: org.jwcarman.codec.crypto.WireFormatVectorTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 210
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 221
       method: decode
       methodDesc: ([B)[B
       mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
@@ -1154,9 +1217,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.WireFormatVectorTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.WireFormatVectorTest]/[method:the_frozen_vector_still_decodes()]
       killingTestClass: org.jwcarman.codec.crypto.WireFormatVectorTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 210
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 221
       method: decode
       methodDesc: ([B)[B
       mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
@@ -1165,9 +1229,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.WireFormatVectorTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.WireFormatVectorTest]/[method:the_frozen_vector_still_decodes()]
       killingTestClass: org.jwcarman.codec.crypto.WireFormatVectorTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 210
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 221
       method: decode
       methodDesc: ([B)[B
       mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
@@ -1176,9 +1241,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.WireFormatVectorTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.WireFormatVectorTest]/[method:the_frozen_vector_still_decodes()]
       killingTestClass: org.jwcarman.codec.crypto.WireFormatVectorTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 218
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 229
       method: decode
       methodDesc: ([B)[B
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1187,9 +1253,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.OperationalFailureTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.OperationalFailureTest]/[nested-class:Data_key_validation]/[method:an_unwrapped_key_of_the_wrong_length_is_a_key_access_failure_not_a_rejection()]
       killingTestClass: org.jwcarman.codec.crypto.OperationalFailureTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 218
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 229
       method: decode
       methodDesc: ([B)[B
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1198,9 +1265,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.WireFormatVectorTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.WireFormatVectorTest]/[method:the_frozen_vector_still_decodes()]
       killingTestClass: org.jwcarman.codec.crypto.WireFormatVectorTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 221
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 232
       method: decode
       methodDesc: ([B)[B
       mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
@@ -1209,9 +1277,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.WireFormatVectorTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.WireFormatVectorTest]/[method:the_frozen_vector_still_decodes()]
       killingTestClass: org.jwcarman.codec.crypto.WireFormatVectorTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 240
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 251
       method: decode
       methodDesc: ([B)[B
       mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
@@ -1220,9 +1289,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.WireFormatVectorTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.WireFormatVectorTest]/[method:the_frozen_vector_still_decodes()]
       killingTestClass: org.jwcarman.codec.crypto.WireFormatVectorTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 240
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 251
       method: decode
       methodDesc: ([B)[B
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -1231,9 +1301,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.WireFormatVectorTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.WireFormatVectorTest]/[method:the_frozen_vector_still_decodes()]
       killingTestClass: org.jwcarman.codec.crypto.WireFormatVectorTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 249
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 260
       method: admits
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
@@ -1242,9 +1313,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.WireFormatVectorTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.WireFormatVectorTest]/[method:the_frozen_vector_still_decodes()]
       killingTestClass: org.jwcarman.codec.crypto.WireFormatVectorTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 249
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 260
       method: admits
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -1253,9 +1325,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest]/[nested-class:Key_id_sanitization]/[method:control_characters_below_space_are_replaced_with_a_placeholder()]
       killingTestClass: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 261
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 272
       method: inspect
       methodDesc: (Ljavax/crypto/SecretKey;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -1264,9 +1337,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.WireFormatVectorTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.WireFormatVectorTest]/[method:the_frozen_vector_still_decodes()]
       killingTestClass: org.jwcarman.codec.crypto.WireFormatVectorTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 272
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 283
       method: aes256Problem
       methodDesc: (Ljavax/crypto/SecretKey;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1275,10 +1349,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.OperationalFailureTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.OperationalFailureTest]/[nested-class:Data_key_validation]/[method:an_unwrapped_null_key_is_a_key_access_failure_not_an_npe()]
       killingTestClass: org.jwcarman.codec.crypto.OperationalFailureTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
-        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
-        org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 272
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
+        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 283
       method: aes256Problem
       methodDesc: (Ljavax/crypto/SecretKey;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1287,10 +1361,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.OperationalFailureTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.OperationalFailureTest]/[nested-class:Data_key_validation]/[method:a_key_whose_accessors_throw_is_an_encryption_failure_on_encode()]
       killingTestClass: org.jwcarman.codec.crypto.OperationalFailureTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
-        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
-        org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 273
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
+        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 284
       method: aes256Problem
       methodDesc: (Ljavax/crypto/SecretKey;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -1299,7 +1373,7 @@ files:
       killingTest: org.jwcarman.codec.crypto.OperationalFailureTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.OperationalFailureTest]/[nested-class:Data_key_validation]/[method:an_unwrapped_null_key_is_a_key_access_failure_not_an_npe()]
       killingTestClass: org.jwcarman.codec.crypto.OperationalFailureTest
       coveringTestClasses: [org.jwcarman.codec.crypto.OperationalFailureTest]
-    - line: 275
+    - line: 286
       method: aes256Problem
       methodDesc: (Ljavax/crypto/SecretKey;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1308,10 +1382,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.OperationalFailureTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.OperationalFailureTest]/[nested-class:Data_key_validation]/[method:a_non_aes_data_key_is_rejected_before_encryption()]
       killingTestClass: org.jwcarman.codec.crypto.OperationalFailureTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
-        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
-        org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 275
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
+        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 286
       method: aes256Problem
       methodDesc: (Ljavax/crypto/SecretKey;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1320,10 +1394,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.OperationalFailureTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.OperationalFailureTest]/[nested-class:Data_key_validation]/[method:an_aes_key_of_the_wrong_length_is_rejected_before_encryption()]
       killingTestClass: org.jwcarman.codec.crypto.OperationalFailureTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
-        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
-        org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 278
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
+        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 289
       method: aes256Problem
       methodDesc: (Ljavax/crypto/SecretKey;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -1332,7 +1406,7 @@ files:
       killingTest: org.jwcarman.codec.crypto.OperationalFailureTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.OperationalFailureTest]/[nested-class:Data_key_validation]/[method:a_non_aes_data_key_is_rejected_before_encryption()]
       killingTestClass: org.jwcarman.codec.crypto.OperationalFailureTest
       coveringTestClasses: [org.jwcarman.codec.crypto.OperationalFailureTest]
-    - line: 284
+    - line: 295
       method: aes256Problem
       methodDesc: (Ljavax/crypto/SecretKey;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1341,10 +1415,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.OperationalFailureTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.OperationalFailureTest]/[nested-class:Data_key_validation]/[method:an_opaque_aes_key_passes_validation_and_is_handed_to_the_provider()]
       killingTestClass: org.jwcarman.codec.crypto.OperationalFailureTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
-        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
-        org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 284
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
+        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 295
       method: aes256Problem
       methodDesc: (Ljavax/crypto/SecretKey;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1353,10 +1427,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest]/[nested-class:Encode_failures]/[method:a_16_byte_aes_data_key_is_rejected_as_not_aes_256()]
       killingTestClass: org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
-        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
-        org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 285
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
+        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 296
       method: aes256Problem
       methodDesc: (Ljavax/crypto/SecretKey;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -1365,7 +1439,7 @@ files:
       killingTest: org.jwcarman.codec.crypto.OperationalFailureTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.OperationalFailureTest]/[nested-class:Data_key_validation]/[method:an_opaque_aes_key_passes_validation_and_is_handed_to_the_provider()]
       killingTestClass: org.jwcarman.codec.crypto.OperationalFailureTest
       coveringTestClasses: [org.jwcarman.codec.crypto.OperationalFailureTest]
-    - line: 291
+    - line: 302
       method: aes256Problem
       methodDesc: (Ljavax/crypto/SecretKey;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1374,10 +1448,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.WireFormatVectorTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.WireFormatVectorTest]/[method:the_frozen_vector_still_decodes()]
       killingTestClass: org.jwcarman.codec.crypto.WireFormatVectorTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
-        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
-        org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 291
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
+        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 302
       method: aes256Problem
       methodDesc: (Ljavax/crypto/SecretKey;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1386,10 +1460,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest]/[nested-class:Encode_failures]/[method:a_16_byte_aes_data_key_is_rejected_as_not_aes_256()]
       killingTestClass: org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
-        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
-        org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 291
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
+        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 302
       method: aes256Problem
       methodDesc: (Ljavax/crypto/SecretKey;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -1398,10 +1472,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.OperationalFailureTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.OperationalFailureTest]/[nested-class:Data_key_validation]/[method:an_aes_key_of_the_wrong_length_is_rejected_before_encryption()]
       killingTestClass: org.jwcarman.codec.crypto.OperationalFailureTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
-        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
-        org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 298
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
+        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 309
       method: unwrapDataKey
       methodDesc: (Ljava/lang/String;[B)Ljavax/crypto/SecretKey;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -1410,9 +1484,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.WireFormatVectorTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.WireFormatVectorTest]/[method:the_frozen_vector_still_decodes()]
       killingTestClass: org.jwcarman.codec.crypto.WireFormatVectorTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 321
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 332
       method: sanitizeForMessage
       methodDesc: (Ljava/lang/String;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
@@ -1421,8 +1496,9 @@ files:
       killingTest: org.jwcarman.codec.crypto.OperationalFailureTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.OperationalFailureTest]/[nested-class:Data_key_validation]/[method:a_non_aes_data_key_is_rejected_before_encryption()]
       killingTestClass: org.jwcarman.codec.crypto.OperationalFailureTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest]
-    - line: 321
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest]
+    - line: 332
       method: sanitizeForMessage
       methodDesc: (Ljava/lang/String;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
@@ -1431,8 +1507,9 @@ files:
       killingTest: org.jwcarman.codec.crypto.OperationalFailureTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.OperationalFailureTest]/[nested-class:Data_key_validation]/[method:a_non_aes_data_key_is_rejected_before_encryption()]
       killingTestClass: org.jwcarman.codec.crypto.OperationalFailureTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest]
-    - line: 324
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest]
+    - line: 335
       method: sanitizeForMessage
       methodDesc: (Ljava/lang/String;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1441,8 +1518,9 @@ files:
       killingTest: org.jwcarman.codec.crypto.OperationalFailureTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.OperationalFailureTest]/[nested-class:Data_key_validation]/[method:a_non_aes_data_key_is_rejected_before_encryption()]
       killingTestClass: org.jwcarman.codec.crypto.OperationalFailureTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest]
-    - line: 324
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest]
+    - line: 335
       method: sanitizeForMessage
       methodDesc: (Ljava/lang/String;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1451,8 +1529,9 @@ files:
       killingTest: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest]/[nested-class:Key_id_sanitization]/[method:control_characters_below_space_are_replaced_with_a_placeholder()]
       killingTestClass: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest]
-    - line: 324
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest]
+    - line: 335
       method: sanitizeForMessage
       methodDesc: (Ljava/lang/String;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1461,8 +1540,9 @@ files:
       killingTest: org.jwcarman.codec.crypto.OperationalFailureTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.OperationalFailureTest]/[nested-class:Data_key_validation]/[method:a_non_aes_data_key_is_rejected_before_encryption()]
       killingTestClass: org.jwcarman.codec.crypto.OperationalFailureTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest]
-    - line: 324
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest]
+    - line: 335
       method: sanitizeForMessage
       methodDesc: (Ljava/lang/String;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1471,8 +1551,9 @@ files:
       killingTest: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest]/[nested-class:Key_id_sanitization]/[method:c1_control_line_separator_and_bidi_override_are_each_replaced_with_a_placeholder()]
       killingTestClass: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest]
-    - line: 324
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest]
+    - line: 335
       method: sanitizeForMessage
       methodDesc: (Ljava/lang/String;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1481,8 +1562,9 @@ files:
       killingTest: org.jwcarman.codec.crypto.OperationalFailureTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.OperationalFailureTest]/[nested-class:Data_key_validation]/[method:a_non_aes_data_key_is_rejected_before_encryption()]
       killingTestClass: org.jwcarman.codec.crypto.OperationalFailureTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest]
-    - line: 324
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest]
+    - line: 335
       method: sanitizeForMessage
       methodDesc: (Ljava/lang/String;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1491,8 +1573,9 @@ files:
       killingTest: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest]/[nested-class:Key_id_sanitization]/[method:c1_control_line_separator_and_bidi_override_are_each_replaced_with_a_placeholder()]
       killingTestClass: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest]
-    - line: 327
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest]
+    - line: 338
       method: sanitizeForMessage
       methodDesc: (Ljava/lang/String;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1501,8 +1584,9 @@ files:
       killingTest: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest]/[nested-class:Key_id_sanitization]/[method:c1_control_line_separator_and_bidi_override_are_each_replaced_with_a_placeholder()]
       killingTestClass: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest]
-    - line: 327
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest]
+    - line: 338
       method: sanitizeForMessage
       methodDesc: (Ljava/lang/String;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1511,8 +1595,9 @@ files:
       killingTest: org.jwcarman.codec.crypto.OperationalFailureTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.OperationalFailureTest]/[nested-class:Data_key_validation]/[method:a_non_aes_data_key_is_rejected_before_encryption()]
       killingTestClass: org.jwcarman.codec.crypto.OperationalFailureTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest]
-    - line: 328
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest]
+    - line: 339
       method: sanitizeForMessage
       methodDesc: (Ljava/lang/String;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1521,8 +1606,9 @@ files:
       killingTest: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest]/[nested-class:Key_id_sanitization]/[method:control_characters_below_space_are_replaced_with_a_placeholder()]
       killingTestClass: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest]
-    - line: 328
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest]
+    - line: 339
       method: sanitizeForMessage
       methodDesc: (Ljava/lang/String;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1531,8 +1617,9 @@ files:
       killingTest: org.jwcarman.codec.crypto.OperationalFailureTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.OperationalFailureTest]/[nested-class:Data_key_validation]/[method:a_non_aes_data_key_is_rejected_before_encryption()]
       killingTestClass: org.jwcarman.codec.crypto.OperationalFailureTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest]
-    - line: 330
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest]
+    - line: 341
       method: sanitizeForMessage
       methodDesc: (Ljava/lang/String;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -1541,8 +1628,9 @@ files:
       killingTest: org.jwcarman.codec.crypto.OperationalFailureTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.OperationalFailureTest]/[nested-class:Data_key_validation]/[method:a_non_aes_data_key_is_rejected_before_encryption()]
       killingTestClass: org.jwcarman.codec.crypto.OperationalFailureTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest]
-    - line: 334
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest]
+    - line: 345
       method: readUint16
       methodDesc: ([BI)I
       mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
@@ -1551,9 +1639,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest]/[nested-class:Structural_rejection]/[method:the_key_id_length_field_is_read_big_endian()]
       killingTestClass: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 334
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 345
       method: readUint16
       methodDesc: ([BI)I
       mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
@@ -1562,9 +1651,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest]/[nested-class:Structural_rejection]/[method:the_key_id_length_field_is_read_big_endian()]
       killingTestClass: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 334
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 345
       method: readUint16
       methodDesc: ([BI)I
       mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
@@ -1573,9 +1663,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest]/[nested-class:Structural_rejection]/[method:a_message_at_exactly_the_minimum_length_passes_the_length_check()]
       killingTestClass: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 334
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 345
       method: readUint16
       methodDesc: ([BI)I
       mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
@@ -1584,9 +1675,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest]/[nested-class:Structural_rejection]/[method:the_key_id_length_field_is_read_big_endian()]
       killingTestClass: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 334
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 345
       method: readUint16
       methodDesc: ([BI)I
       mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
@@ -1595,9 +1687,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest]/[nested-class:Structural_rejection]/[method:the_key_id_length_field_is_read_big_endian()]
       killingTestClass: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 334
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 345
       method: readUint16
       methodDesc: ([BI)I
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator
@@ -1606,9 +1699,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest]/[nested-class:Structural_rejection]/[method:the_key_id_length_field_is_read_big_endian()]
       killingTestClass: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 338
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 349
       method: newCipher
       methodDesc: (Ljava/lang/String;Ljava/security/Provider;)Ljavax/crypto/Cipher;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1617,10 +1711,11 @@ files:
       killingTest: org.jwcarman.codec.crypto.GcmKnownAnswerTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.GcmKnownAnswerTest]/[nested-class:Encrypt_vectors]/[method:every_nist_encrypt_vector_decrypts_back_to_the_plaintext()]
       killingTestClass: org.jwcarman.codec.crypto.GcmKnownAnswerTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
-        org.jwcarman.codec.crypto.GcmKnownAnswerTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 338
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.GcmKnownAnswerTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 349
       method: newCipher
       methodDesc: (Ljava/lang/String;Ljava/security/Provider;)Ljavax/crypto/Cipher;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1629,10 +1724,11 @@ files:
       killingTest: org.jwcarman.codec.crypto.ProviderInjectionTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.ProviderInjectionTest]/[nested-class:Fail_fast]/[method:codec_builder_rejects_a_provider_without_aes_gcm()]
       killingTestClass: org.jwcarman.codec.crypto.ProviderInjectionTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
-        org.jwcarman.codec.crypto.GcmKnownAnswerTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 338
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.GcmKnownAnswerTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 349
       method: newCipher
       methodDesc: (Ljava/lang/String;Ljava/security/Provider;)Ljavax/crypto/Cipher;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -1641,10 +1737,11 @@ files:
       killingTest: org.jwcarman.codec.crypto.GcmKnownAnswerTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.GcmKnownAnswerTest]/[nested-class:Encrypt_vectors]/[method:every_nist_encrypt_vector_decrypts_back_to_the_plaintext()]
       killingTestClass: org.jwcarman.codec.crypto.GcmKnownAnswerTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
-        org.jwcarman.codec.crypto.GcmKnownAnswerTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 366
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.GcmKnownAnswerTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 377
       method: gcmEncrypt
       methodDesc: (Ljava/security/Provider;Ljavax/crypto/SecretKey;[B[B[B[B)[B
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -1653,10 +1750,11 @@ files:
       killingTest: org.jwcarman.codec.crypto.GcmKnownAnswerTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.GcmKnownAnswerTest]/[nested-class:Aad_split_semantics]/[method:header_and_extra_aad_are_equivalent_to_their_concatenation()]
       killingTestClass: org.jwcarman.codec.crypto.GcmKnownAnswerTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
-        org.jwcarman.codec.crypto.GcmKnownAnswerTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 393
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.GcmKnownAnswerTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 404
       method: gcmDecrypt
       methodDesc: (Ljava/security/Provider;Ljavax/crypto/SecretKey;[B[B[B[B)[B
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -1665,7 +1763,7 @@ files:
       killingTest: org.jwcarman.codec.crypto.GcmKnownAnswerTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.GcmKnownAnswerTest]/[nested-class:Encrypt_vectors]/[method:every_nist_encrypt_vector_decrypts_back_to_the_plaintext()]
       killingTestClass: org.jwcarman.codec.crypto.GcmKnownAnswerTest
       coveringTestClasses: [org.jwcarman.codec.crypto.GcmKnownAnswerTest]
-    - line: 405
+    - line: 416
       method: gcmCipher
       methodDesc: (Ljava/security/Provider;ILjavax/crypto/SecretKey;[B[B[B)Ljavax/crypto/Cipher;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -1674,10 +1772,11 @@ files:
       killingTest: org.jwcarman.codec.crypto.GcmKnownAnswerTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.GcmKnownAnswerTest]/[nested-class:Encrypt_vectors]/[method:every_nist_encrypt_vector_decrypts_back_to_the_plaintext()]
       killingTestClass: org.jwcarman.codec.crypto.GcmKnownAnswerTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
-        org.jwcarman.codec.crypto.GcmKnownAnswerTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 406
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.GcmKnownAnswerTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 417
       method: gcmCipher
       methodDesc: (Ljava/security/Provider;ILjavax/crypto/SecretKey;[B[B[B)Ljavax/crypto/Cipher;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -1686,10 +1785,11 @@ files:
       killingTest: org.jwcarman.codec.crypto.GcmKnownAnswerTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.GcmKnownAnswerTest]/[nested-class:Encrypt_vectors]/[method:every_nist_encrypt_vector_decrypts_back_to_the_plaintext()]
       killingTestClass: org.jwcarman.codec.crypto.GcmKnownAnswerTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
-        org.jwcarman.codec.crypto.GcmKnownAnswerTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 407
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.GcmKnownAnswerTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 418
       method: gcmCipher
       methodDesc: (Ljava/security/Provider;ILjavax/crypto/SecretKey;[B[B[B)Ljavax/crypto/Cipher;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1698,10 +1798,11 @@ files:
       killingTest: org.jwcarman.codec.crypto.GcmKnownAnswerTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.GcmKnownAnswerTest]/[nested-class:Aad_split_semantics]/[method:header_and_extra_aad_are_equivalent_to_their_concatenation()]
       killingTestClass: org.jwcarman.codec.crypto.GcmKnownAnswerTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
-        org.jwcarman.codec.crypto.GcmKnownAnswerTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 407
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.GcmKnownAnswerTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 418
       method: gcmCipher
       methodDesc: (Ljava/security/Provider;ILjavax/crypto/SecretKey;[B[B[B)Ljavax/crypto/Cipher;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1710,10 +1811,11 @@ files:
       killingTest: org.jwcarman.codec.crypto.GcmKnownAnswerTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.GcmKnownAnswerTest]/[nested-class:Encrypt_vectors]/[method:every_nist_encrypt_vector_decrypts_back_to_the_plaintext()]
       killingTestClass: org.jwcarman.codec.crypto.GcmKnownAnswerTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
-        org.jwcarman.codec.crypto.GcmKnownAnswerTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 408
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.GcmKnownAnswerTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 419
       method: gcmCipher
       methodDesc: (Ljava/security/Provider;ILjavax/crypto/SecretKey;[B[B[B)Ljavax/crypto/Cipher;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -1722,8 +1824,9 @@ files:
       killingTest: org.jwcarman.codec.crypto.GcmKnownAnswerTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.GcmKnownAnswerTest]/[nested-class:Aad_split_semantics]/[method:header_and_extra_aad_are_equivalent_to_their_concatenation()]
       killingTestClass: org.jwcarman.codec.crypto.GcmKnownAnswerTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.GcmKnownAnswerTest]
-    - line: 410
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.GcmKnownAnswerTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 421
       method: gcmCipher
       methodDesc: (Ljava/security/Provider;ILjavax/crypto/SecretKey;[B[B[B)Ljavax/crypto/Cipher;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -1732,12 +1835,13 @@ files:
       killingTest: org.jwcarman.codec.crypto.GcmKnownAnswerTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.GcmKnownAnswerTest]/[nested-class:Encrypt_vectors]/[method:every_nist_encrypt_vector_decrypts_back_to_the_plaintext()]
       killingTestClass: org.jwcarman.codec.crypto.GcmKnownAnswerTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
-        org.jwcarman.codec.crypto.GcmKnownAnswerTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.GcmKnownAnswerTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
   - name: org.jwcarman.codec.crypto.EnvelopeCodec$Builder
     mutants:
-    - line: 435
+    - line: 446
       method: strategy
       methodDesc: (Lorg/jwcarman/codec/crypto/DataKeyStrategy;)Lorg/jwcarman/codec/crypto/EnvelopeCodec$Builder;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -1745,39 +1849,54 @@ files:
       status: KILLED
       killingTest: org.jwcarman.codec.crypto.OperationalFailureTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.OperationalFailureTest]/[nested-class:Encrypt_failure]/[method:a_strategy_that_throws_an_encryption_exception_is_passed_through()]
       killingTestClass: org.jwcarman.codec.crypto.OperationalFailureTest
-      coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
+      coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
         org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 447
+    - line: 458
       method: aad
       methodDesc: ([B)Lorg/jwcarman/codec/crypto/EnvelopeCodec$Builder;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest]/[nested-class:Builder_settings]/[method:cannot_include_a_fixed_aad_as_well()]
+      killingTestClass: org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 463
+      method: copyOfAad
+      methodDesc: ([B)[B
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [11]
       status: KILLED
       killingTest: org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest]/[nested-class:Builder_validation]/[method:rejects_an_empty_aad()]
       killingTestClass: org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest]
-    - line: 447
-      method: aad
-      methodDesc: ([B)Lorg/jwcarman/codec/crypto/EnvelopeCodec$Builder;
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 463
+      method: copyOfAad
+      methodDesc: ([B)[B
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [11]
       status: KILLED
-      killingTest: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest]/[nested-class:Round_tripping]/[method:aad_bound_ciphertext_round_trips_with_the_same_aad()]
-      killingTestClass: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest
+      killingTest: org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest]/[nested-class:Builder_settings]/[method:cannot_include_a_fixed_aad_as_well()]
+      killingTestClass: org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest]
-    - line: 452
-      method: aad
-      methodDesc: ([B)Lorg/jwcarman/codec/crypto/EnvelopeCodec$Builder;
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 467
+      method: copyOfAad
+      methodDesc: ([B)[B
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
-      indexes: [30]
+      indexes: [25]
       status: KILLED
-      killingTest: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest]/[nested-class:Round_tripping]/[method:aad_bound_ciphertext_round_trips_with_the_same_aad()]
-      killingTestClass: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest
+      killingTest: org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest]/[nested-class:Builder_settings]/[method:cannot_include_a_fixed_aad_as_well()]
+      killingTestClass: org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest]
-    - line: 464
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 479
       method: allowedKeyIds
       methodDesc: (Ljava/util/function/Predicate;)Lorg/jwcarman/codec/crypto/EnvelopeCodec$Builder;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -1785,8 +1904,9 @@ files:
       status: KILLED
       killingTest: org.jwcarman.codec.crypto.OperationalFailureTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.OperationalFailureTest]/[nested-class:Data_key_validation]/[method:an_admission_predicate_that_throws_is_a_key_access_failure()]
       killingTestClass: org.jwcarman.codec.crypto.OperationalFailureTest
-      coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest]
-    - line: 475
+      coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.OperationalFailureTest]
+    - line: 490
       method: secureRandom
       methodDesc: (Ljava/security/SecureRandom;)Lorg/jwcarman/codec/crypto/EnvelopeCodec$Builder;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -1795,7 +1915,7 @@ files:
       killingTest: org.jwcarman.codec.crypto.WireFormatVectorTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.WireFormatVectorTest]/[method:the_wire_format_matches_the_frozen_vector_byte_for_byte()]
       killingTestClass: org.jwcarman.codec.crypto.WireFormatVectorTest
       coveringTestClasses: [org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 492
+    - line: 507
       method: provider
       methodDesc: (Ljava/security/Provider;)Lorg/jwcarman/codec/crypto/EnvelopeCodec$Builder;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -1803,8 +1923,9 @@ files:
       status: KILLED
       killingTest: org.jwcarman.codec.crypto.ProviderInjectionTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.ProviderInjectionTest]/[nested-class:Fail_fast]/[method:codec_builder_rejects_a_provider_without_aes_gcm()]
       killingTestClass: org.jwcarman.codec.crypto.ProviderInjectionTest
-      coveringTestClasses: [org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest]
-    - line: 503
+      coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest]
+    - line: 518
       method: build
       methodDesc: ()Lorg/jwcarman/codec/crypto/EnvelopeCodec;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -1813,10 +1934,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.ProviderInjectionTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.ProviderInjectionTest]/[nested-class:Fail_fast]/[method:codec_builder_rejects_a_provider_without_aes_gcm()]
       killingTestClass: org.jwcarman.codec.crypto.ProviderInjectionTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
-        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
-        org.jwcarman.codec.crypto.WireFormatVectorTest]
-    - line: 504
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
+        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 519
       method: build
       methodDesc: ()Lorg/jwcarman/codec/crypto/EnvelopeCodec;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -1825,8 +1946,48 @@ files:
       killingTest: org.jwcarman.codec.crypto.OperationalFailureTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.OperationalFailureTest]/[nested-class:Encrypt_failure]/[method:a_strategy_that_throws_an_encryption_exception_is_passed_through()]
       killingTestClass: org.jwcarman.codec.crypto.OperationalFailureTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
-        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.OperationalFailureTest,
+        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 552
+      method: buildBoundFactory
+      methodDesc: (Ljava/util/function/Function;)Lorg/jwcarman/codec/BoundCodecFactory;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [11]
+      status: KILLED
+      killingTest: org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest]/[nested-class:Builder_settings]/[method:cannot_include_a_fixed_aad_as_well()]
+      killingTestClass: org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 552
+      method: buildBoundFactory
+      methodDesc: (Ljava/util/function/Function;)Lorg/jwcarman/codec/BoundCodecFactory;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [11]
+      status: KILLED
+      killingTest: org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest]/[nested-class:Mistakes_are_refused_at_once]/[method:null_ref()]
+      killingTestClass: org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 557
+      method: buildBoundFactory
+      methodDesc: (Ljava/util/function/Function;)Lorg/jwcarman/codec/BoundCodecFactory;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [30]
+      status: KILLED
+      killingTest: org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest]/[nested-class:Mistakes_are_refused_at_once]/[method:null_ref()]
+      killingTestClass: org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
+    - line: 559
+      method: lambda$buildBoundFactory$0
+      methodDesc: (Lorg/jwcarman/codec/crypto/EnvelopeCodec;Ljava/util/function/Function;Ljava/lang/Object;)Lorg/jwcarman/codec/Codec;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [18]
+      status: KILLED
+      killingTest: org.jwcarman.codec.crypto.WireFormatVectorTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.WireFormatVectorTest]/[method:a_caller_supplied_aad_matches_the_frozen_vector_byte_for_byte()]
+      killingTestClass: org.jwcarman.codec.crypto.WireFormatVectorTest
+      coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest,
         org.jwcarman.codec.crypto.WireFormatVectorTest]
 - name: JceDataKeyProvider.java
   classes:
@@ -1839,9 +2000,10 @@ files:
       indexes: [36]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.codec.crypto.AesKeyWrapKnownAnswerTest, org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
-        org.jwcarman.codec.crypto.JceDataKeyProviderTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.JceDataKeyProviderTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 115
       method: <init>
       methodDesc: (Ljava/lang/String;Ljava/util/Map;Ljava/security/SecureRandom;Ljava/security/Provider;)V
@@ -1851,9 +2013,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.JceDataKeyProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.JceDataKeyProviderTest]/[nested-class:Admission_and_rejection]/[method:allows_only_key_ids_in_the_map()]
       killingTestClass: org.jwcarman.codec.crypto.JceDataKeyProviderTest
       coveringTestClasses: [org.jwcarman.codec.crypto.AesKeyWrapKnownAnswerTest, org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
-        org.jwcarman.codec.crypto.JceDataKeyProviderTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.JceDataKeyProviderTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 118
       method: <init>
       methodDesc: (Ljava/lang/String;Ljava/util/Map;Ljava/security/SecureRandom;Ljava/security/Provider;)V
@@ -1863,9 +2026,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.JceDataKeyProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.JceDataKeyProviderTest]/[nested-class:Construction]/[method:rejects_a_current_key_id_absent_from_the_map()]
       killingTestClass: org.jwcarman.codec.crypto.JceDataKeyProviderTest
       coveringTestClasses: [org.jwcarman.codec.crypto.AesKeyWrapKnownAnswerTest, org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
-        org.jwcarman.codec.crypto.JceDataKeyProviderTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.JceDataKeyProviderTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 118
       method: <init>
       methodDesc: (Ljava/lang/String;Ljava/util/Map;Ljava/security/SecureRandom;Ljava/security/Provider;)V
@@ -1875,9 +2039,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.JceDataKeyProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.JceDataKeyProviderTest]/[nested-class:Admission_and_rejection]/[method:allows_only_key_ids_in_the_map()]
       killingTestClass: org.jwcarman.codec.crypto.JceDataKeyProviderTest
       coveringTestClasses: [org.jwcarman.codec.crypto.AesKeyWrapKnownAnswerTest, org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
-        org.jwcarman.codec.crypto.JceDataKeyProviderTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.JceDataKeyProviderTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 121
       method: <init>
       methodDesc: (Ljava/lang/String;Ljava/util/Map;Ljava/security/SecureRandom;Ljava/security/Provider;)V
@@ -1887,9 +2052,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.JceDataKeyProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.JceDataKeyProviderTest]/[nested-class:Construction]/[method:rejects_a_non_aes_kek()]
       killingTestClass: org.jwcarman.codec.crypto.JceDataKeyProviderTest
       coveringTestClasses: [org.jwcarman.codec.crypto.AesKeyWrapKnownAnswerTest, org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
-        org.jwcarman.codec.crypto.JceDataKeyProviderTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.JceDataKeyProviderTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 122
       method: lambda$new$0
       methodDesc: (Ljava/lang/String;Ljavax/crypto/SecretKey;)V
@@ -1899,9 +2065,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.JceDataKeyProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.JceDataKeyProviderTest]/[nested-class:Construction]/[method:rejects_a_non_aes_kek()]
       killingTestClass: org.jwcarman.codec.crypto.JceDataKeyProviderTest
       coveringTestClasses: [org.jwcarman.codec.crypto.AesKeyWrapKnownAnswerTest, org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
-        org.jwcarman.codec.crypto.JceDataKeyProviderTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.JceDataKeyProviderTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 122
       method: lambda$new$0
       methodDesc: (Ljava/lang/String;Ljavax/crypto/SecretKey;)V
@@ -1911,9 +2078,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.JceDataKeyProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.JceDataKeyProviderTest]/[nested-class:Admission_and_rejection]/[method:allows_only_key_ids_in_the_map()]
       killingTestClass: org.jwcarman.codec.crypto.JceDataKeyProviderTest
       coveringTestClasses: [org.jwcarman.codec.crypto.AesKeyWrapKnownAnswerTest, org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
-        org.jwcarman.codec.crypto.JceDataKeyProviderTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.JceDataKeyProviderTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 127
       method: lambda$new$0
       methodDesc: (Ljava/lang/String;Ljavax/crypto/SecretKey;)V
@@ -1923,9 +2091,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.JceDataKeyProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.JceDataKeyProviderTest]/[nested-class:Construction]/[method:rejects_a_16_byte_aes_kek()]
       killingTestClass: org.jwcarman.codec.crypto.JceDataKeyProviderTest
       coveringTestClasses: [org.jwcarman.codec.crypto.AesKeyWrapKnownAnswerTest, org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
-        org.jwcarman.codec.crypto.JceDataKeyProviderTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.JceDataKeyProviderTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 127
       method: lambda$new$0
       methodDesc: (Ljava/lang/String;Ljavax/crypto/SecretKey;)V
@@ -1935,9 +2104,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.JceDataKeyProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.JceDataKeyProviderTest]/[nested-class:Construction]/[method:rejects_a_16_byte_aes_kek()]
       killingTestClass: org.jwcarman.codec.crypto.JceDataKeyProviderTest
       coveringTestClasses: [org.jwcarman.codec.crypto.AesKeyWrapKnownAnswerTest, org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
-        org.jwcarman.codec.crypto.JceDataKeyProviderTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.JceDataKeyProviderTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 143
       method: wrapCipher
       methodDesc: ()Ljavax/crypto/Cipher;
@@ -1947,9 +2117,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.JceDataKeyProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.JceDataKeyProviderTest]/[nested-class:Admission_and_rejection]/[method:allows_only_key_ids_in_the_map()]
       killingTestClass: org.jwcarman.codec.crypto.JceDataKeyProviderTest
       coveringTestClasses: [org.jwcarman.codec.crypto.AesKeyWrapKnownAnswerTest, org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
-        org.jwcarman.codec.crypto.JceDataKeyProviderTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.JceDataKeyProviderTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 143
       method: wrapCipher
       methodDesc: ()Ljavax/crypto/Cipher;
@@ -1959,9 +2130,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.ProviderInjectionTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.ProviderInjectionTest]/[nested-class:Fail_fast]/[method:jce_builder_rejects_a_provider_without_aes_wrap()]
       killingTestClass: org.jwcarman.codec.crypto.ProviderInjectionTest
       coveringTestClasses: [org.jwcarman.codec.crypto.AesKeyWrapKnownAnswerTest, org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
-        org.jwcarman.codec.crypto.JceDataKeyProviderTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.JceDataKeyProviderTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 143
       method: wrapCipher
       methodDesc: ()Ljavax/crypto/Cipher;
@@ -1971,9 +2143,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.JceDataKeyProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.JceDataKeyProviderTest]/[nested-class:Wrap_scheme]/[method:wrapped_blob_carries_the_aes_kw_scheme_tag_and_is_41_bytes()]
       killingTestClass: org.jwcarman.codec.crypto.JceDataKeyProviderTest
       coveringTestClasses: [org.jwcarman.codec.crypto.AesKeyWrapKnownAnswerTest, org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
-        org.jwcarman.codec.crypto.JceDataKeyProviderTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.JceDataKeyProviderTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 151
       method: newDataKey
       methodDesc: ()Lorg/jwcarman/codec/crypto/DataKey;
@@ -1983,9 +2156,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.JceDataKeyProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.JceDataKeyProviderTest]/[nested-class:Round_tripping]/[method:generated_deks_are_256_bit_and_distinct()]
       killingTestClass: org.jwcarman.codec.crypto.JceDataKeyProviderTest
       coveringTestClasses: [org.jwcarman.codec.crypto.AesKeyWrapKnownAnswerTest, org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
-        org.jwcarman.codec.crypto.JceDataKeyProviderTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.JceDataKeyProviderTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 155
       method: newDataKey
       methodDesc: ()Lorg/jwcarman/codec/crypto/DataKey;
@@ -1995,9 +2169,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.JceDataKeyProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.JceDataKeyProviderTest]/[nested-class:Round_tripping]/[method:generated_deks_are_256_bit_and_distinct()]
       killingTestClass: org.jwcarman.codec.crypto.JceDataKeyProviderTest
       coveringTestClasses: [org.jwcarman.codec.crypto.AesKeyWrapKnownAnswerTest, org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
-        org.jwcarman.codec.crypto.JceDataKeyProviderTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.JceDataKeyProviderTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 157
       method: newDataKey
       methodDesc: ()Lorg/jwcarman/codec/crypto/DataKey;
@@ -2007,9 +2182,9 @@ files:
       killingTest: org.jwcarman.codec.crypto.JceDataKeyProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.JceDataKeyProviderTest]/[nested-class:Round_tripping]/[method:generated_deks_are_256_bit_and_distinct()]
       killingTestClass: org.jwcarman.codec.crypto.JceDataKeyProviderTest
       coveringTestClasses: [org.jwcarman.codec.crypto.AesKeyWrapKnownAnswerTest, org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
-        org.jwcarman.codec.crypto.JceDataKeyProviderTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
-        org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.JceDataKeyProviderTest,
+        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 159
       method: newDataKey
       methodDesc: ()Lorg/jwcarman/codec/crypto/DataKey;
@@ -2019,9 +2194,9 @@ files:
       killingTest: org.jwcarman.codec.crypto.JceDataKeyProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.JceDataKeyProviderTest]/[nested-class:Round_tripping]/[method:a_generated_data_key_unwraps_to_the_same_key_material()]
       killingTestClass: org.jwcarman.codec.crypto.JceDataKeyProviderTest
       coveringTestClasses: [org.jwcarman.codec.crypto.AesKeyWrapKnownAnswerTest, org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
-        org.jwcarman.codec.crypto.JceDataKeyProviderTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
-        org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.JceDataKeyProviderTest,
+        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 160
       method: newDataKey
       methodDesc: ()Lorg/jwcarman/codec/crypto/DataKey;
@@ -2031,9 +2206,9 @@ files:
       killingTest: org.jwcarman.codec.crypto.JceDataKeyProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.JceDataKeyProviderTest]/[nested-class:Round_tripping]/[method:generated_deks_are_256_bit_and_distinct()]
       killingTestClass: org.jwcarman.codec.crypto.JceDataKeyProviderTest
       coveringTestClasses: [org.jwcarman.codec.crypto.AesKeyWrapKnownAnswerTest, org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
-        org.jwcarman.codec.crypto.JceDataKeyProviderTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
-        org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.JceDataKeyProviderTest,
+        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 175
       method: aesKeyFrom
       methodDesc: ([B)Ljavax/crypto/SecretKey;
@@ -2043,9 +2218,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.JceDataKeyProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.JceDataKeyProviderTest]/[nested-class:Key_material_hygiene]/[method:aes_key_from_wraps_the_material_and_then_zeroes_the_source_array()]
       killingTestClass: org.jwcarman.codec.crypto.JceDataKeyProviderTest
       coveringTestClasses: [org.jwcarman.codec.crypto.AesKeyWrapKnownAnswerTest, org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
-        org.jwcarman.codec.crypto.JceDataKeyProviderTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.JceDataKeyProviderTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 176
       method: aesKeyFrom
       methodDesc: ([B)Ljavax/crypto/SecretKey;
@@ -2055,9 +2231,10 @@ files:
       killingTest: org.jwcarman.codec.crypto.JceDataKeyProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.JceDataKeyProviderTest]/[nested-class:Key_material_hygiene]/[method:aes_key_from_wraps_the_material_and_then_zeroes_the_source_array()]
       killingTestClass: org.jwcarman.codec.crypto.JceDataKeyProviderTest
       coveringTestClasses: [org.jwcarman.codec.crypto.AesKeyWrapKnownAnswerTest, org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest,
-        org.jwcarman.codec.crypto.JceDataKeyProviderTest, org.jwcarman.codec.crypto.OperationalFailureTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.EnvelopeCodecEncodeTest, org.jwcarman.codec.crypto.JceDataKeyProviderTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 182
       method: unwrap
       methodDesc: (Ljava/lang/String;[B)Ljavax/crypto/SecretKey;
@@ -2065,8 +2242,9 @@ files:
       indexes: [12]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.codec.crypto.AesKeyWrapKnownAnswerTest, org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.JceDataKeyProviderTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.JceDataKeyProviderTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 182
       method: unwrap
       methodDesc: (Ljava/lang/String;[B)Ljavax/crypto/SecretKey;
@@ -2076,8 +2254,9 @@ files:
       killingTest: org.jwcarman.codec.crypto.JceDataKeyProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.JceDataKeyProviderTest]/[nested-class:Wrap_scheme]/[method:a_two_byte_blob_with_a_valid_scheme_tag_reaches_the_cipher_not_the_length_guard()]
       killingTestClass: org.jwcarman.codec.crypto.JceDataKeyProviderTest
       coveringTestClasses: [org.jwcarman.codec.crypto.AesKeyWrapKnownAnswerTest, org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.JceDataKeyProviderTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.JceDataKeyProviderTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 185
       method: unwrap
       methodDesc: (Ljava/lang/String;[B)Ljavax/crypto/SecretKey;
@@ -2087,8 +2266,9 @@ files:
       killingTest: org.jwcarman.codec.crypto.JceDataKeyProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.JceDataKeyProviderTest]/[nested-class:Wrap_scheme]/[method:a_two_byte_blob_with_a_valid_scheme_tag_reaches_the_cipher_not_the_length_guard()]
       killingTestClass: org.jwcarman.codec.crypto.JceDataKeyProviderTest
       coveringTestClasses: [org.jwcarman.codec.crypto.AesKeyWrapKnownAnswerTest, org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.JceDataKeyProviderTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.JceDataKeyProviderTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 185
       method: unwrap
       methodDesc: (Ljava/lang/String;[B)Ljavax/crypto/SecretKey;
@@ -2096,8 +2276,9 @@ files:
       indexes: [24]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.codec.crypto.AesKeyWrapKnownAnswerTest, org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.JceDataKeyProviderTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.JceDataKeyProviderTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 185
       method: unwrap
       methodDesc: (Ljava/lang/String;[B)Ljavax/crypto/SecretKey;
@@ -2107,8 +2288,9 @@ files:
       killingTest: org.jwcarman.codec.crypto.JceDataKeyProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.JceDataKeyProviderTest]/[nested-class:Wrap_scheme]/[method:an_unknown_scheme_tag_is_rejected_with_the_uniform_message()]
       killingTestClass: org.jwcarman.codec.crypto.JceDataKeyProviderTest
       coveringTestClasses: [org.jwcarman.codec.crypto.AesKeyWrapKnownAnswerTest, org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.JceDataKeyProviderTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.JceDataKeyProviderTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 185
       method: unwrap
       methodDesc: (Ljava/lang/String;[B)Ljavax/crypto/SecretKey;
@@ -2118,8 +2300,9 @@ files:
       killingTest: org.jwcarman.codec.crypto.JceDataKeyProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.JceDataKeyProviderTest]/[nested-class:Wrap_scheme]/[method:a_two_byte_blob_with_a_valid_scheme_tag_reaches_the_cipher_not_the_length_guard()]
       killingTestClass: org.jwcarman.codec.crypto.JceDataKeyProviderTest
       coveringTestClasses: [org.jwcarman.codec.crypto.AesKeyWrapKnownAnswerTest, org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.JceDataKeyProviderTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.JceDataKeyProviderTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 191
       method: unwrap
       methodDesc: (Ljava/lang/String;[B)Ljavax/crypto/SecretKey;
@@ -2129,8 +2312,9 @@ files:
       killingTest: org.jwcarman.codec.crypto.JceDataKeyProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.JceDataKeyProviderTest]/[nested-class:Wrap_scheme]/[method:a_two_byte_blob_with_a_valid_scheme_tag_reaches_the_cipher_not_the_length_guard()]
       killingTestClass: org.jwcarman.codec.crypto.JceDataKeyProviderTest
       coveringTestClasses: [org.jwcarman.codec.crypto.AesKeyWrapKnownAnswerTest, org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.JceDataKeyProviderTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.JceDataKeyProviderTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 192
       method: unwrap
       methodDesc: (Ljava/lang/String;[B)Ljavax/crypto/SecretKey;
@@ -2140,8 +2324,9 @@ files:
       killingTest: org.jwcarman.codec.crypto.JceDataKeyProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.JceDataKeyProviderTest]/[nested-class:Round_tripping]/[method:a_generated_data_key_unwraps_to_the_same_key_material()]
       killingTestClass: org.jwcarman.codec.crypto.JceDataKeyProviderTest
       coveringTestClasses: [org.jwcarman.codec.crypto.AesKeyWrapKnownAnswerTest, org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.JceDataKeyProviderTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.JceDataKeyProviderTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 200
       method: allowsKeyId
       methodDesc: (Ljava/lang/String;)Z
@@ -2151,8 +2336,9 @@ files:
       killingTest: org.jwcarman.codec.crypto.JceDataKeyProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.JceDataKeyProviderTest]/[nested-class:Admission_and_rejection]/[method:allows_only_key_ids_in_the_map()]
       killingTestClass: org.jwcarman.codec.crypto.JceDataKeyProviderTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.JceDataKeyProviderTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.JceDataKeyProviderTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 200
       method: allowsKeyId
       methodDesc: (Ljava/lang/String;)Z
@@ -2162,8 +2348,9 @@ files:
       killingTest: org.jwcarman.codec.crypto.JceDataKeyProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.JceDataKeyProviderTest]/[nested-class:Admission_and_rejection]/[method:allows_only_key_ids_in_the_map()]
       killingTestClass: org.jwcarman.codec.crypto.JceDataKeyProviderTest
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
-        org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, org.jwcarman.codec.crypto.JceDataKeyProviderTest,
-        org.jwcarman.codec.crypto.ProviderInjectionTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
+        org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
+        org.jwcarman.codec.crypto.JceDataKeyProviderTest, org.jwcarman.codec.crypto.ProviderInjectionTest,
+        org.jwcarman.codec.crypto.WireFormatVectorTest]
     - line: 211
       method: builder
       methodDesc: (Ljava/lang/String;Ljava/util/Map;)Lorg/jwcarman/codec/crypto/JceDataKeyProvider$Builder;
@@ -2216,7 +2403,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.codec.crypto.OperationalFailureTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.OperationalFailureTest]/[nested-class:Provider_description]/[method:a_null_provider_is_described_as_the_default()]
       killingTestClass: org.jwcarman.codec.crypto.OperationalFailureTest
-      coveringTestClasses: [org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest]
+      coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest]
     - line: 32
       method: describe
       methodDesc: (Ljava/security/Provider;)Ljava/lang/String;
@@ -2225,7 +2413,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.codec.crypto.OperationalFailureTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.OperationalFailureTest]/[nested-class:Provider_description]/[method:a_provider_is_described_by_name()]
       killingTestClass: org.jwcarman.codec.crypto.OperationalFailureTest
-      coveringTestClasses: [org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest]
+      coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest]
     - line: 32
       method: describe
       methodDesc: (Ljava/security/Provider;)Ljava/lang/String;
@@ -2234,4 +2423,5 @@ files:
       status: KILLED
       killingTest: org.jwcarman.codec.crypto.OperationalFailureTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.crypto.OperationalFailureTest]/[nested-class:Provider_description]/[method:a_null_provider_is_described_as_the_default()]
       killingTestClass: org.jwcarman.codec.crypto.OperationalFailureTest
-      coveringTestClasses: [org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest]
+      coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest,
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.ProviderInjectionTest]

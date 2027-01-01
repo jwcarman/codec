@@ -1,0 +1,135 @@
+classPath:
+- {name: org.jwcarman.codec.bulla.BullaBoundCodecFactory, hash: 1225796494, hierarchicalHash: 49102b8e}
+- {name: org.jwcarman.codec.bulla.BullaBoundCodecFactory$BoundCodec, hash: 3207176216,
+  hierarchicalHash: 10839cba6}
+- {name: org.jwcarman.codec.bulla.BullaBoundCodecFactoryCompositionTest, hash: 1767729653,
+  hierarchicalHash: 695d69f5}
+- {name: org.jwcarman.codec.bulla.BullaBoundCodecFactoryCompositionTest$Compressed_json,
+  hash: 3780220214, hierarchicalHash: 14aaeff2b}
+- {name: org.jwcarman.codec.bulla.BullaBoundCodecFactoryCompositionTest$Moving_from_a_codec_that_was_not_bound,
+  hash: 378286501, hierarchicalHash: 7fe99b9a}
+- {name: org.jwcarman.codec.bulla.BullaBoundCodecFactoryCompositionTest$Moving_from_codec_crypto,
+  hash: 2816494081, hierarchicalHash: 1113db3f6}
+- {name: org.jwcarman.codec.bulla.BullaBoundCodecFactoryCompositionTest$Order, hash: 2993142492,
+  hierarchicalHash: 11bc524d1}
+- {name: org.jwcarman.codec.bulla.BullaBoundCodecFactoryCompositionTest$Re_encrypting_through_a_versioned_step,
+  hash: 3488385507, hierarchicalHash: 13949f3d8}
+- {name: org.jwcarman.codec.bulla.BullaBoundCodecFactorySpringBootTest, hash: 2213766382,
+  hierarchicalHash: 83f364ee}
+- {name: org.jwcarman.codec.bulla.BullaBoundCodecFactorySpringBootTest$Encryption, hash: 515062826,
+  hierarchicalHash: a2a6a118}
+- {name: org.jwcarman.codec.bulla.BullaBoundCodecFactorySpringBootTest$Order, hash: 603305686,
+  hierarchicalHash: a7e91bc4}
+- {name: org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest, hash: 877294419, hierarchicalHash: 344a7353}
+- {name: org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest$Bulla_and_the_codec_share_a_format,
+  hash: 775281754, hierarchicalHash: 62804fad}
+- {name: org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest$Mistakes_in_the_wiring,
+  hash: 2611948503, hierarchicalHash: cff99f2a}
+- {name: org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest$Per_record, hash: 3087893834,
+  hierarchicalHash: ec57f89d}
+- {name: org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest$Re_encrypting_stored_data,
+  hash: 480267067, hierarchicalHash: 50eabe8e}
+- {name: org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest$Refuses, hash: 2984746302,
+  hierarchicalHash: e6321091}
+- {name: org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest$Shared, hash: 566717187,
+  hierarchicalHash: 5611de56}
+- {name: org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest$When_the_key_service_fails,
+  hash: 592898498, hierarchicalHash: 57a15d15}
+- {name: org.jwcarman.codec.bulla.StubKeyWrapper, hash: 3897655411, hierarchicalHash: e8518073}
+- {name: org.jwcarman.codec.bulla.package-info, hash: 1872372358, hierarchicalHash: 6f9a2286}
+files:
+- name: BullaBoundCodecFactory.java
+  classes:
+  - name: org.jwcarman.codec.bulla.BullaBoundCodecFactory
+    mutants:
+    - line: 96
+      method: of
+      methodDesc: (Lorg/jwcarman/bulla/Bulla;Lorg/jwcarman/bulla/ByteKind;)Lorg/jwcarman/codec/bulla/BullaBoundCodecFactory;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [20]
+      status: KILLED
+      killingTest: org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest]/[method:printing_a_codec_does_not_reveal_its_ref()]
+      killingTestClass: org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.bulla.BullaBoundCodecFactoryCompositionTest,
+        org.jwcarman.codec.bulla.BullaBoundCodecFactorySpringBootTest, org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest]
+    - line: 118
+      method: shared
+      methodDesc: (Lorg/jwcarman/bulla/Bulla;Ljava/lang/String;)Lorg/jwcarman/codec/Codec;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [17]
+      status: KILLED
+      killingTest: org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest]/[nested-class:Shared]/[method:round_trips()]
+      killingTestClass: org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.bulla.BullaBoundCodecFactorySpringBootTest,
+        org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest]
+    - line: 134
+      method: create
+      methodDesc: (Ljava/lang/Object;)Lorg/jwcarman/codec/Codec;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [17]
+      status: KILLED
+      killingTest: org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest]/[method:printing_a_codec_does_not_reveal_its_ref()]
+      killingTestClass: org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.bulla.BullaBoundCodecFactoryCompositionTest,
+        org.jwcarman.codec.bulla.BullaBoundCodecFactorySpringBootTest, org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest]
+  - name: org.jwcarman.codec.bulla.BullaBoundCodecFactory$BoundCodec
+    mutants:
+    - line: 143
+      method: encode
+      methodDesc: ([B)[B
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [13]
+      status: KILLED
+      killingTest: org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest]/[nested-class:Shared]/[method:round_trips()]
+      killingTestClass: org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.bulla.BullaBoundCodecFactoryCompositionTest,
+        org.jwcarman.codec.bulla.BullaBoundCodecFactorySpringBootTest, org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest]
+    - line: 143
+      method: lambda$encode$0
+      methodDesc: ([B)[B
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest]/[nested-class:Shared]/[method:round_trips()]
+      killingTestClass: org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.bulla.BullaBoundCodecFactoryCompositionTest,
+        org.jwcarman.codec.bulla.BullaBoundCodecFactorySpringBootTest, org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest]
+    - line: 149
+      method: decode
+      methodDesc: ([B)[B
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [13]
+      status: KILLED
+      killingTest: org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest]/[nested-class:Shared]/[method:round_trips()]
+      killingTestClass: org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.bulla.BullaBoundCodecFactoryCompositionTest,
+        org.jwcarman.codec.bulla.BullaBoundCodecFactorySpringBootTest, org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest]
+    - line: 149
+      method: lambda$decode$0
+      methodDesc: ([B)[B
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [12]
+      status: KILLED
+      killingTest: org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest]/[nested-class:Shared]/[method:round_trips()]
+      killingTestClass: org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.bulla.BullaBoundCodecFactoryCompositionTest,
+        org.jwcarman.codec.bulla.BullaBoundCodecFactorySpringBootTest, org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest]
+    - line: 154
+      method: translating
+      methodDesc: (Ljava/util/function/Supplier;)[B
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest]/[nested-class:Shared]/[method:round_trips()]
+      killingTestClass: org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.bulla.BullaBoundCodecFactoryCompositionTest,
+        org.jwcarman.codec.bulla.BullaBoundCodecFactorySpringBootTest, org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest]
+    - line: 174
+      method: toString
+      methodDesc: ()Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest]/[method:printing_a_codec_does_not_reveal_its_ref()]
+      killingTestClass: org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest
+      coveringTestClasses: [org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest]

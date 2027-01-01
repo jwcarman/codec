@@ -64,4 +64,23 @@ public interface BoundCodecFactory<R, T> {
     Objects.requireNonNull(transform, "transform must not be null");
     return ref -> create(ref).andThen(transform);
   }
+
+  /**
+   * Derives a factory that layers a byte transform which also differs for each ref onto each codec
+   * it creates. Every step is given the same ref. This factory is left as it was.
+   *
+   * {@snippet lang = java :
+   * BoundCodecFactory<Long, Order> orderCodecs =
+   *     orderCodec.andThenBound(encryption).andThenBound(signing);
+   * }
+   *
+   * @param next creates the byte transform for a ref
+   * @return a factory whose codecs have the transform for their ref applied
+   * @throws NullPointerException if {@code next} is null
+   * @see Codec#andThenBound(BoundCodecFactory)
+   */
+  default BoundCodecFactory<R, T> andThenBound(BoundCodecFactory<R, byte[]> next) {
+    Objects.requireNonNull(next, "next must not be null");
+    return ref -> create(ref).andThen(next.create(ref));
+  }
 }

@@ -40,6 +40,7 @@ In `codec-core`:
 public interface BoundCodecFactory<R, T> {
   Codec<T> create(R ref);
   default BoundCodecFactory<R, T> andThen(Codec<byte[]> transform);
+  default BoundCodecFactory<R, T> andThenBound(BoundCodecFactory<R, byte[]> next);
 }
 
 // on Codec<T>
@@ -48,8 +49,11 @@ default <R> BoundCodecFactory<R, T> andThenBound(BoundCodecFactory<R, byte[]> ne
 
 - `CodecFactory` takes a type and gives a codec for it. `BoundCodecFactory` has its type
   already, takes a ref, and gives a codec for that ref. Neither extends the other.
-- `andThen` always returns the kind of thing it was called on. `andThenBound` has its own
-  name because it does not: its result must be asked for a codec before it can encode.
+- `andThen` adds a step that is the same for every ref and returns the kind of thing it was
+  called on. `andThenBound` adds a step that differs for each ref, so it always returns a
+  `BoundCodecFactory`, which must be asked for a codec before it can encode.
+- Bound steps chain: `create(ref)` gives the same ref to each. They must all take the same
+  type of ref.
 - It is a functional interface, so `ref -> codec` serves callers that need no binding. A
   library therefore cannot assume that a factory it is given protects anything.
 

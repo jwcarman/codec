@@ -129,6 +129,38 @@ class BoundCodecFactoryTest {
     }
   }
 
+  @Nested
+  class A_second_bound_step {
+
+    /** Appends the letter after the ref, so the two steps can be told apart. */
+    private static final BoundCodecFactory<Character, byte[]> NEXT_LETTER =
+        ref -> new Appending((char) (ref + 1));
+
+    private final BoundCodecFactory<Character, String> chained = bound.andThenBound(NEXT_LETTER);
+
+    @Test
+    void is_given_the_same_ref_and_applied_after_the_first() {
+      byte[] encoded = chained.create('x').encode("hello");
+
+      assertThat(encoded).asString().isEqualTo("helloxy");
+      assertThat(chained.create('x').decode(encoded)).isEqualTo("hello");
+    }
+
+    @Test
+    void leaves_the_original_factory_alone() {
+      chained.create('x');
+
+      assertThat(bound.create('x').encode("hello")).asString().isEqualTo("hellox");
+    }
+
+    @Test
+    void is_refused_at_once_when_null() {
+      assertThatNullPointerException()
+          .isThrownBy(() -> bound.andThenBound(null))
+          .withMessage("next must not be null");
+    }
+  }
+
   @Test
   void a_lambda_can_give_every_ref_the_same_codec() {
     BoundCodecFactory<Long, String> unbound = id -> TEXT;

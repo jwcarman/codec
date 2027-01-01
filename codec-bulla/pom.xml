@@ -124,4 +124,23 @@
             <scope>test</scope>
         </dependency>
     </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.pitest</groupId>
+                <artifactId>pitest-maven</artifactId>
+                <configuration>
+                    <!-- Only this module. The inherited org.jwcarman.codec.* also matches codec-autoconfigure
+                         on the test classpath, whose classes need libraries that are not there. -->
+                    <targetClasses>
+                        <param>${module.name}.*</param>
+                    </targetClasses>
+                    <targetTests>
+                        <param>${module.name}.*</param>
+                    </targetTests>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 </project>

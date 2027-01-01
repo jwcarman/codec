@@ -154,7 +154,8 @@ read: one configured as open-only is refused at startup.
 | Bulla refuses the bytes: altered, truncated, for another record or purpose, or under a key it does not have | `InvalidPayloadException` | Quarantine, after reading the warning below |
 | The value's writer is not one the kind accepts | `InvalidPayloadException` | Quarantine |
 | The key service is unavailable | `TransientCodecException` | Retry |
-| A key cannot be used, for example because it is disabled, or the runtime lacks an algorithm | `TransientCodecException` | Alert someone, and keep the data |
+| A key cannot be used, for example because it is disabled | `TransientCodecException` | Alert someone, and keep the data |
+| Anything else goes wrong in Bulla or its key service | `TransientCodecException` | Read the cause, and keep the data |
 
 Bulla's own exception is the cause. See [Handling Failures](error-handling.md) for what the
 families mean.

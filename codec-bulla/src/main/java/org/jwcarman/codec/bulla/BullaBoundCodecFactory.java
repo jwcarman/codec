@@ -55,7 +55,7 @@ import org.jwcarman.codec.TransientCodecException;
  * <p>Decoding throws {@link InvalidPayloadException} when Bulla refuses the bytes. Bulla refuses a
  * value whose key is no longer configured exactly as it refuses a forged one, so never delete data
  * on that exception alone. Encoding and decoding throw {@link TransientCodecException} when the key
- * service is unavailable, a key cannot be used, or the runtime lacks something Bulla needs.
+ * service is unavailable, a key cannot be used, or Bulla fails in any other way.
  *
  * <p>Instances and the codecs they make are immutable and thread-safe. Experimental until Bulla has
  * had its outside cryptographic review.
@@ -151,8 +151,11 @@ public final class BullaBoundCodecFactory<R> implements BoundCodecFactory<R, byt
         throw new TransientCodecException("Bulla's key service is unavailable", e);
       } catch (KeyUnusableException e) {
         throw new TransientCodecException("A Bulla key cannot be used", e);
-      } catch (ConfigurationException e) {
-        throw new TransientCodecException("Bulla cannot run with its configuration", e);
+      } catch (NullPointerException | IllegalArgumentException e) {
+        // A ref the kind cannot turn into a context: the caller's mistake, as everywhere in Codec.
+        throw e;
+      } catch (RuntimeException e) {
+        throw new TransientCodecException("Bulla failed unexpectedly", e);
       }
     }
 

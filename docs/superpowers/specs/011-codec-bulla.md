@@ -126,7 +126,7 @@ CodecFactoryCustomizer encrypted(Bulla bulla) {
 | `RejectedWriterException` | `InvalidPayloadException` | quarantine |
 | `KeyServiceUnavailableException` | `TransientCodecException` | retry |
 | `KeyUnusableException` | `TransientCodecException` | alert; keep the data |
-| `ConfigurationException` while encoding or decoding | `TransientCodecException` | fix the setup; keep the data |
+| anything else unchecked while encoding or decoding, such as `ConfigurationException` | `TransientCodecException` | read the cause; keep the data |
 
 - The mapping is the same for encode and decode. The Bulla exception is kept as the cause.
 - From `of` and `shared`, `ConfigurationException` is a wiring error and passes through.

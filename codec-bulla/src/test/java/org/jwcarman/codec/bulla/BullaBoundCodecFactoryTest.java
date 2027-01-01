@@ -229,18 +229,29 @@ class BullaBoundCodecFactoryTest {
       }
     }
 
-    @Test
-    void a_setup_that_cannot_encrypt_is_transient_too() {
-      keyService.failWith(() -> new ConfigurationException("this runtime lacks an algorithm"));
+    static Stream<RuntimeException> in_an_unexpected_way_is_transient_too() {
+      return Stream.of(
+          new ConfigurationException("this runtime lacks an algorithm"),
+          new IllegalStateException("connection pool shut down for " + REF));
+    }
+
+    @ParameterizedTest
+    @MethodSource
+    void in_an_unexpected_way_is_transient_too(RuntimeException failure) {
+      keyService.failWith(() -> failure);
       assertThatExceptionOfType(TransientCodecException.class)
           .isThrownBy(() -> codec.encode(PAYLOAD))
-          .withCauseExactlyInstanceOf(ConfigurationException.class);
+          .withMessage("Bulla failed unexpectedly")
+          .withCause(failure);
     }
   }
 
   @Test
   void printing_a_codec_does_not_reveal_its_ref() {
-    assertThat(orders.create(987654321L).toString()).doesNotContain("987654321");
+    assertThat(orders.create(987654321L))
+        .asString()
+        .contains("acme.order")
+        .doesNotContain("987654321");
   }
 
   @Nested

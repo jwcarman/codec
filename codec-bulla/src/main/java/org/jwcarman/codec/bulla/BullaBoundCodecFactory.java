@@ -27,12 +27,14 @@ import org.jwcarman.bulla.error.KeyServiceUnavailableException;
 import org.jwcarman.bulla.error.KeyUnusableException;
 import org.jwcarman.bulla.error.RefusedException;
 import org.jwcarman.bulla.error.RejectedWriterException;
+import org.jwcarman.codec.BoundCodecFactory;
 import org.jwcarman.codec.Codec;
 import org.jwcarman.codec.InvalidPayloadException;
 import org.jwcarman.codec.TransientCodecException;
 
 /**
- * Makes codecs that encrypt through Bulla, to layer onto any other codec with {@code andThen}.
+ * Makes codecs that encrypt through Bulla, to layer onto any other codec with {@link
+ * Codec#andThenBound}.
  *
  * <p>Where the caller knows which record a value belongs to, make one of these and ask it for a
  * codec for each record. A value written for one record cannot be read as another's:
@@ -41,8 +43,9 @@ import org.jwcarman.codec.TransientCodecException;
  * static final ByteKind<Long> ORDER =
  *     Kind.ofBytes("acme.order", Long.class).contextLong("order", Long::longValue).unsigned();
  *
- * BullaCodecs<Long> encryption = BullaCodecs.of(bulla, ORDER);      // once
- * Codec<Order> codec = orderCodec.andThen(encryption.at(orderId));  // for each record
+ * BoundCodecFactory<Long, Order> orderCodecs =
+ *     orderCodec.andThenBound(BullaBoundCodecFactory.of(bulla, ORDER)); // once
+ * byte[] stored = orderCodecs.create(orderId).encode(order);            // for each record
  * }</pre>
  *
  * <p>Where one codec has to serve every value, as in a cache or a Kafka serializer, use {@link
@@ -58,12 +61,12 @@ import org.jwcarman.codec.TransientCodecException;
  *
  * @param <R> what identifies a record, such as its id
  */
-public final class BullaCodecs<R> {
+public final class BullaBoundCodecFactory<R> implements BoundCodecFactory<R, byte[]> {
 
   private final ByteSealer<R> sealer;
   private final ByteOpener<R> opener;
 
-  private BullaCodecs(Bulla bulla, ByteKind<R> kind) {
+  private BullaBoundCodecFactory(Bulla bulla, ByteKind<R> kind) {
     this.sealer = bulla.sealer(kind);
     this.opener = bulla.opener(kind);
   }
@@ -74,19 +77,19 @@ public final class BullaCodecs<R> {
    * @param bulla the Bulla to encrypt with; it must be able to seal
    * @param kind the kind of value, which turns a record's ref into the context it is bound to
    * @param <R> what identifies a record
-   * @return the source of codecs, to create once and share
+   * @return the factory, to create once and share
    * @throws org.jwcarman.bulla.error.ConfigurationException if {@code bulla} is open-only, cannot
    *     sign as the kind asks, or already uses the kind's purpose for another kind
    */
-  public static <R> BullaCodecs<R> of(Bulla bulla, ByteKind<R> kind) {
+  public static <R> BullaBoundCodecFactory<R> of(Bulla bulla, ByteKind<R> kind) {
     Objects.requireNonNull(bulla, "bulla must not be null");
     Objects.requireNonNull(kind, "kind must not be null");
-    return new BullaCodecs<>(bulla, kind);
+    return new BullaBoundCodecFactory<>(bulla, kind);
   }
 
   /**
    * Makes one codec for every value with this purpose. Its values are unsigned and bound to the
-   * purpose only, so they can be swapped with each other. Prefer {@link #at(Object)} where the
+   * purpose only, so they can be swapped with each other. Prefer {@link #create(Object)} where the
    * record is known.
    *
    * @param bulla the Bulla to encrypt with; it must be able to seal
@@ -99,7 +102,7 @@ public final class BullaCodecs<R> {
   public static Codec<byte[]> shared(Bulla bulla, String purpose) {
     Objects.requireNonNull(purpose, "purpose must not be null");
     // The kind has no context, so Bulla never looks at the ref.
-    return of(bulla, Kind.ofBytes(purpose, String.class).unsigned()).at(purpose);
+    return of(bulla, Kind.ofBytes(purpose, String.class).unsigned()).create(purpose);
   }
 
   /**
@@ -108,7 +111,8 @@ public final class BullaCodecs<R> {
    * @param ref the record a value belongs to; decoding needs the same one
    * @return a codec that only reads what was written for {@code ref}
    */
-  public Codec<byte[]> at(R ref) {
+  @Override
+  public Codec<byte[]> create(R ref) {
     Objects.requireNonNull(ref, "ref must not be null");
     return new BoundCodec<>(sealer, opener, ref);
   }

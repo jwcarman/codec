@@ -52,7 +52,7 @@ import org.jwcarman.codec.InvalidPayloadException;
 import org.jwcarman.codec.TransientCodecException;
 
 @DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
-class BullaCodecsTest {
+class BullaBoundCodecFactoryTest {
 
   private static final ByteKind<Long> ORDER =
       Kind.ofBytes("acme.order", Long.class).contextLong("order", Long::longValue).unsigned();
@@ -60,7 +60,7 @@ class BullaCodecsTest {
   private static final String SECRET = Base64.getEncoder().encodeToString(new byte[32]);
 
   private final Bulla bulla = TestBulla.create().bulla();
-  private final BullaCodecs<Long> orders = BullaCodecs.of(bulla, ORDER);
+  private final BullaBoundCodecFactory<Long> orders = BullaBoundCodecFactory.of(bulla, ORDER);
 
   private static void assertRefused(Codec<byte[]> codec, byte[] bytes) {
     assertThatExceptionOfType(InvalidPayloadException.class)
@@ -73,24 +73,24 @@ class BullaCodecsTest {
 
     @Test
     void round_trips_for_the_same_ref() {
-      byte[] encoded = orders.at(1L).encode(PAYLOAD);
+      byte[] encoded = orders.create(1L).encode(PAYLOAD);
       assertThat(encoded).isNotEqualTo(PAYLOAD);
-      assertThat(orders.at(1L).decode(encoded)).isEqualTo(PAYLOAD);
+      assertThat(orders.create(1L).decode(encoded)).isEqualTo(PAYLOAD);
     }
 
     @Test
     void round_trips_an_empty_payload() {
-      assertThat(orders.at(1L).decode(orders.at(1L).encode(new byte[0]))).isEmpty();
+      assertThat(orders.create(1L).decode(orders.create(1L).encode(new byte[0]))).isEmpty();
     }
 
     @Test
     void refuses_a_different_ref() {
-      assertRefused(orders.at(2L), orders.at(1L).encode(PAYLOAD));
+      assertRefused(orders.create(2L), orders.create(1L).encode(PAYLOAD));
     }
 
     @Test
     void is_safe_to_share_between_threads() throws Exception {
-      Codec<byte[]> codec = orders.at(1L);
+      Codec<byte[]> codec = orders.create(1L);
       List<Callable<Void>> tasks = new ArrayList<>();
       for (int thread = 0; thread < 8; thread++) {
         String prefix = thread + ":";
@@ -113,7 +113,7 @@ class BullaCodecsTest {
   @Nested
   class Shared {
 
-    private final Codec<byte[]> cache = BullaCodecs.shared(bulla, "acme.cache");
+    private final Codec<byte[]> cache = BullaBoundCodecFactory.shared(bulla, "acme.cache");
 
     @Test
     void round_trips() {
@@ -134,7 +134,7 @@ class BullaCodecsTest {
 
     @Test
     void refuses_a_different_purpose() {
-      assertRefused(BullaCodecs.shared(bulla, "acme.other"), cache.encode(PAYLOAD));
+      assertRefused(BullaBoundCodecFactory.shared(bulla, "acme.other"), cache.encode(PAYLOAD));
     }
   }
 
@@ -149,31 +149,32 @@ class BullaCodecsTest {
     @ParameterizedTest
     @MethodSource
     void refuses_bytes_that_are_not_an_envelope(byte[] bytes) {
-      assertRefused(orders.at(1L), bytes);
+      assertRefused(orders.create(1L), bytes);
     }
 
     @Test
     void altered_bytes() {
-      byte[] encoded = orders.at(1L).encode(PAYLOAD);
+      byte[] encoded = orders.create(1L).encode(PAYLOAD);
       for (int i = 0; i < encoded.length; i++) {
         byte[] altered = encoded.clone();
         altered[i] ^= 1;
-        assertRefused(orders.at(1L), altered);
+        assertRefused(orders.create(1L), altered);
       }
     }
 
     @Test
     void truncated_bytes() {
-      byte[] encoded = orders.at(1L).encode(PAYLOAD);
+      byte[] encoded = orders.create(1L).encode(PAYLOAD);
       for (int length = 0; length < encoded.length; length++) {
-        assertRefused(orders.at(1L), Arrays.copyOf(encoded, length));
+        assertRefused(orders.create(1L), Arrays.copyOf(encoded, length));
       }
     }
 
     @Test
     void an_unknown_key() {
       Bulla other = TestBulla.create().bulla();
-      assertRefused(BullaCodecs.of(other, ORDER).at(1L), orders.at(1L).encode(PAYLOAD));
+      assertRefused(
+          BullaBoundCodecFactory.of(other, ORDER).create(1L), orders.create(1L).encode(PAYLOAD));
     }
 
     @Test
@@ -183,7 +184,8 @@ class BullaCodecsTest {
       TestBulla kit = TestBulla.signingAs("acme.api");
       // One Bulla allows a single kind per purpose, so the kit's other instance seals this one.
       byte[] unsigned = kit.sealStale(note.unsigned(), 1L, PAYLOAD).bytes();
-      Codec<byte[]> codec = BullaCodecs.of(kit.bulla(), note.writtenBy("acme.api")).at(1L);
+      Codec<byte[]> codec =
+          BullaBoundCodecFactory.of(kit.bulla(), note.writtenBy("acme.api")).create(1L);
       assertThatExceptionOfType(InvalidPayloadException.class)
           .isThrownBy(() -> codec.decode(unsigned))
           .withCauseExactlyInstanceOf(RejectedWriterException.class);
@@ -197,13 +199,13 @@ class BullaCodecsTest {
 
     private final StubKeyWrapper keyService = new StubKeyWrapper();
     private final Codec<byte[]> codec =
-        BullaCodecs.of(
+        BullaBoundCodecFactory.of(
                 Bulla.builder()
                     .keyWrapper(keyService)
                     .key(KeyConfig.local("main", StubKeyWrapper.ALG, "k1", SECRET))
                     .build(),
                 ORDER)
-            .at(REF);
+            .create(REF);
 
     static Stream<RuntimeException> is_transient() {
       return Stream.of(
@@ -233,14 +235,14 @@ class BullaCodecsTest {
 
     @Test
     void bulla_opens_what_the_codec_wrote() {
-      Envelope envelope = Envelope.fromBytes(orders.at(1L).encode(PAYLOAD));
+      Envelope envelope = Envelope.fromBytes(orders.create(1L).encode(PAYLOAD));
       assertThat(bulla.opener(ORDER).open(1L, envelope).value()).isEqualTo(PAYLOAD);
     }
 
     @Test
     void the_codec_opens_what_bulla_wrote() {
       byte[] sealed = bulla.sealer(ORDER).seal(1L, PAYLOAD).bytes();
-      assertThat(orders.at(1L).decode(sealed)).isEqualTo(PAYLOAD);
+      assertThat(orders.create(1L).decode(sealed)).isEqualTo(PAYLOAD);
     }
   }
 
@@ -252,32 +254,34 @@ class BullaCodecsTest {
       Bulla openOnly =
           Bulla.builder().openOnly().key(KeyConfig.local("main", "k1", SECRET)).build();
       assertThatExceptionOfType(ConfigurationException.class)
-          .isThrownBy(() -> BullaCodecs.of(openOnly, ORDER));
+          .isThrownBy(() -> BullaBoundCodecFactory.of(openOnly, ORDER));
       assertThatExceptionOfType(ConfigurationException.class)
-          .isThrownBy(() -> BullaCodecs.shared(openOnly, "acme.cache"));
+          .isThrownBy(() -> BullaBoundCodecFactory.shared(openOnly, "acme.cache"));
     }
 
     @Test
     void a_purpose_names_one_kind() {
       assertThatExceptionOfType(ConfigurationException.class)
-          .isThrownBy(() -> BullaCodecs.shared(bulla, "acme.order"));
+          .isThrownBy(() -> BullaBoundCodecFactory.shared(bulla, "acme.order"));
     }
 
     @Test
     void the_same_codecs_can_be_made_twice() {
-      assertThatCode(() -> BullaCodecs.of(bulla, ORDER)).doesNotThrowAnyException();
-      BullaCodecs.shared(bulla, "acme.cache");
-      assertThatCode(() -> BullaCodecs.shared(bulla, "acme.cache")).doesNotThrowAnyException();
+      assertThatCode(() -> BullaBoundCodecFactory.of(bulla, ORDER)).doesNotThrowAnyException();
+      BullaBoundCodecFactory.shared(bulla, "acme.cache");
+      assertThatCode(() -> BullaBoundCodecFactory.shared(bulla, "acme.cache"))
+          .doesNotThrowAnyException();
     }
 
     @Test
     void nulls_are_refused_at_once() {
-      Codec<byte[]> codec = orders.at(1L);
-      assertThatNullPointerException().isThrownBy(() -> BullaCodecs.of(null, ORDER));
-      assertThatNullPointerException().isThrownBy(() -> BullaCodecs.of(bulla, null));
-      assertThatNullPointerException().isThrownBy(() -> BullaCodecs.shared(null, "acme.cache"));
-      assertThatNullPointerException().isThrownBy(() -> BullaCodecs.shared(bulla, null));
-      assertThatNullPointerException().isThrownBy(() -> orders.at(null));
+      Codec<byte[]> codec = orders.create(1L);
+      assertThatNullPointerException().isThrownBy(() -> BullaBoundCodecFactory.of(null, ORDER));
+      assertThatNullPointerException().isThrownBy(() -> BullaBoundCodecFactory.of(bulla, null));
+      assertThatNullPointerException()
+          .isThrownBy(() -> BullaBoundCodecFactory.shared(null, "acme.cache"));
+      assertThatNullPointerException().isThrownBy(() -> BullaBoundCodecFactory.shared(bulla, null));
+      assertThatNullPointerException().isThrownBy(() -> orders.create(null));
       assertThatNullPointerException().isThrownBy(() -> codec.encode(null));
       assertThatNullPointerException().isThrownBy(() -> codec.decode(null));
     }
@@ -286,7 +290,7 @@ class BullaCodecsTest {
     void a_ref_bulla_cannot_use_is_the_callers_mistake() {
       ByteKind<String> kind =
           Kind.ofBytes("acme.named", String.class).context("id", id -> id).unsigned();
-      Codec<byte[]> codec = BullaCodecs.of(bulla, kind).at(" ");
+      Codec<byte[]> codec = BullaBoundCodecFactory.of(bulla, kind).create(" ");
       assertThatIllegalArgumentException().isThrownBy(() -> codec.encode(PAYLOAD));
     }
   }

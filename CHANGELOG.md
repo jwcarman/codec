@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- `BoundCodecFactory`, which creates a codec for each record, and `Codec.andThenBound`, which
+  adds such a step to a codec
+- `codec-crypto`: `EnvelopeCodec.Builder.buildBoundFactory` builds one for encryption, with AAD
+  derived from each record, so a value copied into another record is refused. The message
+  format is unchanged
+- `codec-bulla`: encryption through [Bulla](https://jwcarman.org/bulla/), with keys from AWS
+  KMS, Google Cloud KMS, Azure Key Vault, OpenBao or PKCS#11. Experimental until Bulla has had
+  its outside cryptographic review
+
+### Documentation
+- New guide to encryption with Bulla, and sections on tying a value to its record and on
+  re-encrypting stored data
+
 ## [0.12.0] - 2026-12-24
 
 ### Breaking changes

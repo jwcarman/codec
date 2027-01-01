@@ -22,10 +22,12 @@ import java.security.Provider;
 import java.security.SecureRandom;
 import java.util.Arrays;
 import java.util.Objects;
+import java.util.function.Function;
 import java.util.function.Predicate;
 import javax.crypto.Cipher;
 import javax.crypto.SecretKey;
 import javax.crypto.spec.GCMParameterSpec;
+import org.jwcarman.codec.BoundCodecFactory;
 import org.jwcarman.codec.Codec;
 import org.jwcarman.codec.UnsupportedFormatException;
 
@@ -58,13 +60,12 @@ import org.jwcarman.codec.UnsupportedFormatException;
  *
  * <h2>Ciphertext-substitution limitation</h2>
  *
- * <p>AAD is fixed per {@code EnvelopeCodec} instance; there is no per-message context parameter.
- * The standard defense against ciphertext substitution &mdash; binding each message to the record
- * or context it belongs to &mdash; is therefore the caller's responsibility. Without it, an
- * attacker with write access to a datastore can swap one row's encrypted field into another row
- * under the same codec and key-encryption key, and decode will accept it cleanly. Callers storing
- * per-record encrypted fields should either construct a distinct codec per context where rows must
- * not be interchangeable, or bind identity inside the plaintext and verify it after decode.
+ * <p>AAD is fixed per {@code EnvelopeCodec} instance, so one codec used for a whole table does not
+ * tie a message to its row: an attacker with write access to a datastore can swap one row's
+ * encrypted field into another row under the same codec and key-encryption key, and decode will
+ * accept it cleanly. Where rows must not be interchangeable, use {@link
+ * Builder#buildBoundFactory(Function)}, which makes a codec for each row with AAD of its own, or
+ * bind identity inside the plaintext and verify it after decode.
  *
  * <h2>Cost of the default strategy</h2>
  *
@@ -116,6 +117,16 @@ public final class EnvelopeCodec implements Codec<byte[]> {
         builder.allowedKeyIds != null ? builder.allowedKeyIds : builder.provider::allowsKeyId;
     this.random = builder.random;
     this.jceProvider = builder.jceProvider;
+  }
+
+  /** Copies {@code template}, sharing everything but its AAD. */
+  private EnvelopeCodec(EnvelopeCodec template, byte[] aad) {
+    this.provider = template.provider;
+    this.strategy = template.strategy;
+    this.aad = aad;
+    this.allowedKeyIds = template.allowedKeyIds;
+    this.random = template.random;
+    this.jceProvider = template.jceProvider;
   }
 
   /**
@@ -443,13 +454,17 @@ public final class EnvelopeCodec implements Codec<byte[]> {
      * @throws IllegalArgumentException if {@code aad} is empty
      */
     public Builder aad(byte[] aad) {
+      this.aad = copyOfAad(aad);
+      return this;
+    }
+
+    private static byte[] copyOfAad(byte[] aad) {
       Objects.requireNonNull(aad, "aad must not be null");
       if (aad.length == 0) {
         throw new IllegalArgumentException(
             "aad must not be empty: empty and absent AAD are cryptographically identical");
       }
-      this.aad = aad.clone();
-      return this;
+      return aad.clone();
     }
 
     /**
@@ -502,6 +517,47 @@ public final class EnvelopeCodec implements Codec<byte[]> {
     public EnvelopeCodec build() {
       checkTransform(GCM_TRANSFORM, jceProvider);
       return new EnvelopeCodec(this);
+    }
+
+    /**
+     * Builds a factory of codecs that each bind their messages to a ref, such as a row's id, so
+     * that a message written for one ref is refused when decoded for another.
+     *
+     * {@snippet lang = java :
+     * BoundCodecFactory<Long, byte[]> encryption =
+     *     EnvelopeCodec.builder(provider)
+     *         .buildBoundFactory((Long id) -> ("order:" + id).getBytes(StandardCharsets.UTF_8));
+     * }
+     *
+     * <p>The function's result is the AAD of the codec for that ref, exactly as if it had been
+     * given to {@link #aad(byte[])}. It is not stored in the message, so it must give the same
+     * bytes for as long as the data is kept. Two refs are only told apart if their bytes differ:
+     * name the kind of data as well as its id, or an order and a customer with the same id could be
+     * swapped, and when joining several values, make sure no two combinations join to the same
+     * bytes.
+     *
+     * <p>The factory takes this builder's settings as they are now. Its codecs share the key
+     * provider, the strategy and the source of randomness, so {@link BoundedDataKeyStrategy} reuses
+     * data keys across refs. {@code create} throws {@link NullPointerException} if the ref or its
+     * AAD is null, and {@link IllegalArgumentException} if the AAD is empty.
+     *
+     * @param aad gives the AAD bytes for a ref
+     * @param <R> what a message belongs to
+     * @return a factory of {@link EnvelopeCodec}s
+     * @throws IllegalStateException if {@link #aad(byte[])} was also set, or if a provider was set
+     *     and cannot supply {@code AES/GCM/NoPadding}
+     */
+    public <R> BoundCodecFactory<R, byte[]> buildBoundFactory(Function<? super R, byte[]> aad) {
+      Objects.requireNonNull(aad, "aad must not be null");
+      if (this.aad != null) {
+        throw new IllegalStateException(
+            "aad is already set: a bound factory takes it from the ref");
+      }
+      EnvelopeCodec template = build();
+      return ref -> {
+        Objects.requireNonNull(ref, "ref must not be null");
+        return new EnvelopeCodec(template, copyOfAad(aad.apply(ref)));
+      };
     }
 
     private static void checkTransform(String transform, Provider provider) {

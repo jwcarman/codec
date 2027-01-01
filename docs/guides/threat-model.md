@@ -62,6 +62,7 @@ combination:
 | Threat | Mechanism |
 |---|---|
 | Ciphertext tampering — payload or header fields modified in storage or transit | AES-256-GCM authenticates the payload; the header (version, algorithm id, keyId, wrapped DEK, nonce) is authenticated as additional authenticated data (AAD), so modifying any of it invalidates the GCM tag. See [Wire format](encryption.md#wire-format). |
+| Ciphertext substitution between records, **when `buildBoundFactory` is used** | Each record's codec authenticates AAD derived from its ref, so a message moved to another record fails the GCM tag. It holds only if the application's function gives every record different bytes, the ref comes from how the record was looked up and not from something the attacker can also change, and no unbound version is still accepted beside it. |
 | An attacker-supplied keyId selecting an untrusted KEK | `EnvelopeCodec` evaluates the `allowedKeyIds` predicate (or the provider's `allowsKeyId`) against the wire keyId and rejects before `unwrap` is ever called — admission strictly precedes key access. |
 | Distinguishing failure modes to learn about the ciphertext | Every cryptographic rejection surfaces as the same `DecryptionException` message; see [Error taxonomy](encryption.md#error-taxonomy) for the uniform message and the caveat about the preserved cause. |
 | Oversized or malformed length fields driving excessive allocation | All length fields (keyId length, wrapped-DEK length, derived ciphertext region) are bounds-checked against the remaining buffer before any array is allocated and before the provider is called. |
@@ -72,7 +73,8 @@ combination:
 
 | Threat | Consumer-side mitigation |
 |---|---|
-| **Ciphertext substitution between records** under one codec instance and KEK — an attacker with datastore write access swaps row A's encrypted field into row B; both were encrypted under the same AAD, so decode accepts the swap cleanly. | Construct a distinct `EnvelopeCodec` per context where rows must not be interchangeable, or bind an identity value inside the plaintext itself and verify it after decode. |
+| **Ciphertext substitution between records** under one codec instance and KEK — an attacker with datastore write access swaps row A's encrypted field into row B; both were encrypted under the same AAD, so decode accepts the swap cleanly. | Build a codec for each record with [`buildBoundFactory`](encryption.md#tie-a-value-to-its-record), which gives each its own AAD, or bind an identity value inside the plaintext itself and verify it after decode. |
+| **Rollback of one record** — an attacker with datastore write access puts an older value of the same record back. It was written for that record, so it decodes even when each record has its own codec. | Keep a version number or timestamp inside the plaintext and compare it with one stored elsewhere, or make the version part of the ref. |
 | **Timing side channel** between structural rejection (fast, no provider call) and cryptographic rejection after a KMS round trip. | Not addressable at this layer; do not build timing-independent guarantees on top of `codec-crypto` alone. |
 | **Nonce reuse under cloned RNG state** — a VM or container snapshot-and-clone can duplicate in-process `SecureRandom` state, and neither data-key strategy fixes this on its own. See the [snapshot-and-clone caveat](encryption.md#choosing-a-data-key-strategy) for the mechanism and both strategies' exposure. | Use a KMS-backed provider, whose DEK entropy comes from outside the cloned process; reseed or replace the `SecureRandom` (and roll the bounded strategy's key) on resume from a snapshot; or run on a platform that reseeds on VM-generation change. |
 | **DEK-sharing windows are visible in ciphertext** — AES-KW is deterministic, so every message in a `BoundedDataKeyStrategy` window carries byte-identical wrapped-DEK bytes; a reader of the datastore can group messages by window and correlate them in time. Not a confidentiality break. | Use `DirectDataKeyStrategy` where message grouping must not be inferable, or accept it as the cost of amortised wrapping. |
@@ -124,6 +126,8 @@ source directly:
 - The AAD span on both encode and decode is bytes `0` through `19+k+w`
   inclusive of the header — everything before the ciphertext — followed by
   the per-instance AAD when present.
+- A codec from `buildBoundFactory` differs from one built with `build()` only in
+  its AAD, which is the non-empty bytes the caller's function gave for the ref.
 - KeyId admission (`allowedKeyIds` / `allowsKeyId`) is evaluated strictly
   before `unwrap` is called, on every decode path.
 - All length fields are bounds-checked against the remaining buffer before

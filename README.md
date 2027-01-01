@@ -173,7 +173,7 @@ Codec<Person> codec = VersionedCodec.<Person>builder()
 
 | Module | What it is | Artifact |
 |--------|------------|----------|
-| Core | Core interfaces (`Codec`, `CodecFactory`) | `codec-core` |
+| Core | Core interfaces (`Codec`, `CodecFactory`, `BoundCodecFactory`) | `codec-core` |
 | Transforms | Byte transforms with no dependencies beyond `codec-core`: gzip, deflate, Base64, Base32, hex, checksum, text | `codec-transforms` |
 | Versioned | Format versioning: a version header that lets the storage strategy change | `codec-versioned` |
 | Jackson | Jackson 3.x JSON (`tools.jackson`) | `codec-jackson` |
@@ -183,6 +183,7 @@ Codec<Person> codec = VersionedCodec.<Person>builder()
 | Protobuf | Protocol Buffers | `codec-protobuf` |
 | Fory | Apache Fory binary (JVM-only, registration required) | `codec-fory` |
 | Crypto | AES-256-GCM envelope encryption transform | `codec-crypto` |
+| Bulla | Envelope encryption through Bulla, with its key-service backends (experimental) | `codec-bulla` |
 | Zstandard | Zstandard compression transform | `codec-zstd` |
 | LZ4 | LZ4 frame compression transform | `codec-lz4` |
 | Spring Data Redis | `RedisSerializer` adapter, cache auto-configuration | `codec-spring-data-redis` |

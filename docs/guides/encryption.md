@@ -4,6 +4,9 @@
 layers AES-256-GCM envelope encryption onto any codec through `andThen` — the
 same composition seam used for compression.
 
+To use AWS KMS, Google Cloud KMS, Azure Key Vault, OpenBao or PKCS#11 without writing a
+`DataKeyProvider`, see [Encryption with Bulla](bulla.md).
+
 ## Quickstart
 
 Add the module:
@@ -71,6 +74,59 @@ does not protect against. `allowedKeyIds` overrides the provider's own
 which is what `JceDataKeyProvider` already does from its KEK map (see
 [Key rotation](#key-rotation-via-keyids)).
 
+## Tie a value to its record
+
+With one codec for a whole table, someone who can write to the database can copy one row's
+encrypted value into another row, and it decrypts without complaint. To prevent that, build
+a factory that gives each row a codec of its own:
+
+```java
+import java.nio.charset.StandardCharsets;
+import org.jwcarman.codec.BoundCodecFactory;
+import org.jwcarman.codec.crypto.EnvelopeCodec;
+import org.jwcarman.codec.transform.compress.GzipCodec;
+
+BoundCodecFactory<Long, Order> orderCodecs =       // once
+    codecFactory.create(Order.class)
+        .andThen(new GzipCodec())
+        .andThenBound(
+            EnvelopeCodec.builder(provider)
+                .buildBoundFactory((Long id) -> ("order:" + id).getBytes(StandardCharsets.UTF_8)));
+
+byte[] stored = orderCodecs.create(orderId).encode(order);  // for each row
+Order restored = orderCodecs.create(orderId).decode(stored);
+```
+
+The function turns an id into the AAD for that row's codec. The AAD is checked on decode
+but not stored, so messages are no larger, and reading needs the same id as writing. Three
+rules for the function:
+
+- **Name the kind of data as well as the id.** With the id alone, order 42 and customer 42
+  could be swapped.
+- **Never let two records give the same bytes.** When joining several values, use a
+  separator that cannot appear in them: `"a" + "bc"` and `"ab" + "c"` are the same text.
+- **Keep it stable.** Changing its output makes everything already stored unreadable. Build it
+  from values such as numbers, strings and UUIDs, with a fixed charset, and not from the
+  `toString` of a class that does not define one: that differs after a restart.
+
+Take the id from how you looked the row up, such as the primary key in your query. If it comes
+from a column that someone who can change the value could change too, binding protects nothing.
+
+An older value of the same row still decodes, so this does not stop someone putting back a
+previous version of it. Decoding with the wrong id throws the same `DecryptionException` as tampering does.
+
+Adding this to data that is already encrypted changes the format. If the stored
+data has a version header, use
+[`VersionedCodec`](versioned.md#versions-that-differ-for-each-record), and read its warning
+about removing the old version. Data written by a bare `EnvelopeCodec` has no such header,
+so `VersionedCodec` rejects it: rewrite it once, reading with the old codec and writing with
+the new one.
+
+The factory's codecs share one strategy, so
+`BoundedDataKeyStrategy` still reuses data keys across rows.
+[A codec for each record](composition.md#a-codec-for-each-record) covers
+`BoundCodecFactory` in general.
+
 ## The envelope model
 
 Every message gets its own data-encryption key (DEK), an AES-256 key generated
@@ -107,12 +163,52 @@ DataKeyProvider provider =
 
 New messages wrap their DEK under `kek-2026-09`. Messages already encrypted
 under `kek-2026-08` still decode, because `unwrap` accepts any keyId present in
-the map. Once every message wrapped under an old KEK has been re-encrypted (or
-has aged out), drop it from the map.
+the map. Once every message wrapped under an old KEK has been
+[re-encrypted](#re-encrypting-stored-data) (or has aged out), drop it from the map.
 
 The KEK map doubles as the provider's admission allowlist: `unwrap` and
 `allowsKeyId` both consult it directly, so a keyId absent from the map is
 rejected before decryption is attempted.
+
+## Re-encrypting stored data
+
+To stop depending on an old key, move the stored rows to the new one:
+
+1. Add the new key to every running instance, with the old one still current.
+2. Make the new key current everywhere. New rows use it from now on.
+3. Re-encrypt the old rows.
+4. Remove the old key. Backups made before the sweep still need it.
+
+Step 3 needs only the encryption step, which turns bytes into bytes. Decoding accepts any
+key still in the map, and encoding uses the current one:
+
+```java
+import org.jwcarman.codec.BoundCodecFactory;
+import org.jwcarman.codec.Codec;
+
+byte[] reencrypt(BoundCodecFactory<Long, byte[]> encryption, long id, byte[] stored) {
+    Codec<byte[]> row = encryption.create(id);
+    return row.encode(row.decode(stored));
+}
+```
+
+Write the result back only if the row has not changed since you read it, or the sweep can
+undo someone else's update:
+
+```sql
+UPDATE orders SET data = :fresh WHERE id = :id AND data = :stored
+```
+
+- **This needs encryption to be the last step in the chain.** If another step follows it,
+  such as Base64, decode and encode with the whole codec instead.
+- **If a row cannot be decoded, leave it as it is** and look into it. Do not remove the old
+  key while any such row remains.
+- **The sweep rewrites every row**, because a codec cannot say which key a row uses. Running
+  it twice is harmless.
+- **The payload is always encrypted again.** The wrapped key is part of what GCM
+  authenticates, so it cannot be replaced on its own.
+- **A `VersionedCodec` as the encryption step** works the same way: the sweep moves each
+  row to the version being written, and the old version can then be removed.
 
 ## Choosing a data-key strategy
 
@@ -309,16 +405,14 @@ should a consumer's threat model require one.
     module — so evaluate that risk independently before compressing untrusted
     input alongside sensitive data.
 
-!!! danger "Ciphertext substitution: AAD is fixed per instance, not per message"
-    AAD is fixed when you build the `EnvelopeCodec` — there is no per-message
-    context parameter; the `Codec<byte[]>` seam has no place to carry one.
-    The standard defense against ciphertext substitution — binding each
-    message to the record or context it belongs to — is therefore *your*
-    responsibility. Without it, an attacker with write access to a datastore
-    can swap one row's encrypted field into another row under the same codec
-    and KEK, and `decode` will accept it cleanly. If rows must not be
-    interchangeable, either construct a distinct codec per context, or bind
-    identity inside the plaintext and verify it after decode.
+!!! danger "Ciphertext substitution: one codec does not tell rows apart"
+    AAD is fixed when an `EnvelopeCodec` is built, so a codec used for a whole
+    table does not tie a message to its row. An attacker with write access to
+    the datastore can swap one row's encrypted field into another row under
+    the same codec and KEK, and `decode` will accept it cleanly. If rows must
+    not be interchangeable, [give each row its own
+    codec](#tie-a-value-to-its-record), or bind identity inside the plaintext
+    and verify it after decode.
 
 !!! warning "keyIds are not secret"
     The keyId travels in cleartext in every message — anyone who can read the

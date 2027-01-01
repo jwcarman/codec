@@ -43,21 +43,43 @@ class WireFormatVectorTest {
     };
   }
 
-  private static EnvelopeCodec deterministicCodec() {
+  private static EnvelopeCodec.Builder deterministicBuilder() {
     byte[] kek = new byte[32]; // all zeros, deliberately
     SecureRandom random = sequentialRandom();
     return EnvelopeCodec.builder(
             new JceDataKeyProvider("kek", Map.of("kek", new SecretKeySpec(kek, "AES")), random))
-        .secureRandom(random)
-        .build();
+        .secureRandom(random);
   }
 
   static final String FROZEN_VECTOR_HEX =
       "4a43010100036b656b002901246d75815315bd8b40ac141ba1cbca56785ae73cbbafa7fd20f4c91a99312c946edff8132c8259b4202122232425262728292a2bb155c2150fb5797c630c36a1e16ec59cac4b79f69c5cb6458373a94d52f0dd";
 
+  /**
+   * The same message with the caller's AAD {@code order:42}. Computed outside this library, with
+   * Python's {@code cryptography}, as GCM over the header followed by the AAD.
+   */
+  static final String FROZEN_VECTOR_WITH_AAD_HEX =
+      "4a43010100036b656b002901246d75815315bd8b40ac141ba1cbca56785ae73cbbafa7fd20f4c91a99312c946edff8132c8259b4202122232425262728292a2bb155c2150fb5797c630c36a1e16ec52489f47083a0c07e780ab06c9131d74b";
+
+  @Test
+  void a_caller_supplied_aad_matches_the_frozen_vector_byte_for_byte() {
+    byte[] payload = "codec-crypto v1".getBytes(UTF_8);
+    byte[] aad = "order:42".getBytes(UTF_8);
+
+    byte[] fixed = deterministicBuilder().aad(aad).build().encode(payload);
+    byte[] bound =
+        deterministicBuilder()
+            .buildBoundFactory((Long id) -> ("order:" + id).getBytes(UTF_8))
+            .create(42L)
+            .encode(payload);
+
+    assertThat(HexFormat.of().formatHex(fixed)).isEqualTo(FROZEN_VECTOR_WITH_AAD_HEX);
+    assertThat(HexFormat.of().formatHex(bound)).isEqualTo(FROZEN_VECTOR_WITH_AAD_HEX);
+  }
+
   @Test
   void the_wire_format_matches_the_frozen_vector_byte_for_byte() {
-    byte[] message = deterministicCodec().encode("codec-crypto v1".getBytes(UTF_8));
+    byte[] message = deterministicBuilder().build().encode("codec-crypto v1".getBytes(UTF_8));
     assertThat(HexFormat.of().formatHex(message)).isEqualTo(FROZEN_VECTOR_HEX);
   }
 

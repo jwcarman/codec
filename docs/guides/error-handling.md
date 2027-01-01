@@ -168,6 +168,8 @@ like an empty cache.
 | `codec-crypto` | an unknown format version or algorithm id | `UnsupportedFormatException` |
 | `codec-crypto` | the KMS is unavailable, or a provider returns an unusable key | `TransientCodecException` (`KeyAccessException`) |
 | `codec-crypto` | a provider or strategy failure on encode | `TransientCodecException` (`EncryptionException`) |
+| `codec-bulla` | Bulla refuses the bytes, or rejects who wrote them; [a missing key or lost permission looks the same](bulla.md#when-it-fails) | `InvalidPayloadException` |
+| `codec-bulla` | the key service is unavailable, or a key cannot be used | `TransientCodecException` |
 
 ## Adding to the hierarchy
 

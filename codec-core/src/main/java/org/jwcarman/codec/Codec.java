@@ -95,6 +95,29 @@ public interface Codec<T> {
   }
 
   /**
+   * Layers a byte-level transform that differs for each ref, such as encryption tied to a row's id,
+   * onto this codec.
+   *
+   * <p>It takes its place in the chain as {@link #andThen} does, but the result is a factory: ask
+   * it for the codec for a ref before encoding or decoding.
+   *
+   * {@snippet lang = java :
+   * BoundCodecFactory<Long, Order> orderCodecs =
+   *     orderCodec.andThen(new GzipCodec()).andThenBound(encryption);
+   * byte[] stored = orderCodecs.create(orderId).encode(order);
+   * }
+   *
+   * @param next creates the byte transform for a ref
+   * @param <R> what a value belongs to
+   * @return a factory that applies this codec, then the transform for the ref
+   * @throws NullPointerException if {@code next} is null
+   */
+  default <R> BoundCodecFactory<R, T> andThenBound(BoundCodecFactory<R, byte[]> next) {
+    Objects.requireNonNull(next, "next must not be null");
+    return ref -> andThen(next.create(ref));
+  }
+
+  /**
    * Wraps this codec so that {@code null} passes straight through in both directions: {@code
    * encode(null)} returns {@code null} and {@code decode(null)} returns {@code null}, without
    * consulting this codec. Every other value is delegated unchanged.

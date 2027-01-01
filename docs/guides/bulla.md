@@ -1,0 +1,222 @@
+# Encryption with Bulla
+
+`codec-bulla` encrypts any codec's output through [Bulla](https://jwcarman.org/bulla/),
+with keys from AWS KMS, Google Cloud KMS, Azure Key Vault, OpenBao, a PKCS#11 device, or
+your own configuration. You write no key-handling code: Bulla's settings choose the key
+service.
+
+!!! warning "Experimental"
+    Bulla is pre-1.0 and has not had its planned outside cryptographic review. Treat this
+    module as experimental until it has.
+
+[`codec-crypto`](encryption.md) is the smaller and faster choice: it adds about a third as
+many bytes, it can reuse data keys, and it depends on nothing but the JDK. Choose
+`codec-bulla` when you want a key service without writing a `DataKeyProvider` for it.
+
+## Set it up
+
+With Spring Boot, import Bulla's BOM next to Codec's, and add `codec-bulla`, Bulla's
+starter, and the module for your key service:
+
+```xml
+<dependencyManagement>
+    <dependencies>
+        <dependency>
+            <groupId>org.jwcarman.codec</groupId>
+            <artifactId>codec-bom</artifactId>
+            <version>${codec.version}</version>
+            <type>pom</type>
+            <scope>import</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.jwcarman.bulla</groupId>
+            <artifactId>bulla-bom</artifactId>
+            <version>0.3.3</version>
+            <type>pom</type>
+            <scope>import</scope>
+        </dependency>
+    </dependencies>
+</dependencyManagement>
+
+<dependencies>
+    <dependency>
+        <groupId>org.jwcarman.codec</groupId>
+        <artifactId>codec-bulla</artifactId>
+    </dependency>
+    <dependency>
+        <groupId>org.jwcarman.bulla</groupId>
+        <artifactId>bulla-spring-boot-starter</artifactId>
+    </dependency>
+    <dependency>  <!-- only for AWS KMS keys; local keys need no module -->
+        <groupId>org.jwcarman.bulla</groupId>
+        <artifactId>bulla-aws-kms</artifactId>
+    </dependency>
+</dependencies>
+```
+
+The smallest configuration is one local key, 32 random bytes in base64, from the environment:
+
+```yaml
+bulla:
+  keys:
+    main:
+      alg: LOCAL-HKDF-SHA256
+      kid: main-2027
+      secret: ${BULLA_LOCAL_KEY}
+```
+
+Bulla's starter turns this into a `Bulla` bean.
+[Its Spring Boot guide](https://jwcarman.org/bulla/spring-boot/) has the settings for each
+key service, and for adding and retiring keys.
+
+## Tie a value to its record
+
+Where you know which record a value belongs to, bind it to that record. A value copied from
+one order to another is then refused instead of read.
+
+```java
+import org.jwcarman.bulla.Bulla;
+import org.jwcarman.bulla.ByteKind;
+import org.jwcarman.bulla.Kind;
+import org.jwcarman.codec.BoundCodecFactory;
+import org.jwcarman.codec.CodecFactory;
+import org.jwcarman.codec.bulla.BullaBoundCodecFactory;
+import org.jwcarman.codec.transform.compress.GzipCodec;
+
+public class OrderStore {
+
+    private static final ByteKind<Long> ORDER =
+        Kind.ofBytes("acme.order", Long.class).contextLong("order", Long::longValue).unsigned();
+
+    private final BoundCodecFactory<Long, Order> orderCodecs;
+
+    public OrderStore(CodecFactory codecs, Bulla bulla) {
+        this.orderCodecs =
+            codecs.create(Order.class)
+                .andThen(new GzipCodec())
+                .andThenBound(BullaBoundCodecFactory.of(bulla, ORDER));
+    }
+
+    public byte[] toBytes(Order order) {
+        return orderCodecs.create(order.id()).encode(order);
+    }
+
+    public Order fromBytes(long id, byte[] stored) {
+        return orderCodecs.create(id).decode(stored);
+    }
+}
+```
+
+Create the factory once and ask it for a codec for each record. The id is needed to read as
+well as to write, and it is not stored in the bytes. The purpose (`acme.order`) and the
+context name (`order`) are part of what stored data depends on, so settle them before
+storing anything.
+
+[A codec for each record](composition.md#a-codec-for-each-record) covers
+`BoundCodecFactory` in general.
+
+## One codec for everything
+
+A cache, a Kafka serializer and a `CodecFactory` hold one codec for every value, so there is
+no record to bind to. `shared` makes that codec. In Spring Boot, a customizer encrypts
+everything the auto-configured `CodecFactory` produces:
+
+```java
+import org.jwcarman.bulla.Bulla;
+import org.jwcarman.codec.autoconfigure.CodecFactoryCustomizer;
+import org.jwcarman.codec.bulla.BullaBoundCodecFactory;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+public class EncryptionConfiguration {
+
+    @Bean
+    CodecFactoryCustomizer encrypted(Bulla bulla) {
+        return codecs -> codecs.andThen(BullaBoundCodecFactory.shared(bulla, "acme.cache"));
+    }
+}
+```
+
+!!! danger "Shared values can be swapped with each other"
+    Anyone who can write to the store can put one value in another's place, and it will be
+    read without complaint. Bind values to their records wherever you know them.
+
+A purpose names one kind of value. Using the same one for `shared` and for a bound factory
+fails when the second is created.
+
+## When it fails
+
+| What happened | Codec throws | What to do |
+|---|---|---|
+| Bulla refuses the bytes: altered, truncated, for another record or purpose, or under a key it does not have | `InvalidPayloadException` | Quarantine, after reading the warning below |
+| The value's writer is not one the kind accepts | `InvalidPayloadException` | Quarantine |
+| The key service is unavailable | `TransientCodecException` | Retry |
+| A key cannot be used, for example because it is disabled | `TransientCodecException` | Alert someone, and keep the data |
+
+Bulla's own exception is the cause. See [Handling Failures](error-handling.md) for what the
+families mean.
+
+!!! danger "A missing key looks like tampering"
+    Bulla deliberately does not say why it refused. Data whose key you removed from the
+    configuration, and data written by a newer version of Bulla, are refused exactly as
+    forged data is. Never delete data because of this exception alone.
+
+## Moving from `codec-crypto`
+
+Bulla cannot read `codec-crypto`'s messages, but
+[`VersionedCodec`](versioned.md) can hold both while you move. Here only the encryption
+step is versioned:
+
+```java
+import java.nio.charset.StandardCharsets;
+import org.jwcarman.codec.BoundCodecFactory;
+import org.jwcarman.codec.bulla.BullaBoundCodecFactory;
+import org.jwcarman.codec.crypto.EnvelopeCodec;
+import org.jwcarman.codec.versioned.VersionedCodec;
+
+BoundCodecFactory<Long, byte[]> before =
+    EnvelopeCodec.builder(provider)
+        .buildBoundFactory(id -> ("order:" + id).getBytes(StandardCharsets.UTF_8));
+BoundCodecFactory<Long, byte[]> after = BullaBoundCodecFactory.of(bulla, ORDER);
+
+BoundCodecFactory<Long, byte[]> encryption =
+    id -> VersionedCodec.<byte[]>builder()
+        .version(1, before.create(id))
+        .version(2, after.create(id))
+        .writing(2)
+        .build();
+
+BoundCodecFactory<Long, Order> orderCodecs = orderCodec.andThenBound(encryption);
+```
+
+This works only if the stored data already has a version header. Data written by a bare
+`EnvelopeCodec` has none, and has to be rewritten once. If the old encryption was not bound
+to records, read [Versions that differ for each
+record](versioned.md#versions-that-differ-for-each-record) first.
+
+## What it costs
+
+Rough figures from one machine, with a local key and a 1,000-byte payload:
+
+| | `codec-bulla` | `codec-crypto` |
+|---|---:|---:|
+| Bytes added | 236 | 79 |
+| Encrypt and decrypt | about 24 µs | about 4.5 µs |
+
+Every `encode` needs a new data key, which with a remote key service is one network call.
+`codec-crypto` can reuse a data key through `BoundedDataKeyStrategy`; Bulla has no
+equivalent.
+
+## What a codec cannot show
+
+A `Codec` returns only the value. To see who signed it or whether its key is due to be
+replaced, to move a value to a new key without decrypting it yourself, or to encrypt a
+stream, use Bulla directly. It opens the same bytes, given the same kind and id, as long as
+its step is the last one in the chain.
+
+## Where next
+
+- [Encryption](encryption.md): `codec-crypto`, the smaller and faster alternative
+- [Codec Composition](composition.md): `andThen`, `andThenBound` and the order of steps
+- [Bulla's documentation](https://jwcarman.org/bulla/): key services, signing and rotation

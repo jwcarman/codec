@@ -139,6 +139,36 @@ Codec<byte[]> compression = VersionedCodec.<byte[]>builder()
 Codec<Person> codec = factory.create(Person.class).andThen(compression);
 ```
 
+## Versions that differ for each record
+
+Where a step is [bound to a record](composition.md#a-codec-for-each-record), build the
+versioned codec for each record too. If only the encryption changes between versions,
+version that step alone, then attach it once:
+
+```java
+import org.jwcarman.codec.BoundCodecFactory;
+import org.jwcarman.codec.versioned.VersionedCodec;
+
+BoundCodecFactory<Long, byte[]> encryption =
+    id -> VersionedCodec.<byte[]>builder()
+        .version(1, oldEncryption.create(id))
+        .version(2, newEncryption.create(id))
+        .writing(2)
+        .build();
+
+BoundCodecFactory<Long, Order> orderCodecs = orderCodec.andThenBound(encryption);
+```
+
+If the backend or compression changes as well, version the whole codec the same way, with
+`VersionedCodec.<Order>builder()` and `.version(2, newOrders.create(id))`. A version that is
+not bound to a record is an ordinary codec: `.version(1, oldEncryption)`.
+
+!!! danger "An unbound version leaves every record open until it is removed"
+    Moving from unbound to bound encryption does not protect anything while the old version
+    is still registered. Anyone who can write to the store can put a version 1 value, such
+    as one saved from a backup, into any record, and it will be read. Rewrite the old
+    values, then remove version 1.
+
 ## A payload without the header
 
 `decode` throws `VersionedFormatException` — an `InvalidPayloadException` —

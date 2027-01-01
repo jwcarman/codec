@@ -103,7 +103,7 @@ tiny and pushes the backend decision to the classpath.
 
 | Module | What it is |
 |--------|------------|
-| `codec-core` | The SPI: `Codec` and `CodecFactory`. Its one dependency is [Specular](https://jwcarman.org/specular/), for `TypeRef` |
+| `codec-core` | The SPI: `Codec`, `CodecFactory` and `BoundCodecFactory`. Its one dependency is [Specular](https://jwcarman.org/specular/), for `TypeRef` |
 | `codec-transforms` | `Codec<byte[]>` transforms with no dependencies beyond `codec-core`: gzip, deflate, Base64, Base32, hex, checksum, text |
 | `codec-versioned` | Format versioning: a version header that lets the storage strategy change |
 | `codec-jackson` | Jackson 3.x (`tools.jackson`) JSON backend |
@@ -113,6 +113,7 @@ tiny and pushes the backend decision to the classpath.
 | `codec-protobuf` | Protocol Buffers backend |
 | `codec-fory` | Apache Fory binary backend — fast JVM-only serialization with mandatory class registration |
 | `codec-crypto` | AES-256-GCM envelope encryption with pluggable key management |
+| `codec-bulla` | Envelope encryption through Bulla, with its key-service backends (experimental) |
 | `codec-zstd` | Zstandard compression transform |
 | `codec-lz4` | LZ4 compression transform |
 | `codec-spring-data-redis` | `RedisSerializer` adapter for Spring Data Redis |

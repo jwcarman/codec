@@ -20,11 +20,11 @@ too, not by `codec-spring-data-redis` itself.
 The starter also brings `codec-transforms` and `codec-versioned`, the two
 dependency-free modules, so compression, text encodings and
 [versioned storage](versioned.md) are there without another line in the pom.
-What it does not include: `codec-crypto`, `codec-zstd`, and `codec-lz4` each
-carry a library of their own, so add whichever of them you need next to the
-starter, the same as in a plain-Java build — see
-[Codec Composition](composition.md#the-transforms-module) and
-[Encryption](encryption.md#quickstart).
+What it does not include: `codec-zstd`, `codec-lz4`, and `codec-bulla`, which each
+bring a library of their own, and `codec-crypto`. Add whichever of them you need next to
+the starter, the same as in a plain-Java build — see
+[Codec Composition](composition.md#the-transforms-module),
+[Encryption](encryption.md#quickstart) and [Encryption with Bulla](bulla.md#set-it-up).
 
 ## Use it
 

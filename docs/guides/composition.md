@@ -52,6 +52,52 @@ factory.
 Settle this before storing anything: bytes written without a transform cannot
 be read with it. [Evolving Stored Formats](versioned.md) is how to change it later.
 
+## A codec for each record
+
+Some transforms should differ for each record. Encryption is the usual one: bound to a
+record's id, a value copied into another record is refused instead of read. A
+`BoundCodecFactory<R, T>` creates those codecs. You give it a ref, such as an id, and it
+returns the codec for that ref. `andThenBound` adds such a step to a codec:
+
+```java
+import org.jwcarman.codec.BoundCodecFactory;
+
+BoundCodecFactory<Long, byte[]> encryption = ...;  // codec-crypto or codec-bulla, see below
+
+BoundCodecFactory<Long, Order> orderCodecs =       // once
+    codecFactory.create(Order.class)
+        .andThen(new GzipCodec())
+        .andThenBound(encryption);
+
+byte[] stored = orderCodecs.create(orderId).encode(order);  // for each record
+Order restored = orderCodecs.create(orderId).decode(stored);
+```
+
+[`codec-crypto`](encryption.md#tie-a-value-to-its-record) and
+[`codec-bulla`](bulla.md#tie-a-value-to-its-record) both supply the encryption step. The
+steps chain in order, like any others:
+
+- `andThen(transform)` adds a step that is the same for every record.
+- `andThenBound(factory)` adds another that differs. `create(orderId)` gives the same id to
+  every bound step, so they must all take the same type of ref.
+
+A library that stores values can accept a `BoundCodecFactory` and leave the encryption to
+the application. It is a functional interface, so an application that wants none passes a
+lambda that ignores the id:
+
+```java
+public OrderStore(BoundCodecFactory<Long, Order> codecs) { ... }
+
+new OrderStore(orderCodecs);       // encrypted, bound to each order
+new OrderStore(id -> orderCodec);  // the same codec for every order
+```
+
+So a library cannot assume that the factory it is given protects anything.
+
+!!! note "Not for caches or Kafka"
+    Spring Data Redis and Kafka give a serializer the value alone, never its record, so
+    `codec-spring-data-redis` and `codec-kafka` take a plain `Codec`.
+
 ## The transforms module
 
 The transforms, which have no dependencies beyond `codec-core`, live in

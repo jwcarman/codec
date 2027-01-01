@@ -109,6 +109,7 @@ plugins:
           - guides/fory.md: the Apache Fory backend for fast JVM-to-JVM payloads
           - guides/encryption.md: envelope encryption with codec-crypto
           - guides/threat-model.md: what codec-crypto's encryption does and does not defend against
+          - guides/bulla.md: encryption through Bulla, with AWS, Google Cloud, Azure, OpenBao and PKCS#11 keys
           - guides/redis.md: using any Codec with Spring Data Redis
           - guides/kafka.md: using any Codec as a Kafka serializer and deserializer
         Optional:
@@ -126,6 +127,7 @@ nav:
       - Apache Fory: guides/fory.md
       - Encryption: guides/encryption.md
       - Threat Model: guides/threat-model.md
+      - Encryption with Bulla: guides/bulla.md
       - Spring Data Redis: guides/redis.md
       - Apache Kafka: guides/kafka.md
   - Benchmarks: benchmarks.md

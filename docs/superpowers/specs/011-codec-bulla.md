@@ -40,11 +40,11 @@ In `codec-core`:
 public interface BoundCodecFactory<R, T> {
   Codec<T> create(R ref);
   default BoundCodecFactory<R, T> andThen(Codec<byte[]> transform);
-  default BoundCodecFactory<R, T> andThenBound(BoundCodecFactory<R, byte[]> next);
+  default BoundCodecFactory<R, T> andThenBound(BoundCodecFactory<? super R, byte[]> next);
 }
 
 // on Codec<T>
-default <R> BoundCodecFactory<R, T> andThenBound(BoundCodecFactory<R, byte[]> next);
+default <R> BoundCodecFactory<R, T> andThenBound(BoundCodecFactory<? super R, byte[]> next);
 ```
 
 - `CodecFactory` takes a type and gives a codec for it. `BoundCodecFactory` has its type
@@ -126,9 +126,10 @@ CodecFactoryCustomizer encrypted(Bulla bulla) {
 | `RejectedWriterException` | `InvalidPayloadException` | quarantine |
 | `KeyServiceUnavailableException` | `TransientCodecException` | retry |
 | `KeyUnusableException` | `TransientCodecException` | alert; keep the data |
+| `ConfigurationException` while encoding or decoding | `TransientCodecException` | fix the setup; keep the data |
 
 - The mapping is the same for encode and decode. The Bulla exception is kept as the cause.
-- `ConfigurationException` is a wiring error and passes through from `of` and `shared`.
+- From `of` and `shared`, `ConfigurationException` is a wiring error and passes through.
   They also fail this way on an open-only `Bulla`, which cannot seal.
 - A `null` payload or ref, and a ref Bulla cannot turn into a context, keep the JDK's
   `NullPointerException` and `IllegalArgumentException`, as elsewhere in Codec.

@@ -112,7 +112,7 @@ public interface Codec<T> {
    * @return a factory that applies this codec, then the transform for the ref
    * @throws NullPointerException if {@code next} is null
    */
-  default <R> BoundCodecFactory<R, T> andThenBound(BoundCodecFactory<R, byte[]> next) {
+  default <R> BoundCodecFactory<R, T> andThenBound(BoundCodecFactory<? super R, byte[]> next) {
     Objects.requireNonNull(next, "next must not be null");
     return ref -> andThen(next.create(ref));
   }

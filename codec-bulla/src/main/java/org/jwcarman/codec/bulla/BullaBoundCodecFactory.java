@@ -23,6 +23,7 @@ import org.jwcarman.bulla.ByteOpener;
 import org.jwcarman.bulla.ByteSealer;
 import org.jwcarman.bulla.Envelope;
 import org.jwcarman.bulla.Kind;
+import org.jwcarman.bulla.error.ConfigurationException;
 import org.jwcarman.bulla.error.KeyServiceUnavailableException;
 import org.jwcarman.bulla.error.KeyUnusableException;
 import org.jwcarman.bulla.error.RefusedException;
@@ -54,7 +55,7 @@ import org.jwcarman.codec.TransientCodecException;
  * <p>Decoding throws {@link InvalidPayloadException} when Bulla refuses the bytes. Bulla refuses a
  * value whose key is no longer configured exactly as it refuses a forged one, so never delete data
  * on that exception alone. Encoding and decoding throw {@link TransientCodecException} when the key
- * service is unavailable or a key cannot be used.
+ * service is unavailable, a key cannot be used, or the runtime lacks something Bulla needs.
  *
  * <p>Instances and the codecs they make are immutable and thread-safe. Experimental until Bulla has
  * had its outside cryptographic review.
@@ -78,8 +79,8 @@ public final class BullaBoundCodecFactory<R> implements BoundCodecFactory<R, byt
    * @param kind the kind of value, which turns a record's ref into the context it is bound to
    * @param <R> what identifies a record
    * @return the factory, to create once and share
-   * @throws org.jwcarman.bulla.error.ConfigurationException if {@code bulla} is open-only, cannot
-   *     sign as the kind asks, or already uses the kind's purpose for another kind
+   * @throws ConfigurationException if {@code bulla} is open-only, cannot sign as the kind asks, or
+   *     already uses the kind's purpose for another kind
    */
   public static <R> BullaBoundCodecFactory<R> of(Bulla bulla, ByteKind<R> kind) {
     Objects.requireNonNull(bulla, "bulla must not be null");
@@ -92,12 +93,16 @@ public final class BullaBoundCodecFactory<R> implements BoundCodecFactory<R, byt
    * purpose only, so they can be swapped with each other. Prefer {@link #create(Object)} where the
    * record is known.
    *
+   * <p>To use the same values with Bulla directly, for example to move them to a new key, use the
+   * kind {@code Kind.ofBytes(purpose, String.class).unsigned()} with any ref.
+   *
    * @param bulla the Bulla to encrypt with; it must be able to seal
    * @param purpose what the values are for, such as {@code acme.cache}; stored data depends on it,
    *     so never change it
    * @return the codec
-   * @throws org.jwcarman.bulla.error.ConfigurationException if {@code bulla} is open-only, or
-   *     already uses the purpose for another kind
+   * @throws ConfigurationException if {@code bulla} is open-only, or already uses the purpose for
+   *     another kind
+   * @throws IllegalArgumentException if Bulla does not accept {@code purpose}, such as a blank one
    */
   public static Codec<byte[]> shared(Bulla bulla, String purpose) {
     Objects.requireNonNull(purpose, "purpose must not be null");
@@ -107,6 +112,9 @@ public final class BullaBoundCodecFactory<R> implements BoundCodecFactory<R, byt
 
   /**
    * Returns the codec for one record. It is cheap to make, so there is no need to keep it.
+   *
+   * <p>A ref that the kind cannot turn into a context, such as a blank name, is not noticed here:
+   * encoding or decoding with the codec throws {@link IllegalArgumentException}.
    *
    * @param ref the record a value belongs to; decoding needs the same one
    * @return a codec that only reads what was written for {@code ref}
@@ -143,7 +151,15 @@ public final class BullaBoundCodecFactory<R> implements BoundCodecFactory<R, byt
         throw new TransientCodecException("Bulla's key service is unavailable", e);
       } catch (KeyUnusableException e) {
         throw new TransientCodecException("A Bulla key cannot be used", e);
+      } catch (ConfigurationException e) {
+        throw new TransientCodecException("Bulla cannot run with its configuration", e);
       }
+    }
+
+    /** Leaves out the ref, which may identify a person. */
+    @Override
+    public String toString() {
+      return "BoundCodec[" + sealer + "]";
     }
   }
 }

@@ -10,7 +10,7 @@ service.
     module as experimental until it has.
 
 [`codec-crypto`](encryption.md) is the smaller and faster choice: it adds about a third as
-many bytes, it can reuse data keys, and it depends on nothing but the JDK. Choose
+many bytes, it can reuse data keys, and it needs no library beyond `codec-core`. Choose
 `codec-bulla` when you want a key service without writing a `DataKeyProvider` for it.
 
 ## Set it up
@@ -72,7 +72,8 @@ key service, and for adding and retiring keys.
 ## Tie a value to its record
 
 Where you know which record a value belongs to, bind it to that record. A value copied from
-one order to another is then refused instead of read.
+one order to another is then refused instead of read. An older value of the same order is
+still accepted.
 
 ```java
 import org.jwcarman.bulla.Bulla;
@@ -143,7 +144,8 @@ public class EncryptionConfiguration {
     read without complaint. Bind values to their records wherever you know them.
 
 A purpose names one kind of value. Using the same one for `shared` and for a bound factory
-fails when the second is created.
+fails when the second is created. Both need a `Bulla` that can encrypt, even if you only
+read: one configured as open-only is refused at startup.
 
 ## When it fails
 
@@ -152,7 +154,7 @@ fails when the second is created.
 | Bulla refuses the bytes: altered, truncated, for another record or purpose, or under a key it does not have | `InvalidPayloadException` | Quarantine, after reading the warning below |
 | The value's writer is not one the kind accepts | `InvalidPayloadException` | Quarantine |
 | The key service is unavailable | `TransientCodecException` | Retry |
-| A key cannot be used, for example because it is disabled | `TransientCodecException` | Alert someone, and keep the data |
+| A key cannot be used, for example because it is disabled, or the runtime lacks an algorithm | `TransientCodecException` | Alert someone, and keep the data |
 
 Bulla's own exception is the cause. See [Handling Failures](error-handling.md) for what the
 families mean.
@@ -204,7 +206,8 @@ Rough figures from one machine, with a local key and a 1,000-byte payload:
 | Bytes added | 236 | 79 |
 | Encrypt and decrypt | about 24 µs | about 4.5 µs |
 
-Every `encode` needs a new data key, which with a remote key service is one network call.
+With a remote key service, every `encode` makes a network call for each key it seals with,
+and every `decode` makes at least one.
 `codec-crypto` can reuse a data key through `BoundedDataKeyStrategy`; Bulla has no
 equivalent.
 
@@ -213,7 +216,8 @@ equivalent.
 A `Codec` returns only the value. To see who signed it or whether its key is due to be
 replaced, to move a value to a new key without decrypting it yourself, or to encrypt a
 stream, use Bulla directly. It opens the same bytes, given the same kind and id, as long as
-its step is the last one in the chain.
+its step is the last one in the chain. For values from `shared`, the kind is
+`Kind.ofBytes(purpose, String.class).unsigned()`, and any text will do as the id.
 
 ## Where next
 

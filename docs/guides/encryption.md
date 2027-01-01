@@ -91,7 +91,7 @@ BoundCodecFactory<Long, Order> orderCodecs =       // once
         .andThen(new GzipCodec())
         .andThenBound(
             EnvelopeCodec.builder(provider)
-                .buildBoundFactory(id -> ("order:" + id).getBytes(StandardCharsets.UTF_8)));
+                .buildBoundFactory((Long id) -> ("order:" + id).getBytes(StandardCharsets.UTF_8)));
 
 byte[] stored = orderCodecs.create(orderId).encode(order);  // for each row
 Order restored = orderCodecs.create(orderId).decode(stored);
@@ -107,11 +107,17 @@ rules for the function:
   separator that cannot appear in them: `"a" + "bc"` and `"ab" + "c"` are the same text.
 - **Keep it stable.** Changing its output makes everything already stored unreadable.
 
-Decoding with the wrong id throws the same `DecryptionException` as tampering does.
+An older value of the same row still decodes, so this does not stop someone putting back a
+previous version of it. Decoding with the wrong id throws the same `DecryptionException` as tampering does.
 
-Adding this to data that is already encrypted changes the format. Use
+Adding this to data that is already encrypted changes the format. If the stored
+data has a version header, use
 [`VersionedCodec`](versioned.md#versions-that-differ-for-each-record), and read its warning
-about removing the old version. The factory's codecs share one strategy, so
+about removing the old version. Data written by a bare `EnvelopeCodec` has no such header,
+so `VersionedCodec` rejects it: rewrite it once, reading with the old codec and writing with
+the new one.
+
+The factory's codecs share one strategy, so
 `BoundedDataKeyStrategy` still reuses data keys across rows.
 [A codec for each record](composition.md#a-codec-for-each-record) covers
 `BoundCodecFactory` in general.

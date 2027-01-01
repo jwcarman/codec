@@ -526,7 +526,7 @@ public final class EnvelopeCodec implements Codec<byte[]> {
      * {@snippet lang = java :
      * BoundCodecFactory<Long, byte[]> encryption =
      *     EnvelopeCodec.builder(provider)
-     *         .buildBoundFactory(id -> ("order:" + id).getBytes(StandardCharsets.UTF_8));
+     *         .buildBoundFactory((Long id) -> ("order:" + id).getBytes(StandardCharsets.UTF_8));
      * }
      *
      * <p>The function's result is the AAD of the codec for that ref, exactly as if it had been

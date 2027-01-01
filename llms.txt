@@ -21,7 +21,7 @@ The rules an agent needs:
   and decoding undoes them in reverse. Compress first, then encrypt, then encode as text:
   `codec.andThen(new GzipCodec()).andThen(envelope).andThen(Base64Codec.urlSafe())`.
 - To stop an encrypted value being copied into another record, bind it to its id:
-  `codec.andThenBound(EnvelopeCodec.builder(keys).buildBoundFactory(id -> ("order:" + id).getBytes(UTF_8)))`
+  `codec.andThenBound(EnvelopeCodec.builder(keys).buildBoundFactory((Long id) -> ("order:" + id).getBytes(UTF_8)))`
   returns a `BoundCodecFactory<Long, Order>`; call `create(id)` for each record's codec.
 - `CodecFactory.andThen` adds a transform to every codec the factory creates. It returns a new factory.
   With Spring Boot, do that in a `CodecFactoryCustomizer` bean: `codecs -> codecs.andThen(…)`.

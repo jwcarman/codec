@@ -153,7 +153,7 @@ Task 1 was built under the names `BullaCodecs` and `at`; this task renames them.
 - Rename: `BullaCodecs` to `BullaBoundCodecFactory`, and its test
 
 **Interfaces:**
-- Produces: `BoundCodecFactory<R, T>` with `Codec<T> create(R ref)` and `andThen(Codec<byte[]>)`; `Codec.andThenBound(BoundCodecFactory<R, byte[]>)`; `BullaBoundCodecFactory<R> implements BoundCodecFactory<R, byte[]>`.
+- Produces: `BoundCodecFactory<R, T>` with `Codec<T> create(R ref)` and `andThen(Codec<byte[]>)`; `Codec.andThenBound(BoundCodecFactory<? super R, byte[]>)`, and the same method on `BoundCodecFactory`; `BullaBoundCodecFactory<R> implements BoundCodecFactory<R, byte[]>`.
 
 - [ ] **Step 1: Write the failing tests in `BoundCodecFactoryTest`**, with a text codec and a step that appends a letter: `and_then_bound_gives_each_ref_its_own_codec`, `steps_apply_in_order_and_unwind_in_reverse` (`andThen('1').andThenBound(ref).andThen('2')` encodes `hello` at `'x'` as `hello1x2`), `a_codec_for_one_ref_does_not_read_anothers`, `a_lambda_can_ignore_the_ref`, `null_steps_are_refused_at_once`.
 - [ ] **Step 2: See them fail to compile, implement, see them pass.** Null messages: `transform must not be null`, `next must not be null`.

@@ -162,6 +162,17 @@ class BoundCodecFactoryTest {
   }
 
   @Test
+  void a_step_for_a_broader_type_of_ref_can_be_attached() {
+    BoundCodecFactory<Object, byte[]> lastLetter =
+        ref -> new Appending(ref.toString().charAt(ref.toString().length() - 1));
+
+    BoundCodecFactory<Long, String> first = TEXT.andThenBound(lastLetter);
+    BoundCodecFactory<Long, String> second = first.andThenBound(lastLetter);
+
+    assertThat(second.create(42L).encode("hello")).asString().isEqualTo("hello22");
+  }
+
+  @Test
   void a_lambda_can_give_every_ref_the_same_codec() {
     BoundCodecFactory<Long, String> unbound = id -> TEXT;
 

@@ -79,7 +79,7 @@ public interface BoundCodecFactory<R, T> {
    * @throws NullPointerException if {@code next} is null
    * @see Codec#andThenBound(BoundCodecFactory)
    */
-  default BoundCodecFactory<R, T> andThenBound(BoundCodecFactory<R, byte[]> next) {
+  default BoundCodecFactory<R, T> andThenBound(BoundCodecFactory<? super R, byte[]> next) {
     Objects.requireNonNull(next, "next must not be null");
     return ref -> create(ref).andThen(next.create(ref));
   }

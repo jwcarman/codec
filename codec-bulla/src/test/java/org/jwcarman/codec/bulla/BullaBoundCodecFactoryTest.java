@@ -228,10 +228,31 @@ class BullaBoundCodecFactoryTest {
         assertThat(thrown.getMessage()).doesNotContain(String.valueOf(REF), "hello");
       }
     }
+
+    @Test
+    void a_setup_that_cannot_encrypt_is_transient_too() {
+      keyService.failWith(() -> new ConfigurationException("this runtime lacks an algorithm"));
+      assertThatExceptionOfType(TransientCodecException.class)
+          .isThrownBy(() -> codec.encode(PAYLOAD))
+          .withCauseExactlyInstanceOf(ConfigurationException.class);
+    }
+  }
+
+  @Test
+  void printing_a_codec_does_not_reveal_its_ref() {
+    assertThat(orders.create(987654321L).toString()).doesNotContain("987654321");
   }
 
   @Nested
   class Bulla_and_the_codec_share_a_format {
+
+    @Test
+    void bulla_opens_what_a_shared_codec_wrote_with_the_documented_kind() {
+      ByteKind<String> kind = Kind.ofBytes("acme.cache", String.class).unsigned();
+      Envelope envelope =
+          Envelope.fromBytes(BullaBoundCodecFactory.shared(bulla, "acme.cache").encode(PAYLOAD));
+      assertThat(bulla.opener(kind).open("any text", envelope).value()).isEqualTo(PAYLOAD);
+    }
 
     @Test
     void bulla_opens_what_the_codec_wrote() {

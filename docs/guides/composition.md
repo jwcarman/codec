@@ -95,7 +95,7 @@ new OrderStore(id -> orderCodec);  // the same codec for every order
 So a library cannot assume that the factory it is given protects anything.
 
 !!! note "Not for caches or Kafka"
-    Spring Data Redis and Kafka give a serializer the value alone, never its record, so
+    Spring Data Redis and Kafka never tell a serializer which record a value belongs to, so
     `codec-spring-data-redis` and `codec-kafka` take a plain `Codec`.
 
 ## The transforms module

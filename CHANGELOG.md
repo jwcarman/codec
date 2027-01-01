@@ -9,9 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - `BoundCodecFactory`, which creates a codec for each record, and `Codec.andThenBound`, which
-  adds such a step to a codec. A value encrypted for one record is then refused in another
-- `codec-crypto`: `EnvelopeCodec.Builder.buildBoundFactory` builds one, with AAD derived from
-  each record. The message format is unchanged
+  adds such a step to a codec
+- `codec-crypto`: `EnvelopeCodec.Builder.buildBoundFactory` builds one for encryption, with AAD
+  derived from each record, so a value copied into another record is refused. The message
+  format is unchanged
 - `codec-bulla`: encryption through [Bulla](https://jwcarman.org/bulla/), with keys from AWS
   KMS, Google Cloud KMS, Azure Key Vault, OpenBao or PKCS#11. Experimental until Bulla has had
   its outside cryptographic review

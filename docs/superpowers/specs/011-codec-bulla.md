@@ -126,7 +126,7 @@ CodecFactoryCustomizer encrypted(Bulla bulla) {
 | `RejectedWriterException` | `InvalidPayloadException` | quarantine |
 | `KeyServiceUnavailableException` | `TransientCodecException` | retry |
 | `KeyUnusableException` | `TransientCodecException` | alert; keep the data |
-| anything else unchecked while encoding or decoding, such as `ConfigurationException` | `TransientCodecException` | read the cause; keep the data |
+| anything else unchecked while encoding, such as `ConfigurationException`, except `NullPointerException` and `IllegalArgumentException` | `TransientCodecException` | read the cause; keep the data |
 
 - The mapping is the same for encode and decode. The Bulla exception is kept as the cause.
 - From `of` and `shared`, `ConfigurationException` is a wiring error and passes through.
@@ -139,6 +139,9 @@ purpose, so both become `InvalidPayloadException`. `codec-crypto` also reports a
 key that way. The guide must say so: after removing a key from the configuration, its data
 looks corrupt, so do not delete data on this exception alone. An envelope version newer
 than the Bulla in use is refused the same way, not reported as `UnsupportedFormatException`.
+
+**Known limit: so do lost permission to decrypt and unexpected key-service failures while
+decoding.** Bulla refuses those without a cause too, so they are also `InvalidPayloadException`.
 
 ## Moving from `codec-crypto`
 

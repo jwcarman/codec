@@ -105,7 +105,12 @@ rules for the function:
   could be swapped.
 - **Never let two records give the same bytes.** When joining several values, use a
   separator that cannot appear in them: `"a" + "bc"` and `"ab" + "c"` are the same text.
-- **Keep it stable.** Changing its output makes everything already stored unreadable.
+- **Keep it stable.** Changing its output makes everything already stored unreadable. Build it
+  from values such as numbers, strings and UUIDs, with a fixed charset, and not from the
+  `toString` of a class that does not define one: that differs after a restart.
+
+Take the id from how you looked the row up, such as the primary key in your query. If it comes
+from a column that someone who can change the value could change too, binding protects nothing.
 
 An older value of the same row still decodes, so this does not stop someone putting back a
 previous version of it. Decoding with the wrong id throws the same `DecryptionException` as tampering does.

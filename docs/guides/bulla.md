@@ -108,6 +108,12 @@ public class OrderStore {
 }
 ```
 
+The `contextLong` line is what ties a value to its order. A kind without a context entry
+compiles and works, but protects no better than [one codec for
+everything](#one-codec-for-everything), and nothing warns you. Take the id from how you
+looked the record up, such as the primary key in your query, never from a column that
+someone who can change the value could change too.
+
 Create the factory once and ask it for a codec for each record. The id is needed to read as
 well as to write, and it is not stored in the bytes. The purpose (`acme.order`) and the
 context name (`order`) are part of what stored data depends on, so settle them before
@@ -155,15 +161,30 @@ read: one configured as open-only is refused at startup.
 | The value's writer is not one the kind accepts | `InvalidPayloadException` | Quarantine |
 | The key service is unavailable | `TransientCodecException` | Retry |
 | A key cannot be used, for example because it is disabled | `TransientCodecException` | Alert someone, and keep the data |
-| Anything else goes wrong in Bulla or its key service | `TransientCodecException` | Read the cause, and keep the data |
+| Anything else goes wrong while encoding | `TransientCodecException` | Read the cause |
+| Anything else goes wrong in the key service while decoding | `InvalidPayloadException` | See the warning below |
 
 Bulla's own exception is the cause. See [Handling Failures](error-handling.md) for what the
 families mean.
 
-!!! danger "A missing key looks like tampering"
-    Bulla deliberately does not say why it refused. Data whose key you removed from the
-    configuration, and data written by a newer version of Bulla, are refused exactly as
-    forged data is. Never delete data because of this exception alone.
+!!! danger "Good data can be reported as invalid"
+    Bulla deliberately does not say why it refused, so intact data is reported exactly as
+    forged data is when:
+
+    - its key is no longer in the configuration,
+    - your service has lost permission to decrypt with the key, such as `kms:Decrypt` on AWS,
+    - the key service fails in a way Bulla does not expect, or
+    - a newer version of Bulla wrote it.
+
+    Never delete or overwrite data because of this exception alone, and do not treat it as
+    "no value" outside a cache. If many records fail at once, suspect the key or its
+    permissions first.
+
+Forged data that names a key which is disabled or unreachable gets the retry answer, because
+nothing can be checked without the key. Put a limit on retries.
+
+A `NullPointerException` or `IllegalArgumentException` while encoding is passed on as it is. It
+usually means an id that the kind cannot use.
 
 ## Moving from `codec-crypto`
 

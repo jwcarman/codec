@@ -229,6 +229,27 @@ class BullaBoundCodecFactoryTest {
       }
     }
 
+    /**
+     * The Javadoc and guide warn of this. Bulla refuses without saying why, so the codec cannot
+     * tell this from tampering. Real key services do it too, when permission to decrypt is lost.
+     */
+    @Test
+    void in_an_unexpected_way_on_decode_looks_like_tampering() {
+      byte[] encoded = codec.encode(PAYLOAD);
+      keyService.failWith(() -> new IllegalStateException("connection pool shut down"));
+      assertRefused(codec, encoded);
+    }
+
+    /** The Javadoc warns of this: these two usually mean a bad ref, so they are left alone. */
+    @Test
+    void with_an_argument_error_on_encode_is_passed_through() {
+      IllegalArgumentException failure = new IllegalArgumentException("region must not be blank");
+      keyService.failWith(() -> failure);
+      assertThatIllegalArgumentException()
+          .isThrownBy(() -> codec.encode(PAYLOAD))
+          .isSameAs(failure);
+    }
+
     static Stream<RuntimeException> in_an_unexpected_way_is_transient_too() {
       return Stream.of(
           new ConfigurationException("this runtime lacks an algorithm"),
@@ -244,6 +265,17 @@ class BullaBoundCodecFactoryTest {
           .withMessage("Bulla failed unexpectedly")
           .withCause(failure);
     }
+  }
+
+  /** The Javadoc warns of this: the kind's context is all that tells records apart. */
+  @Test
+  void a_kind_without_context_does_not_bind_to_the_record() {
+    ByteKind<Long> noContext = Kind.ofBytes("acme.no-context", Long.class).unsigned();
+    BullaBoundCodecFactory<Long> factory = BullaBoundCodecFactory.of(bulla, noContext);
+
+    byte[] encoded = factory.create(1L).encode(PAYLOAD);
+
+    assertThat(factory.create(2L).decode(encoded)).isEqualTo(PAYLOAD);
   }
 
   @Test

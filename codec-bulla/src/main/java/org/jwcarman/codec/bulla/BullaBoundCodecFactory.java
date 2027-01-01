@@ -38,7 +38,8 @@ import org.jwcarman.codec.TransientCodecException;
  * Codec#andThenBound}.
  *
  * <p>Where the caller knows which record a value belongs to, make one of these and ask it for a
- * codec for each record. A value written for one record cannot be read as another's:
+ * codec for each record. A value written for one record cannot be read as another's, as long as the
+ * kind puts what identifies the record into its context:
  *
  * <pre>{@code
  * static final ByteKind<Long> ORDER =
@@ -52,10 +53,15 @@ import org.jwcarman.codec.TransientCodecException;
  * <p>Where one codec has to serve every value, as in a cache or a Kafka serializer, use {@link
  * #shared(Bulla, String)}. Anyone who can write to the store can swap its values with each other.
  *
- * <p>Decoding throws {@link InvalidPayloadException} when Bulla refuses the bytes. Bulla refuses a
- * value whose key is no longer configured exactly as it refuses a forged one, so never delete data
- * on that exception alone. Encoding and decoding throw {@link TransientCodecException} when the key
- * service is unavailable, a key cannot be used, or Bulla fails in any other way.
+ * <p>Encoding throws {@link TransientCodecException} when the key service is unavailable, a key
+ * cannot be used, or Bulla fails in any other way, except that a {@link NullPointerException} or
+ * {@link IllegalArgumentException} is passed on as it is. Decoding throws it when Bulla reports
+ * that the key service is unavailable or a key cannot be used.
+ *
+ * <p><strong>Never delete or overwrite data because decoding threw {@link
+ * InvalidPayloadException}.</strong> Bulla refuses without saying why, so intact data is reported
+ * exactly as forged data is when its key is no longer configured, when the service has lost
+ * permission to decrypt with it, or when a key service fails in a way Bulla does not expect.
  *
  * <p>Instances and the codecs they make are immutable and thread-safe. Experimental until Bulla has
  * had its outside cryptographic review.
@@ -76,7 +82,9 @@ public final class BullaBoundCodecFactory<R> implements BoundCodecFactory<R, byt
    * Makes codecs for values of one kind, each bound to a record.
    *
    * @param bulla the Bulla to encrypt with; it must be able to seal
-   * @param kind the kind of value, which turns a record's ref into the context it is bound to
+   * @param kind the kind of value, which turns a record's ref into the context it is bound to. Only
+   *     its context entries tell records apart: a kind without any gives every ref the same
+   *     protection as {@link #shared}, and this method cannot detect that
    * @param <R> what identifies a record
    * @return the factory, to create once and share
    * @throws ConfigurationException if {@code bulla} is open-only, cannot sign as the kind asks, or
@@ -114,10 +122,11 @@ public final class BullaBoundCodecFactory<R> implements BoundCodecFactory<R, byt
    * Returns the codec for one record. It is cheap to make, so there is no need to keep it.
    *
    * <p>A ref that the kind cannot turn into a context, such as a blank name, is not noticed here:
-   * encoding or decoding with the codec throws {@link IllegalArgumentException}.
+   * encoding or decoding with the codec throws {@link IllegalArgumentException}. An exception from
+   * the kind's own functions is passed on too, so its message may contain the ref.
    *
    * @param ref the record a value belongs to; decoding needs the same one
-   * @return a codec that only reads what was written for {@code ref}
+   * @return a codec that only reads what was written for refs with the same context
    */
   @Override
   public Codec<byte[]> create(R ref) {

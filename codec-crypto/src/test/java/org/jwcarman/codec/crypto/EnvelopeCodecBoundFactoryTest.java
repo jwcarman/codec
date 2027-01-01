@@ -77,6 +77,14 @@ class EnvelopeCodecBoundFactoryTest {
     }
 
     @Test
+    void tells_apart_refs_that_start_the_same() {
+      byte[] encoded = orders.create(1L).encode(PAYLOAD);
+      Codec<byte[]> longer = orders.create(12L);
+
+      assertThatExceptionOfType(DecryptionException.class).isThrownBy(() -> longer.decode(encoded));
+    }
+
+    @Test
     void refuses_what_was_written_without_a_ref() {
       byte[] encoded = EnvelopeCodec.builder(keys).build().encode(PAYLOAD);
       Codec<byte[]> bound = orders.create(1L);

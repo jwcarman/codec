@@ -1,7 +1,7 @@
 # Spec 011: `codec-bulla`, encryption through Bulla
 
 Date: 2027-01-01
-Status: draft, awaiting approval
+Status: approved
 
 ## Purpose
 

@@ -34,10 +34,10 @@ code. It is for Codec users in general, not for one application.
 Package `org.jwcarman.codec.bulla`, module `codec-bulla`, one public class.
 
 ```java
-public final class BullaCodec<R> {
+public final class BullaCodecs<R> {
 
   /** Creates the sealer and opener for {@code kind} once; every codec from at() shares them. */
-  public static <R> BullaCodec<R> of(Bulla bulla, ByteKind<R> kind);
+  public static <R> BullaCodecs<R> of(Bulla bulla, ByteKind<R> kind);
 
   /** A codec bound to one record. Decoding with a different ref is refused. */
   public Codec<byte[]> at(R ref);
@@ -53,7 +53,7 @@ Per record, the main form:
 static final ByteKind<Long> ORDER =
     Kind.ofBytes("acme.order", Long.class).contextLong("order", Long::longValue).unsigned();
 
-BullaCodec<Long> sealed = BullaCodec.of(bulla, ORDER);        // once
+BullaCodecs<Long> sealed = BullaCodecs.of(bulla, ORDER);        // once
 Codec<Order> codec = orderCodec.andThen(sealed.at(orderId));  // per record
 ```
 
@@ -62,11 +62,11 @@ Shared, for callers that hold one codec for everything, such as Redis, Kafka and
 ```java
 @Bean
 CodecFactoryCustomizer encrypted(Bulla bulla) {
-  return codecs -> codecs.andThen(BullaCodec.shared(bulla, "acme.cache"));
+  return codecs -> codecs.andThen(BullaCodecs.shared(bulla, "acme.cache"));
 }
 ```
 
-- `BullaCodec` is not itself a `Codec`, so a caller must choose `at` or `shared`.
+- `BullaCodecs` is not itself a `Codec`, so a caller must choose `at` or `shared`.
 - `shared` builds an unsigned kind with no context entries. For a signed kind with a fixed
   context, use `of(bulla, kind).at(fixedRef)`.
 - All of it is immutable and thread-safe. `at` only allocates a small wrapper.

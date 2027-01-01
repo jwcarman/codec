@@ -4,7 +4,7 @@
 
 **Goal:** A `codec-bulla` module that encrypts any codec's output through Bulla, per record or with a shared context.
 
-**Architecture:** One public class, `BullaCodec<R>`, holds a Bulla `ByteSealer` and `ByteOpener`. `at(ref)` returns a small private `Codec<byte[]>` that seals and opens with that ref and translates Bulla's exceptions. No other module's code changes.
+**Architecture:** One public class, `BullaCodecs<R>`, holds a Bulla `ByteSealer` and `ByteOpener`. `at(ref)` returns a small private `Codec<byte[]>` that seals and opens with that ref and translates Bulla's exceptions. No other module's code changes.
 
 **Tech Stack:** Java 25, Maven, Bulla 0.3.3, JUnit 6 and AssertJ, Spring Boot 4.2 (tests only), MkDocs.
 
@@ -33,12 +33,12 @@ Each is pinned by a test in Task 1.
 
 ---
 
-### Task 1: The module and `BullaCodec`
+### Task 1: The module and `BullaCodecs`
 
 **Files:**
 - Create: `codec-bulla/pom.xml`
-- Create: `codec-bulla/src/main/java/org/jwcarman/codec/bulla/BullaCodec.java`, `package-info.java`
-- Create: `codec-bulla/src/test/java/org/jwcarman/codec/bulla/BullaCodecTest.java`, `StubKeyWrapper.java`
+- Create: `codec-bulla/src/main/java/org/jwcarman/codec/bulla/BullaCodecs.java`, `package-info.java`
+- Create: `codec-bulla/src/test/java/org/jwcarman/codec/bulla/BullaCodecsTest.java`, `StubKeyWrapper.java`
 - Modify: `pom.xml` (module after `codec-crypto`; property `<bulla.version>0.3.3</bulla.version>`), `codec-bom/pom.xml` (entry after `codec-crypto`)
 
 **Interfaces:**
@@ -46,8 +46,8 @@ Each is pinned by a test in Task 1.
 - Produces:
 
 ```java
-public final class BullaCodec<R> {
-  public static <R> BullaCodec<R> of(Bulla bulla, ByteKind<R> kind);
+public final class BullaCodecs<R> {
+  public static <R> BullaCodecs<R> of(Bulla bulla, ByteKind<R> kind);
   public Codec<byte[]> at(R ref);
   public static Codec<byte[]> shared(Bulla bulla, String purpose);
 }
@@ -68,7 +68,7 @@ Bulla bulla = Bulla.builder()
     .build();
 ```
 
-- [ ] **Step 3: Write the failing tests in `BullaCodecTest`**
+- [ ] **Step 3: Write the failing tests in `BullaCodecsTest`**
 
 Fixtures:
 
@@ -76,7 +76,7 @@ Fixtures:
 private static final ByteKind<Long> ORDER =
     Kind.ofBytes("acme.order", Long.class).contextLong("order", Long::longValue).unsigned();
 private final Bulla bulla = TestBulla.create().bulla();
-private final BullaCodec<Long> orders = BullaCodec.of(bulla, ORDER);
+private final BullaCodecs<Long> orders = BullaCodecs.of(bulla, ORDER);
 private static final byte[] PAYLOAD = "hello".getBytes(StandardCharsets.UTF_8);
 ```
 
@@ -109,15 +109,15 @@ The rejected writer needs two kinds with one purpose, which a single `Bulla` doe
 ByteKind<Long> base = Kind.ofBytes("acme.note", Long.class).contextLong("note", Long::longValue);
 TestBulla kit = TestBulla.signingAs("acme.api");
 byte[] unsigned = kit.sealStale(base.unsigned(), 1L, PAYLOAD).bytes();
-Codec<byte[]> codec = BullaCodec.of(kit.bulla(), base.writtenBy("acme.api")).at(1L);
+Codec<byte[]> codec = BullaCodecs.of(kit.bulla(), base.writtenBy("acme.api")).at(1L);
 ```
 
 - [ ] **Step 4: Run them and see them fail**
 
-Run: `./mvnw -q -pl codec-bulla -am test -Dtest='BullaCodecTest' -Dsurefire.failIfNoSpecifiedTests=false`
-Expected: compilation fails because `BullaCodec` does not exist.
+Run: `./mvnw -q -pl codec-bulla -am test -Dtest='BullaCodecsTest' -Dsurefire.failIfNoSpecifiedTests=false`
+Expected: compilation fails because `BullaCodecs` does not exist.
 
-- [ ] **Step 5: Implement `BullaCodec`**
+- [ ] **Step 5: Implement `BullaCodecs`**
 
 - `of` creates the sealer and opener once and stores them. `at` checks the ref for null and returns a private nested record or class implementing `Codec<byte[]>`.
 - `shared` is `of(bulla, Kind.ofBytes(purpose, String.class).unsigned())` bound to any constant ref: with no context entries, Bulla ignores it.
@@ -147,24 +147,24 @@ Run the Step 4 command. Expected: all pass. Then `./mvnw -q -Pci -pl codec-bulla
 
 **Files:**
 - Modify: `codec-bulla/pom.xml` (test dependencies)
-- Create: `codec-bulla/src/test/java/org/jwcarman/codec/bulla/BullaCodecCompositionTest.java`, `BullaCodecSpringBootTest.java`
+- Create: `codec-bulla/src/test/java/org/jwcarman/codec/bulla/BullaCodecsCompositionTest.java`, `BullaCodecsSpringBootTest.java`
 
 **Interfaces:**
-- Consumes: `BullaCodec.of`, `at`, `shared` from Task 1; `CodecFactoryCustomizer` and `JacksonCodecAutoConfiguration` from `codec-autoconfigure`.
+- Consumes: `BullaCodecs.of`, `at`, `shared` from Task 1; `CodecFactoryCustomizer` and `JacksonCodecAutoConfiguration` from `codec-autoconfigure`.
 - Produces: nothing for later tasks except the examples Task 3 copies.
 
 - [ ] **Step 1: Add test-scoped dependencies**
 
 `codec-transforms`, `codec-versioned`, `codec-crypto`, `codec-jackson`, `codec-autoconfigure` (all `${project.version}`), `org.jwcarman.bulla:bulla-autoconfigure:${bulla.version}`, `spring-boot-autoconfigure`, `spring-boot-test`, `spring-context`. Add any further test dependency the `ci` profile's analysis names. None may be compile scope.
 
-- [ ] **Step 2: Write `BullaCodecCompositionTest`**
+- [ ] **Step 2: Write `BullaCodecsCompositionTest`**
 
 Uses `record Order(long id, String item)` and `new JacksonCodecFactory(JsonMapper.builder().build())`.
 
 - `encrypts_compressed_json_per_record`: `factory.create(Order.class).andThen(new GzipCodec()).andThen(orders.at(1L))` round-trips; decoding through `at(2L)` throws `InvalidPayloadException`.
 - `moves_from_codec_crypto_without_losing_old_data`: `v1` is a `VersionedCodec.<byte[]>builder()` with version 1 an `EnvelopeCodec` over a `JceDataKeyProvider`, writing 1. `v2` has the same version 1, version 2 `orders.at(1L)`, writing 2. `v2.decode(v1.encode(PAYLOAD))` equals `PAYLOAD`; `v2.decode(v2.encode(PAYLOAD))` equals `PAYLOAD`; `v1.decode(v2.encode(PAYLOAD))` throws `UnsupportedFormatException`.
 
-- [ ] **Step 3: Write `BullaCodecSpringBootTest`**
+- [ ] **Step 3: Write `BullaCodecsSpringBootTest`**
 
 An `ApplicationContextRunner` with `AutoConfigurations.of(BullaAutoConfiguration.class, JacksonCodecAutoConfiguration.class)`, a user configuration holding the spec's `CodecFactoryCustomizer encrypted(Bulla bulla)` bean with purpose `"acme.cache"`, and these properties, with the secret generated in the test:
 
@@ -207,7 +207,7 @@ Every Java example carries its imports. Sections, in order:
 5. **When it fails**: the spec's failure table, and a warning that a removed key and a newer envelope version both look like tampering, so never delete data on that exception alone.
 6. **Moving from `codec-crypto`**: the spec's `VersionedCodec` example, and that data without a version header must be rewritten once.
 7. **What it costs**: the spec's table, labelled as a rough single-machine measurement, and one key-service call for each encode.
-8. **What a codec cannot show**: signer, staleness, refreshing and streaming need Bulla directly. It opens the same bytes when `BullaCodec` is the outermost layer.
+8. **What a codec cannot show**: signer, staleness, refreshing and streaming need Bulla directly. It opens the same bytes when `BullaCodecs` is the outermost layer.
 
 - [ ] **Step 2: Link it from the other pages**
 

@@ -63,6 +63,11 @@
             </dependency>
             <dependency>
                 <groupId>org.jwcarman.codec</groupId>
+                <artifactId>codec-bulla</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.jwcarman.codec</groupId>
                 <artifactId>codec-jackson</artifactId>
                 <version>${project.version}</version>
             </dependency>

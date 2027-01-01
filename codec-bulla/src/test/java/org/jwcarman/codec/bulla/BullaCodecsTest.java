@@ -1,0 +1,293 @@
+/*
+ * Copyright © 2026 James Carman
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package org.jwcarman.codec.bulla;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatCode;
+import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
+import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
+import static org.assertj.core.api.Assertions.assertThatNullPointerException;
+import static org.assertj.core.api.Assertions.catchThrowable;
+
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Base64;
+import java.util.List;
+import java.util.concurrent.Callable;
+import java.util.concurrent.Executors;
+import java.util.stream.Stream;
+import org.junit.jupiter.api.DisplayNameGeneration;
+import org.junit.jupiter.api.DisplayNameGenerator;
+import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
+import org.jwcarman.bulla.Bulla;
+import org.jwcarman.bulla.ByteKind;
+import org.jwcarman.bulla.Envelope;
+import org.jwcarman.bulla.Kind;
+import org.jwcarman.bulla.config.KeyConfig;
+import org.jwcarman.bulla.error.ConfigurationException;
+import org.jwcarman.bulla.error.KeyServiceUnavailableException;
+import org.jwcarman.bulla.error.KeyUnusableException;
+import org.jwcarman.bulla.error.RefusedException;
+import org.jwcarman.bulla.error.RejectedWriterException;
+import org.jwcarman.bulla.test.TestBulla;
+import org.jwcarman.codec.Codec;
+import org.jwcarman.codec.InvalidPayloadException;
+import org.jwcarman.codec.TransientCodecException;
+
+@DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
+class BullaCodecsTest {
+
+  private static final ByteKind<Long> ORDER =
+      Kind.ofBytes("acme.order", Long.class).contextLong("order", Long::longValue).unsigned();
+  private static final byte[] PAYLOAD = "hello".getBytes(StandardCharsets.UTF_8);
+  private static final String SECRET = Base64.getEncoder().encodeToString(new byte[32]);
+
+  private final Bulla bulla = TestBulla.create().bulla();
+  private final BullaCodecs<Long> orders = BullaCodecs.of(bulla, ORDER);
+
+  private static void assertRefused(Codec<byte[]> codec, byte[] bytes) {
+    assertThatExceptionOfType(InvalidPayloadException.class)
+        .isThrownBy(() -> codec.decode(bytes))
+        .withCauseExactlyInstanceOf(RefusedException.class);
+  }
+
+  @Nested
+  class Per_record {
+
+    @Test
+    void round_trips_for_the_same_ref() {
+      byte[] encoded = orders.at(1L).encode(PAYLOAD);
+      assertThat(encoded).isNotEqualTo(PAYLOAD);
+      assertThat(orders.at(1L).decode(encoded)).isEqualTo(PAYLOAD);
+    }
+
+    @Test
+    void round_trips_an_empty_payload() {
+      assertThat(orders.at(1L).decode(orders.at(1L).encode(new byte[0]))).isEmpty();
+    }
+
+    @Test
+    void refuses_a_different_ref() {
+      assertRefused(orders.at(2L), orders.at(1L).encode(PAYLOAD));
+    }
+
+    @Test
+    void is_safe_to_share_between_threads() throws Exception {
+      Codec<byte[]> codec = orders.at(1L);
+      List<Callable<Void>> tasks = new ArrayList<>();
+      for (int thread = 0; thread < 8; thread++) {
+        String prefix = thread + ":";
+        tasks.add(() -> {
+          for (int i = 0; i < 200; i++) {
+            byte[] value = (prefix + i).getBytes(StandardCharsets.UTF_8);
+            assertThat(codec.decode(codec.encode(value))).isEqualTo(value);
+          }
+          return null;
+        });
+      }
+      try (var threads = Executors.newVirtualThreadPerTaskExecutor()) {
+        for (var result : threads.invokeAll(tasks)) {
+          result.get();
+        }
+      }
+    }
+  }
+
+  @Nested
+  class Shared {
+
+    private final Codec<byte[]> cache = BullaCodecs.shared(bulla, "acme.cache");
+
+    @Test
+    void round_trips() {
+      assertThat(cache.decode(cache.encode(PAYLOAD))).isEqualTo(PAYLOAD);
+    }
+
+    /** Pins the documented weakness: nothing says which record a shared value belongs to. */
+    @Test
+    void values_can_be_swapped() {
+      byte[] other = "other".getBytes(StandardCharsets.UTF_8);
+      byte[][] rows = {cache.encode(PAYLOAD), cache.encode(other)};
+      byte[] first = rows[0];
+      rows[0] = rows[1];
+      rows[1] = first;
+      assertThat(cache.decode(rows[0])).isEqualTo(other);
+      assertThat(cache.decode(rows[1])).isEqualTo(PAYLOAD);
+    }
+
+    @Test
+    void refuses_a_different_purpose() {
+      assertRefused(BullaCodecs.shared(bulla, "acme.other"), cache.encode(PAYLOAD));
+    }
+  }
+
+  @Nested
+  class Refuses {
+
+    static Stream<byte[]> refuses_bytes_that_are_not_an_envelope() {
+      return Stream.of(
+          new byte[0], new byte[] {1, 2, 3}, "{\"id\":1}".getBytes(StandardCharsets.UTF_8));
+    }
+
+    @ParameterizedTest
+    @MethodSource
+    void refuses_bytes_that_are_not_an_envelope(byte[] bytes) {
+      assertRefused(orders.at(1L), bytes);
+    }
+
+    @Test
+    void altered_bytes() {
+      byte[] encoded = orders.at(1L).encode(PAYLOAD);
+      for (int i = 0; i < encoded.length; i++) {
+        byte[] altered = encoded.clone();
+        altered[i] ^= 1;
+        assertRefused(orders.at(1L), altered);
+      }
+    }
+
+    @Test
+    void truncated_bytes() {
+      byte[] encoded = orders.at(1L).encode(PAYLOAD);
+      for (int length = 0; length < encoded.length; length++) {
+        assertRefused(orders.at(1L), Arrays.copyOf(encoded, length));
+      }
+    }
+
+    @Test
+    void an_unknown_key() {
+      Bulla other = TestBulla.create().bulla();
+      assertRefused(BullaCodecs.of(other, ORDER).at(1L), orders.at(1L).encode(PAYLOAD));
+    }
+
+    @Test
+    void a_rejected_writer() {
+      ByteKind<Long> note =
+          Kind.ofBytes("acme.note", Long.class).contextLong("note", Long::longValue);
+      TestBulla kit = TestBulla.signingAs("acme.api");
+      // One Bulla allows a single kind per purpose, so the kit's other instance seals this one.
+      byte[] unsigned = kit.sealStale(note.unsigned(), 1L, PAYLOAD).bytes();
+      Codec<byte[]> codec = BullaCodecs.of(kit.bulla(), note.writtenBy("acme.api")).at(1L);
+      assertThatExceptionOfType(InvalidPayloadException.class)
+          .isThrownBy(() -> codec.decode(unsigned))
+          .withCauseExactlyInstanceOf(RejectedWriterException.class);
+    }
+  }
+
+  @Nested
+  class When_the_key_service_fails {
+
+    private static final long REF = 987654321L;
+
+    private final StubKeyWrapper keyService = new StubKeyWrapper();
+    private final Codec<byte[]> codec =
+        BullaCodecs.of(
+                Bulla.builder()
+                    .keyWrapper(keyService)
+                    .key(KeyConfig.local("main", StubKeyWrapper.ALG, "k1", SECRET))
+                    .build(),
+                ORDER)
+            .at(REF);
+
+    static Stream<RuntimeException> is_transient() {
+      return Stream.of(
+          new KeyServiceUnavailableException("main", null), new KeyUnusableException("main", null));
+    }
+
+    @ParameterizedTest
+    @MethodSource
+    void is_transient(RuntimeException failure) {
+      byte[] encoded = codec.encode(PAYLOAD);
+      keyService.failWith(() -> failure);
+
+      for (Throwable thrown :
+          List.of(
+              catchThrowable(() -> codec.encode(PAYLOAD)),
+              catchThrowable(() -> codec.decode(encoded)))) {
+        assertThat(thrown)
+            .isExactlyInstanceOf(TransientCodecException.class)
+            .hasCauseInstanceOf(failure.getClass());
+        assertThat(thrown.getMessage()).doesNotContain(String.valueOf(REF), "hello");
+      }
+    }
+  }
+
+  @Nested
+  class Bulla_and_the_codec_share_a_format {
+
+    @Test
+    void bulla_opens_what_the_codec_wrote() {
+      Envelope envelope = Envelope.fromBytes(orders.at(1L).encode(PAYLOAD));
+      assertThat(bulla.opener(ORDER).open(1L, envelope).value()).isEqualTo(PAYLOAD);
+    }
+
+    @Test
+    void the_codec_opens_what_bulla_wrote() {
+      byte[] sealed = bulla.sealer(ORDER).seal(1L, PAYLOAD).bytes();
+      assertThat(orders.at(1L).decode(sealed)).isEqualTo(PAYLOAD);
+    }
+  }
+
+  @Nested
+  class Mistakes_in_the_wiring {
+
+    @Test
+    void an_open_only_bulla_is_refused_up_front() {
+      Bulla openOnly =
+          Bulla.builder().openOnly().key(KeyConfig.local("main", "k1", SECRET)).build();
+      assertThatExceptionOfType(ConfigurationException.class)
+          .isThrownBy(() -> BullaCodecs.of(openOnly, ORDER));
+      assertThatExceptionOfType(ConfigurationException.class)
+          .isThrownBy(() -> BullaCodecs.shared(openOnly, "acme.cache"));
+    }
+
+    @Test
+    void a_purpose_names_one_kind() {
+      assertThatExceptionOfType(ConfigurationException.class)
+          .isThrownBy(() -> BullaCodecs.shared(bulla, "acme.order"));
+    }
+
+    @Test
+    void the_same_codecs_can_be_made_twice() {
+      assertThatCode(() -> BullaCodecs.of(bulla, ORDER)).doesNotThrowAnyException();
+      BullaCodecs.shared(bulla, "acme.cache");
+      assertThatCode(() -> BullaCodecs.shared(bulla, "acme.cache")).doesNotThrowAnyException();
+    }
+
+    @Test
+    void nulls_are_refused_at_once() {
+      Codec<byte[]> codec = orders.at(1L);
+      assertThatNullPointerException().isThrownBy(() -> BullaCodecs.of(null, ORDER));
+      assertThatNullPointerException().isThrownBy(() -> BullaCodecs.of(bulla, null));
+      assertThatNullPointerException().isThrownBy(() -> BullaCodecs.shared(null, "acme.cache"));
+      assertThatNullPointerException().isThrownBy(() -> BullaCodecs.shared(bulla, null));
+      assertThatNullPointerException().isThrownBy(() -> orders.at(null));
+      assertThatNullPointerException().isThrownBy(() -> codec.encode(null));
+      assertThatNullPointerException().isThrownBy(() -> codec.decode(null));
+    }
+
+    @Test
+    void a_ref_bulla_cannot_use_is_the_callers_mistake() {
+      ByteKind<String> kind =
+          Kind.ofBytes("acme.named", String.class).context("id", id -> id).unsigned();
+      Codec<byte[]> codec = BullaCodecs.of(bulla, kind).at(" ");
+      assertThatIllegalArgumentException().isThrownBy(() -> codec.encode(PAYLOAD));
+    }
+  }
+}

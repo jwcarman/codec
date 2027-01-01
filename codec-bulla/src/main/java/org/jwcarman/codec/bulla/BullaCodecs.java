@@ -1,0 +1,145 @@
+/*
+ * Copyright © 2026 James Carman
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package org.jwcarman.codec.bulla;
+
+import java.util.Objects;
+import java.util.function.Supplier;
+import org.jwcarman.bulla.Bulla;
+import org.jwcarman.bulla.ByteKind;
+import org.jwcarman.bulla.ByteOpener;
+import org.jwcarman.bulla.ByteSealer;
+import org.jwcarman.bulla.Envelope;
+import org.jwcarman.bulla.Kind;
+import org.jwcarman.bulla.error.KeyServiceUnavailableException;
+import org.jwcarman.bulla.error.KeyUnusableException;
+import org.jwcarman.bulla.error.RefusedException;
+import org.jwcarman.bulla.error.RejectedWriterException;
+import org.jwcarman.codec.Codec;
+import org.jwcarman.codec.InvalidPayloadException;
+import org.jwcarman.codec.TransientCodecException;
+
+/**
+ * Makes codecs that encrypt through Bulla, to layer onto any other codec with {@code andThen}.
+ *
+ * <p>Where the caller knows which record a value belongs to, make one of these and ask it for a
+ * codec for each record. A value written for one record cannot be read as another's:
+ *
+ * <pre>{@code
+ * static final ByteKind<Long> ORDER =
+ *     Kind.ofBytes("acme.order", Long.class).contextLong("order", Long::longValue).unsigned();
+ *
+ * BullaCodecs<Long> encryption = BullaCodecs.of(bulla, ORDER);      // once
+ * Codec<Order> codec = orderCodec.andThen(encryption.at(orderId));  // for each record
+ * }</pre>
+ *
+ * <p>Where one codec has to serve every value, as in a cache or a Kafka serializer, use {@link
+ * #shared(Bulla, String)}. Anyone who can write to the store can swap its values with each other.
+ *
+ * <p>Decoding throws {@link InvalidPayloadException} when Bulla refuses the bytes. Bulla refuses a
+ * value whose key is no longer configured exactly as it refuses a forged one, so never delete data
+ * on that exception alone. Encoding and decoding throw {@link TransientCodecException} when the key
+ * service is unavailable or a key cannot be used.
+ *
+ * <p>Instances and the codecs they make are immutable and thread-safe. Experimental until Bulla has
+ * had its outside cryptographic review.
+ *
+ * @param <R> what identifies a record, such as its id
+ */
+public final class BullaCodecs<R> {
+
+  private final ByteSealer<R> sealer;
+  private final ByteOpener<R> opener;
+
+  private BullaCodecs(Bulla bulla, ByteKind<R> kind) {
+    this.sealer = bulla.sealer(kind);
+    this.opener = bulla.opener(kind);
+  }
+
+  /**
+   * Makes codecs for values of one kind, each bound to a record.
+   *
+   * @param bulla the Bulla to encrypt with; it must be able to seal
+   * @param kind the kind of value, which turns a record's ref into the context it is bound to
+   * @param <R> what identifies a record
+   * @return the source of codecs, to create once and share
+   * @throws org.jwcarman.bulla.error.ConfigurationException if {@code bulla} is open-only, cannot
+   *     sign as the kind asks, or already uses the kind's purpose for another kind
+   */
+  public static <R> BullaCodecs<R> of(Bulla bulla, ByteKind<R> kind) {
+    Objects.requireNonNull(bulla, "bulla must not be null");
+    Objects.requireNonNull(kind, "kind must not be null");
+    return new BullaCodecs<>(bulla, kind);
+  }
+
+  /**
+   * Makes one codec for every value with this purpose. Its values are unsigned and bound to the
+   * purpose only, so they can be swapped with each other. Prefer {@link #at(Object)} where the
+   * record is known.
+   *
+   * @param bulla the Bulla to encrypt with; it must be able to seal
+   * @param purpose what the values are for, such as {@code acme.cache}; stored data depends on it,
+   *     so never change it
+   * @return the codec
+   * @throws org.jwcarman.bulla.error.ConfigurationException if {@code bulla} is open-only, or
+   *     already uses the purpose for another kind
+   */
+  public static Codec<byte[]> shared(Bulla bulla, String purpose) {
+    Objects.requireNonNull(purpose, "purpose must not be null");
+    // The kind has no context, so Bulla never looks at the ref.
+    return of(bulla, Kind.ofBytes(purpose, String.class).unsigned()).at(purpose);
+  }
+
+  /**
+   * Returns the codec for one record. It is cheap to make, so there is no need to keep it.
+   *
+   * @param ref the record a value belongs to; decoding needs the same one
+   * @return a codec that only reads what was written for {@code ref}
+   */
+  public Codec<byte[]> at(R ref) {
+    Objects.requireNonNull(ref, "ref must not be null");
+    return new BoundCodec<>(sealer, opener, ref);
+  }
+
+  private record BoundCodec<R>(ByteSealer<R> sealer, ByteOpener<R> opener, R ref)
+      implements Codec<byte[]> {
+
+    @Override
+    public byte[] encode(byte[] value) {
+      Objects.requireNonNull(value, "value must not be null");
+      return translating(() -> sealer.seal(ref, value).bytes());
+    }
+
+    @Override
+    public byte[] decode(byte[] bytes) {
+      Objects.requireNonNull(bytes, "bytes must not be null");
+      return translating(() -> opener.open(ref, Envelope.fromBytes(bytes)).value());
+    }
+
+    private static byte[] translating(Supplier<byte[]> operation) {
+      try {
+        return operation.get();
+      } catch (RefusedException e) {
+        throw new InvalidPayloadException("Bulla refused the envelope", e);
+      } catch (RejectedWriterException e) {
+        throw new InvalidPayloadException("Bulla rejected the envelope's writer", e);
+      } catch (KeyServiceUnavailableException e) {
+        throw new TransientCodecException("Bulla's key service is unavailable", e);
+      } catch (KeyUnusableException e) {
+        throw new TransientCodecException("A Bulla key cannot be used", e);
+      }
+    }
+  }
+}

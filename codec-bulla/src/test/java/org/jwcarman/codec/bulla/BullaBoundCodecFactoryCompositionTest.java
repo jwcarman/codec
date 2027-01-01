@@ -135,6 +135,34 @@ class BullaBoundCodecFactoryCompositionTest {
   }
 
   @Nested
+  class Re_encrypting_through_a_versioned_step {
+
+    private final BoundCodecFactory<Long, byte[]> before =
+        id -> VersionedCodec.<byte[]>builder().version(1, crypto.create(id)).writing(1).build();
+
+    private final BoundCodecFactory<Long, byte[]> during =
+        id ->
+            VersionedCodec.<byte[]>builder()
+                .version(1, crypto.create(id))
+                .version(2, bulla.create(id))
+                .writing(2)
+                .build();
+
+    private final BoundCodecFactory<Long, byte[]> after =
+        id -> VersionedCodec.<byte[]>builder().version(2, bulla.create(id)).writing(2).build();
+
+    @Test
+    void lets_the_old_version_be_removed() {
+      byte[] stored = json.andThenBound(before).create(1L).encode(LAMP);
+      Codec<byte[]> row = during.create(1L);
+
+      byte[] fresh = row.encode(row.decode(stored));
+
+      assertThat(json.andThenBound(after).create(1L).decode(fresh)).isEqualTo(LAMP);
+    }
+  }
+
+  @Nested
   class Moving_from_a_codec_that_was_not_bound {
 
     private final Codec<Order> unbound = json.andThen(EnvelopeCodec.builder(keys).build());

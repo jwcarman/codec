@@ -163,12 +163,52 @@ DataKeyProvider provider =
 
 New messages wrap their DEK under `kek-2026-09`. Messages already encrypted
 under `kek-2026-08` still decode, because `unwrap` accepts any keyId present in
-the map. Once every message wrapped under an old KEK has been re-encrypted (or
-has aged out), drop it from the map.
+the map. Once every message wrapped under an old KEK has been
+[re-encrypted](#re-encrypting-stored-data) (or has aged out), drop it from the map.
 
 The KEK map doubles as the provider's admission allowlist: `unwrap` and
 `allowsKeyId` both consult it directly, so a keyId absent from the map is
 rejected before decryption is attempted.
+
+## Re-encrypting stored data
+
+To stop depending on an old key, move the stored rows to the new one:
+
+1. Add the new key to every running instance, with the old one still current.
+2. Make the new key current everywhere. New rows use it from now on.
+3. Re-encrypt the old rows.
+4. Remove the old key. Backups made before the sweep still need it.
+
+Step 3 needs only the encryption step, which turns bytes into bytes. Decoding accepts any
+key still in the map, and encoding uses the current one:
+
+```java
+import org.jwcarman.codec.BoundCodecFactory;
+import org.jwcarman.codec.Codec;
+
+byte[] reencrypt(BoundCodecFactory<Long, byte[]> encryption, long id, byte[] stored) {
+    Codec<byte[]> row = encryption.create(id);
+    return row.encode(row.decode(stored));
+}
+```
+
+Write the result back only if the row has not changed since you read it, or the sweep can
+undo someone else's update:
+
+```sql
+UPDATE orders SET data = :fresh WHERE id = :id AND data = :stored
+```
+
+- **This needs encryption to be the last step in the chain.** If another step follows it,
+  such as Base64, decode and encode with the whole codec instead.
+- **If a row cannot be decoded, leave it as it is** and look into it. Do not remove the old
+  key while any such row remains.
+- **The sweep rewrites every row**, because a codec cannot say which key a row uses. Running
+  it twice is harmless.
+- **The payload is always encrypted again.** The wrapped key is part of what GCM
+  authenticates, so it cannot be replaced on its own.
+- **A `VersionedCodec` as the encryption step** works the same way: the sweep moves each
+  row to the version being written, and the old version can then be removed.
 
 ## Choosing a data-key strategy
 

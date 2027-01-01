@@ -186,6 +186,36 @@ nothing can be checked without the key. Put a limit on retries.
 A `NullPointerException` or `IllegalArgumentException` while encoding is passed on as it is. It
 usually means an id that the kind cannot use.
 
+## Re-encrypting stored data
+
+To retire a key, add the new one, make the old one decrypt-only, move the stored rows, and
+then remove the old one. Backups made before the sweep still need it.
+[Bulla's guide](https://jwcarman.org/bulla/guides/keeping-values-current/) explains the key
+settings. Its `Refresher` moves the rows, given the same kind and id as the codec:
+
+```java
+import org.jwcarman.bulla.Envelope;
+import org.jwcarman.bulla.Refresher;
+import org.jwcarman.bulla.refresh.RefreshOutcome;
+
+Refresher<Long> refresher = bulla.refresher(ORDER);  // once
+
+// for each row
+RefreshOutcome<Envelope> outcome = refresher.refresh(id, Envelope.fromBytes(stored));
+if (outcome instanceof RefreshOutcome.Replaced<Envelope>(Envelope fresh, var remaining)) {
+    replaceIfUnchanged(id, stored, fresh.bytes());
+}
+```
+
+It skips rows that are already current, and can replace the wrapped key without encrypting
+the payload again. `Blocked`, or a `Replaced` with anything in `remaining`, means the row
+still needs something this service could not do, so keep the old key.
+
+`Refresher` needs Bulla's bytes exactly as they were written. If a step follows encryption,
+or a `VersionedCodec` puts its header in front, use the codec instead, as [the encryption
+guide](encryption.md#re-encrypting-stored-data) shows. Its advice on writing back only
+unchanged rows, and on rows that cannot be decoded, applies here too.
+
 ## Moving from `codec-crypto`
 
 Bulla cannot read `codec-crypto`'s messages, but
@@ -214,10 +244,12 @@ BoundCodecFactory<Long, byte[]> encryption =
 BoundCodecFactory<Long, Order> orderCodecs = orderCodec.andThenBound(encryption);
 ```
 
-This works only if the stored data already has a version header. Data written by a bare
-`EnvelopeCodec` has none, and has to be rewritten once. If the old encryption was not bound
-to records, read [Versions that differ for each
-record](versioned.md#versions-that-differ-for-each-record) first.
+This works only if the stored data already has a version header; [re-encrypting the stored
+rows](encryption.md#re-encrypting-stored-data) then moves them all to version 2. Data written
+by a bare `EnvelopeCodec` has no header, and has to be rewritten once, reading with the old
+codec and writing with the new one. If the old encryption was not bound to records, read
+[Versions that differ for each record](versioned.md#versions-that-differ-for-each-record)
+first.
 
 ## What it costs
 

@@ -40,12 +40,15 @@ import org.jwcarman.bulla.Bulla;
 import org.jwcarman.bulla.ByteKind;
 import org.jwcarman.bulla.Envelope;
 import org.jwcarman.bulla.Kind;
+import org.jwcarman.bulla.Opened;
+import org.jwcarman.bulla.Staleness;
 import org.jwcarman.bulla.config.KeyConfig;
 import org.jwcarman.bulla.error.ConfigurationException;
 import org.jwcarman.bulla.error.KeyServiceUnavailableException;
 import org.jwcarman.bulla.error.KeyUnusableException;
 import org.jwcarman.bulla.error.RefusedException;
 import org.jwcarman.bulla.error.RejectedWriterException;
+import org.jwcarman.bulla.refresh.RefreshOutcome;
 import org.jwcarman.bulla.test.TestBulla;
 import org.jwcarman.codec.Codec;
 import org.jwcarman.codec.InvalidPayloadException;
@@ -307,6 +310,51 @@ class BullaBoundCodecFactoryTest {
     void the_codec_opens_what_bulla_wrote() {
       byte[] sealed = bulla.sealer(ORDER).seal(1L, PAYLOAD).bytes();
       assertThat(orders.create(1L).decode(sealed)).isEqualTo(PAYLOAD);
+    }
+  }
+
+  /** The two sweeps the Bulla guide describes for moving stored rows to a new key. */
+  @Nested
+  class Re_encrypting_stored_data {
+
+    private final TestBulla kit = TestBulla.create();
+    private final Codec<byte[]> row = BullaBoundCodecFactory.of(kit.bulla(), ORDER).create(1L);
+    private final byte[] stored = kit.sealStale(ORDER, 1L, PAYLOAD).bytes();
+
+    private boolean isCurrent(byte[] bytes) {
+      Opened<byte[]> opened = kit.bulla().opener(ORDER).open(1L, Envelope.fromBytes(bytes));
+      return opened.staleness() instanceof Staleness.Current;
+    }
+
+    @Test
+    void through_the_codec_moves_a_value_to_the_current_key() {
+      assertThat(isCurrent(stored)).isFalse();
+
+      byte[] fresh = row.encode(row.decode(stored));
+
+      assertThat(isCurrent(fresh)).isTrue();
+      assertThat(row.decode(fresh)).isEqualTo(PAYLOAD);
+    }
+
+    @Test
+    void through_bullas_refresher_moves_a_value_to_the_current_key() {
+      RefreshOutcome<Envelope> outcome =
+          kit.bulla().refresher(ORDER).refresh(1L, Envelope.fromBytes(stored));
+
+      assertThat(outcome).isInstanceOf(RefreshOutcome.Replaced.class);
+      if (outcome instanceof RefreshOutcome.Replaced<Envelope>(Envelope fresh, var remaining)) {
+        assertThat(remaining).isEmpty();
+        assertThat(isCurrent(fresh.bytes())).isTrue();
+        assertThat(row.decode(fresh.bytes())).isEqualTo(PAYLOAD);
+      }
+    }
+
+    @Test
+    void through_bullas_refresher_skips_what_the_codec_wrote_with_the_current_key() {
+      Envelope current = Envelope.fromBytes(row.encode(PAYLOAD));
+
+      assertThat(kit.bulla().refresher(ORDER).refresh(1L, current))
+          .isInstanceOf(RefreshOutcome.Current.class);
     }
   }
 

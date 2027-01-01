@@ -18,7 +18,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   its outside cryptographic review
 
 ### Documentation
-- New guide to encryption with Bulla, and sections on tying a value to its record
+- New guide to encryption with Bulla, and sections on tying a value to its record and on
+  re-encrypting stored data
 
 ## [0.12.0] - 2026-12-24
 

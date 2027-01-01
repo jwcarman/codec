@@ -39,6 +39,7 @@ import org.jwcarman.codec.Codec;
 class EnvelopeCodecBoundFactoryTest {
 
   private static final byte[] PAYLOAD = "hello".getBytes(UTF_8);
+  private static final byte[] NEW_KEK_BYTES = "another key of thirty-two bytes!".getBytes(UTF_8);
 
   private final DataKeyProvider keys =
       new JceDataKeyProvider("kek", Map.of("kek", new SecretKeySpec(new byte[32], "AES")));
@@ -112,6 +113,49 @@ class EnvelopeCodecBoundFactoryTest {
       reused[0] = 'X';
 
       assertThat(codec.decode(encoded)).isEqualTo(PAYLOAD);
+    }
+  }
+
+  /** The sweep the encryption guide describes for moving stored rows to a new key. */
+  @Nested
+  class Re_encrypting_stored_data {
+
+    private final SecretKey oldKek = new SecretKeySpec(new byte[32], "AES");
+    private final SecretKey newKek = new SecretKeySpec(NEW_KEK_BYTES, "AES");
+
+    private final BoundCodecFactory<Long, byte[]> before =
+        bound(new JceDataKeyProvider("old", Map.of("old", oldKek)));
+    private final BoundCodecFactory<Long, byte[]> during =
+        bound(new JceDataKeyProvider("new", Map.of("old", oldKek, "new", newKek)));
+    private final BoundCodecFactory<Long, byte[]> after =
+        bound(new JceDataKeyProvider("new", Map.of("new", newKek)));
+
+    private static BoundCodecFactory<Long, byte[]> bound(DataKeyProvider provider) {
+      return EnvelopeCodec.builder(provider)
+          .buildBoundFactory(EnvelopeCodecBoundFactoryTest::orderAad);
+    }
+
+    @Test
+    void lets_the_old_key_be_removed() {
+      byte[] stored = before.create(1L).encode(PAYLOAD);
+      Codec<byte[]> row = during.create(1L);
+
+      byte[] fresh = row.encode(row.decode(stored));
+
+      Codec<byte[]> withoutOldKey = after.create(1L);
+      assertThat(withoutOldKey.decode(fresh)).isEqualTo(PAYLOAD);
+      assertThatExceptionOfType(DecryptionException.class)
+          .isThrownBy(() -> withoutOldKey.decode(stored));
+    }
+
+    @Test
+    void keeps_the_value_bound_to_its_row() {
+      byte[] stored = before.create(1L).encode(PAYLOAD);
+      Codec<byte[]> row = during.create(1L);
+      byte[] fresh = row.encode(row.decode(stored));
+      Codec<byte[]> other = after.create(2L);
+
+      assertThatExceptionOfType(DecryptionException.class).isThrownBy(() -> other.decode(fresh));
     }
   }
 

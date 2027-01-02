@@ -48,34 +48,34 @@ classPath:
 - {name: org.jwcarman.codec.autoconfigure.CodecAutoConfigurationTest$Object_mapper_reuse$1,
   hash: 44721206, hierarchicalHash: 145b7fd98}
 - {name: org.jwcarman.codec.autoconfigure.CodecBackend, hash: 3545931972, hierarchicalHash: d35aa0c4}
-- {name: org.jwcarman.codec.autoconfigure.CodecFactoryAutoConfiguration, hash: 861677425,
-  hierarchicalHash: 335c2771}
-- {name: org.jwcarman.codec.autoconfigure.CodecFactoryAutoConfigurationTest, hash: 653350385,
-  hierarchicalHash: 26f155f1}
-- {name: org.jwcarman.codec.autoconfigure.CodecFactoryAutoConfigurationTest$1, hash: 2484821265,
-  hierarchicalHash: bb0cb302}
+- {name: org.jwcarman.codec.autoconfigure.CodecFactoryAutoConfiguration, hash: 2422949060,
+  hierarchicalHash: 906b44c4}
+- {name: org.jwcarman.codec.autoconfigure.CodecFactoryAutoConfigurationTest, hash: 818606940,
+  hierarchicalHash: 30caf35c}
+- {name: org.jwcarman.codec.autoconfigure.CodecFactoryAutoConfigurationTest$1, hash: 2550160663,
+  hierarchicalHash: c8cb5073}
 - {name: org.jwcarman.codec.autoconfigure.CodecFactoryAutoConfigurationTest$A_backend_of_the_applications_own,
-  hash: 608408602, hierarchicalHash: 4b34ea0b}
+  hash: 1635816501, hierarchicalHash: 924b8791}
 - {name: org.jwcarman.codec.autoconfigure.CodecFactoryAutoConfigurationTest$A_backend_on_the_classpath,
-  hash: 1736037237, hierarchicalHash: 8e6b2966}
+  hash: 2309149578, hierarchicalHash: ba6dc6e6}
 - {name: org.jwcarman.codec.autoconfigure.CodecFactoryAutoConfigurationTest$A_customizer,
-  hash: 430976784, hierarchicalHash: 40a18501}
+  hash: 2570989367, hierarchicalHash: ca092293}
 - {name: org.jwcarman.codec.autoconfigure.CodecFactoryAutoConfigurationTest$A_factory_of_the_applications_own,
-  hash: 401971695, hierarchicalHash: 3ee6efe0}
+  hash: 3592526100, hierarchicalHash: 106ec8c70}
 - {name: org.jwcarman.codec.autoconfigure.CodecFactoryAutoConfigurationTest$Customizers,
-  hash: 3610152224, hierarchicalHash: fe1fe311}
+  hash: 3696659749, hierarchicalHash: 10d218081}
 - {name: org.jwcarman.codec.autoconfigure.CodecFactoryAutoConfigurationTest$Marking,
-  hash: 602741871, hierarchicalHash: 4ade7260}
-- {name: org.jwcarman.codec.autoconfigure.CodecFactoryAutoConfigurationTest$Named, hash: 3299371510,
-  hierarchicalHash: eb99bfe7}
+  hash: 963976315, hierarchicalHash: 6a400fd7}
+- {name: org.jwcarman.codec.autoconfigure.CodecFactoryAutoConfigurationTest$Named, hash: 3410127356,
+  hierarchicalHash: fc0d5d58}
 - {name: org.jwcarman.codec.autoconfigure.CodecFactoryAutoConfigurationTest$Named$1,
-  hash: 3878671161, hierarchicalHash: 1abd83d2f}
+  hash: 3916813116, hierarchicalHash: 1b4b83d38}
 - {name: org.jwcarman.codec.autoconfigure.CodecFactoryAutoConfigurationTest$PrimaryBackend,
-  hash: 131945831, hierarchicalHash: 2eceab58}
+  hash: 166090090, hierarchicalHash: 3ab148c6}
 - {name: org.jwcarman.codec.autoconfigure.CodecFactoryAutoConfigurationTest$PrimaryCustomizers,
-  hash: 4049775049, hierarchicalHash: 11853ffba}
+  hash: 4137593294, hierarchicalHash: 127699d2a}
 - {name: org.jwcarman.codec.autoconfigure.CodecFactoryAutoConfigurationTest$Without_a_bound_transform,
-  hash: 807999507, hierarchicalHash: 571a6e04}
+  hash: 1420499339, hierarchicalHash: 85760ce7}
 - {name: org.jwcarman.codec.autoconfigure.CodecFactoryCustomizer, hash: 387473998, hierarchicalHash: 1718624e}
 - {name: org.jwcarman.codec.autoconfigure.CodecRedisCacheAutoConfiguration, hash: 2097479270,
   hierarchicalHash: 7d04fe66}
@@ -131,7 +131,7 @@ files:
   classes:
   - name: org.jwcarman.codec.autoconfigure.CodecFactoryAutoConfiguration
     mutants:
-    - line: 57
+    - line: 62
       method: codecFactoryCustomizer
       methodDesc: ()Lorg/jwcarman/codec/autoconfigure/CodecFactoryCustomizer;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -141,7 +141,7 @@ files:
       killingTestClass: org.jwcarman.codec.autoconfigure.CodecFactoryAutoConfigurationTest
       coveringTestClasses: [org.jwcarman.codec.autoconfigure.CodecAutoConfigurationTest,
         org.jwcarman.codec.autoconfigure.CodecFactoryAutoConfigurationTest, org.jwcarman.codec.autoconfigure.CodecRedisCacheAutoConfigurationTest]
-    - line: 57
+    - line: 62
       method: lambda$codecFactoryCustomizer$0
       methodDesc: (Lorg/jwcarman/codec/CodecFactory;)Lorg/jwcarman/codec/CodecFactory;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -151,7 +151,7 @@ files:
       killingTestClass: org.jwcarman.codec.autoconfigure.CodecFactoryAutoConfigurationTest
       coveringTestClasses: [org.jwcarman.codec.autoconfigure.CodecAutoConfigurationTest,
         org.jwcarman.codec.autoconfigure.CodecFactoryAutoConfigurationTest, org.jwcarman.codec.autoconfigure.CodecRedisCacheAutoConfigurationTest]
-    - line: 68
+    - line: 73
       method: boundCodecFactoryCustomizer
       methodDesc: ()Lorg/jwcarman/codec/autoconfigure/BoundCodecFactoryCustomizer;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -161,7 +161,7 @@ files:
       killingTestClass: org.jwcarman.codec.autoconfigure.CodecFactoryAutoConfigurationTest
       coveringTestClasses: [org.jwcarman.codec.autoconfigure.CodecAutoConfigurationTest,
         org.jwcarman.codec.autoconfigure.CodecFactoryAutoConfigurationTest, org.jwcarman.codec.autoconfigure.CodecRedisCacheAutoConfigurationTest]
-    - line: 68
+    - line: 73
       method: lambda$boundCodecFactoryCustomizer$0
       methodDesc: (Lorg/jwcarman/codec/BoundCodecFactory;)Lorg/jwcarman/codec/BoundCodecFactory;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -171,7 +171,7 @@ files:
       killingTestClass: org.jwcarman.codec.autoconfigure.CodecFactoryAutoConfigurationTest
       coveringTestClasses: [org.jwcarman.codec.autoconfigure.CodecAutoConfigurationTest,
         org.jwcarman.codec.autoconfigure.CodecFactoryAutoConfigurationTest, org.jwcarman.codec.autoconfigure.CodecRedisCacheAutoConfigurationTest]
-    - line: 82
+    - line: 87
       method: codecFactory
       methodDesc: (Lorg/jwcarman/codec/autoconfigure/CodecBackend;Lorg/jwcarman/codec/autoconfigure/CodecFactoryCustomizer;)Lorg/jwcarman/codec/CodecFactory;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -181,7 +181,7 @@ files:
       killingTestClass: org.jwcarman.codec.autoconfigure.CodecFactoryAutoConfigurationTest
       coveringTestClasses: [org.jwcarman.codec.autoconfigure.CodecAutoConfigurationTest,
         org.jwcarman.codec.autoconfigure.CodecFactoryAutoConfigurationTest, org.jwcarman.codec.autoconfigure.CodecRedisCacheAutoConfigurationTest]
-    - line: 102
+    - line: 107
       method: lambda$boundCodecFactory$0
       methodDesc: (Lorg/jwcarman/codec/CodecFactory;)Lorg/jwcarman/codec/autoconfigure/CodecBackend;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -191,7 +191,7 @@ files:
       killingTestClass: org.jwcarman.codec.autoconfigure.CodecFactoryAutoConfigurationTest
       coveringTestClasses: [org.jwcarman.codec.autoconfigure.CodecAutoConfigurationTest,
         org.jwcarman.codec.autoconfigure.CodecFactoryAutoConfigurationTest]
-    - line: 107
+    - line: 112
       method: boundCodecFactory
       methodDesc: (Lorg/springframework/beans/factory/ObjectProvider;Lorg/jwcarman/codec/CodecFactory;Lorg/jwcarman/codec/autoconfigure/BoundCodecFactoryCustomizer;)Lorg/jwcarman/codec/BoundCodecFactory;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -201,7 +201,7 @@ files:
       killingTestClass: org.jwcarman.codec.autoconfigure.CodecFactoryAutoConfigurationTest
       coveringTestClasses: [org.jwcarman.codec.autoconfigure.CodecAutoConfigurationTest,
         org.jwcarman.codec.autoconfigure.CodecFactoryAutoConfigurationTest, org.jwcarman.codec.autoconfigure.CodecRedisCacheAutoConfigurationTest]
-    - line: 107
+    - line: 112
       method: boundCodecFactory
       methodDesc: (Lorg/springframework/beans/factory/ObjectProvider;Lorg/jwcarman/codec/CodecFactory;Lorg/jwcarman/codec/autoconfigure/BoundCodecFactoryCustomizer;)Lorg/jwcarman/codec/BoundCodecFactory;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -211,7 +211,7 @@ files:
       killingTestClass: org.jwcarman.codec.autoconfigure.CodecFactoryAutoConfigurationTest
       coveringTestClasses: [org.jwcarman.codec.autoconfigure.CodecAutoConfigurationTest,
         org.jwcarman.codec.autoconfigure.CodecFactoryAutoConfigurationTest, org.jwcarman.codec.autoconfigure.CodecRedisCacheAutoConfigurationTest]
-    - line: 107
+    - line: 112
       method: boundCodecFactory
       methodDesc: (Lorg/springframework/beans/factory/ObjectProvider;Lorg/jwcarman/codec/CodecFactory;Lorg/jwcarman/codec/autoconfigure/BoundCodecFactoryCustomizer;)Lorg/jwcarman/codec/BoundCodecFactory;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator

@@ -38,13 +38,14 @@ import org.jwcarman.codec.InvalidPayloadException;
  * }</pre>
  *
  * <p>Each {@link Binding} becomes a Bulla kind: its record name is the purpose, and each field is a
- * context entry. Values are not signed. For a signed kind, or one that still reads values written
- * under an earlier context, write the kind yourself and use {@link BullaBoundCodec#of}. To use
- * Bulla directly on the same values, see {@link #kindFor}.
+ * context entry. Bulla writes numbers and UUIDs as text, so it does not tell the number 7 from the
+ * text "7": give each record name one set of field types. Values are not signed. For a signed kind,
+ * or one that still reads values written under an earlier context, write the kind yourself and use
+ * {@link BullaBoundCodec#of}. To use Bulla directly on the same values, see {@link #kindFor}.
  *
  * <p>Bulla allows one kind for each purpose. A binding can be used for any number of codecs, but a
- * second binding with the same record name is refused with a {@link ConfigurationException}, even
- * if it looks the same. That is why a binding should be a constant.
+ * second binding with the same record name is refused with a {@link ConfigurationException}, and
+ * may be even if it looks the same. That is why a binding should be a constant.
  *
  * <p>Encoding and decoding fail as described on {@link BullaBoundCodec}. In particular,
  * <strong>never delete or overwrite data because decoding threw {@link
@@ -82,7 +83,12 @@ public final class BullaBoundTransform implements BoundTransform {
    */
   @Override
   public <R> BoundCodec<R, byte[]> create(Binding<R> binding) {
-    return BullaBoundCodec.of(bulla, kindFor(binding));
+    BoundCodec<R, byte[]> sealed = BullaBoundCodec.of(bulla, kindFor(binding));
+    return ref -> {
+      // Applies the binding's own rules, so that a ref is refused alike by every module.
+      binding.encode(ref);
+      return sealed.bind(ref);
+    };
   }
 
   /**

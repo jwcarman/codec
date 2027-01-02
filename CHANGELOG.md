@@ -23,7 +23,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   order, and the bytes stay the same
 - Spring Boot: each backend's auto-configuration registers a `CodecBackend`, and the new
   `CodecFactoryAutoConfiguration` makes the `CodecFactory` from it. Auto-configuration that needs
-  a `CodecFactory` should run after that one
+  a `CodecFactory` must be ordered after that one: ordered only after a backend's, a
+  `@ConditionalOnBean(CodecFactory.class)` no longer matches, and nothing reports it
+- Spring Boot: the auto-configured `CodecFactory` bean is always named `codecFactory`, not
+  `jacksonCodecFactory` and so on. Inject it by type, or update the name
 
 ### Added
 - `BoundCodecFactory`: a library can ask for bound codecs for any type, with its own type of ref,

@@ -260,6 +260,13 @@ class CodecFactoryAutoConfigurationTest {
     }
 
     @Test
+    void can_be_one_of_several_beside_a_backend_for_the_bound_one() {
+      own.withBean("other", CodecFactory.class, () -> new Named("other"))
+          .withBean(CodecBackend.class, () -> new CodecBackend(new Named("mine")))
+          .run(context -> assertThat(bound(context)).isEqualTo("mine+bound"));
+    }
+
+    @Test
     void can_be_a_bound_one() {
       BoundCodecFactory mine = new Named("mine").asBound();
 

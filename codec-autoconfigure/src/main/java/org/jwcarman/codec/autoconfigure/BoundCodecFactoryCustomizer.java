@@ -16,6 +16,7 @@
 package org.jwcarman.codec.autoconfigure;
 
 import org.jwcarman.codec.BoundCodecFactory;
+import org.jwcarman.codec.CodecFactory;
 
 /**
  * Adjusts the auto-configured {@link BoundCodecFactory} before it becomes a bean, whichever backend
@@ -30,8 +31,11 @@ import org.jwcarman.codec.BoundCodecFactory;
  * }
  * }
  *
- * <p>It starts from the {@link CodecBackend}. What {@link CodecFactoryCustomizer} adds to plain
- * codecs is not included, so that encrypting caches does not encrypt records twice.
+ * <p>It starts from the {@link CodecBackend}, or if there is none, from the application's own
+ * {@link CodecFactory}, steps included. A {@code BoundCodecFactory} bean the application defines
+ * itself is not customized, so it does not get encryption added here. What {@link
+ * CodecFactoryCustomizer} adds to plain codecs is not included, so that encrypting caches does not
+ * encrypt records twice.
  *
  * <p>There can be only one, or one marked {@link org.springframework.context.annotation.Primary}:
  * otherwise the application does not start. The order of steps decides what the stored bytes look

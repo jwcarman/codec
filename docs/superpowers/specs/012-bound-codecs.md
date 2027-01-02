@@ -119,8 +119,9 @@ static final Binding<InvoiceRef> INVOICE =
   a record. Anything that can change, such as a title, must not be a field.
 - **The limits are the strictest of our encryption modules,** so a binding that works with one
   works with all. They are Bulla's: a record name is printable, without spaces, at most 128
-  bytes and not `raw`; a field name is not blank and not `purpose`; a text value is not blank.
-  At most 31 fields.
+  bytes and not `raw`; there are at most 31 fields; a field name is not blank, not `purpose`
+  and, our own limit, at most 128 bytes; a text value is not blank. The canonical bytes are at
+  most 3,500, which keeps Bulla's own form of the same binding within its 4,096.
 - A repeated or invalid name is an `IllegalArgumentException` where it is declared. A binding
   with no fields is an `IllegalStateException` from `BoundCodecFactory.create`. A null ref or
   value is a `NullPointerException`, and a blank text value an `IllegalArgumentException`, when
@@ -203,7 +204,7 @@ public interface BoundCodecFactoryCustomizer {
 | several `CodecBackend`s, one `@Primary` | the primary + customizer | the primary + customizer |
 | several `CodecBackend`s, none `@Primary` | startup fails | startup fails |
 | a `CodecFactory` | that, as is (as in 0.13.0) | starts from that + customizer |
-| several `CodecFactory`s, none `@Primary` | chosen by qualifier, as in 0.13.0 | no bean |
+| several `CodecFactory`s, none `@Primary`, and no `CodecBackend` | chosen by qualifier, as in 0.13.0 | no bean |
 | a `CodecFactory` and a `CodecBackend` | the `CodecFactory`, as is | the `CodecBackend` + customizer |
 
 If an application's own `CodecFactory` already encrypts, records would be encrypted twice. The

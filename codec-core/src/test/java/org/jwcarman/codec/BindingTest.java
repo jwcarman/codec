@@ -158,6 +158,16 @@ class BindingTest {
     }
 
     @Test
+    void refuses_a_field_name_over_128_bytes() {
+      Binding<Ref> binding = Binding.of("acme.invoice", Ref.class);
+      String longest = "é".repeat(64);
+      String tooLong = longest + "a";
+
+      assertThat(binding.field(longest, Ref::tenant).fields()).hasSize(1);
+      assertThatIllegalArgumentException().isThrownBy(() -> binding.field(tooLong, Ref::tenant));
+    }
+
+    @Test
     void refuses_a_repeated_field_name_whatever_its_type() {
       assertThatIllegalArgumentException()
           .isThrownBy(() -> INVOICE.longField("tenant", Ref::number))
@@ -223,6 +233,20 @@ class BindingTest {
       assertThatIllegalArgumentException()
           .isThrownBy(() -> INVOICE.encode(blank))
           .withMessage("field tenant of binding acme.invoice must not be blank");
+    }
+
+    @Test
+    void must_not_come_to_more_than_3500_bytes() {
+      Binding<String> binding = Binding.of("acme.text", String.class).field("t", text -> text);
+      int others = binding.encode("a").length - 1;
+      String longest = "a".repeat(3500 - others);
+      String tooLong = longest + "a";
+
+      assertThat(binding.encode(longest)).hasSize(3500);
+      assertThatIllegalArgumentException()
+          .isThrownBy(() -> binding.encode(tooLong))
+          .withMessage(
+              "binding acme.text comes to 3501 bytes for this ref; at most 3500 are allowed");
     }
 
     /** Lenient UTF-8 would turn this into "?", the same bytes as another tenant's. */

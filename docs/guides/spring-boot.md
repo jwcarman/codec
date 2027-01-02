@@ -140,7 +140,8 @@ InvoiceStore invoiceStore(BoundCodecFactoryCustomizer customizer) {
 }
 ```
 
-Run auto-configuration of your own after `CodecFactoryAutoConfiguration`.
+Order auto-configuration of your own after `CodecFactoryAutoConfiguration`. Otherwise
+`@ConditionalOnBean(CodecFactory.class)` does not match, and nothing reports it.
 
 ## Overriding
 
@@ -160,8 +161,11 @@ If you define several, mark one `@Primary`.
 
 A `CodecFactory` bean of your own is used as it is, without its customizer, and
 `BoundCodecFactory` starts from it, steps included. If it already encrypts, records would be
-encrypted twice: define a `CodecBackend` instead. With several `CodecFactory` beans and none
-`@Primary`, there is no `BoundCodecFactory` bean.
+encrypted twice: define a `CodecBackend` instead. With several `CodecFactory` beans, none
+`@Primary`, and no `CodecBackend`, there is no `BoundCodecFactory` bean.
+
+A `BoundCodecFactory` bean of your own is used as it is too: a `BoundCodecFactoryCustomizer`, and any
+encryption it adds, is not applied to it.
 
 ## Bean reuse
 

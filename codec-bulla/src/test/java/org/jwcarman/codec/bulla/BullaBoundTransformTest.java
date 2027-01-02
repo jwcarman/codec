@@ -18,7 +18,10 @@ package org.jwcarman.codec.bulla;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.assertj.core.api.Assertions.assertThatIllegalStateException;
+import static org.assertj.core.api.Assertions.assertThatNullPointerException;
 
+import java.util.Base64;
+import java.util.HexFormat;
 import java.util.List;
 import java.util.UUID;
 import java.util.function.Function;
@@ -32,6 +35,7 @@ import org.jwcarman.bulla.Bulla;
 import org.jwcarman.bulla.ByteKind;
 import org.jwcarman.bulla.Envelope;
 import org.jwcarman.bulla.Kind;
+import org.jwcarman.bulla.config.KeyConfig;
 import org.jwcarman.bulla.error.ConfigurationException;
 import org.jwcarman.bulla.refresh.RefreshOutcome;
 import org.jwcarman.bulla.test.TestBulla;
@@ -151,10 +155,41 @@ class BullaBoundTransformTest {
     assertThat(byKind.decode(REF, stored)).containsExactly(1, 2, 3);
   }
 
+  /**
+   * Written by codec-bulla 0.13.0 with a kind. If this fails, the change is wrong, not the test.
+   */
   @Test
-  void a_second_binding_with_the_same_name_is_refused() {
+  void data_written_by_0_13_0_is_still_read() {
+    String secret = Base64.getEncoder().encodeToString(new byte[32]);
+    Bulla same =
+        Bulla.builder()
+            .deployment("test")
+            .key(KeyConfig.local("main", "main-2027", secret))
+            .sealKeys("main")
+            .build();
+    byte[] stored =
+        HexFormat.of()
+            .parseHex(
+                "8942554c0100000000d901124145532d3235362d47434d2d5348413235360001000014d6"
+                    + "4f3243769d2004ea323bfb777926549bccc859140285b0b1b7d4888eb1f006c6c758fdef"
+                    + "0ee701114c4f43414c2d484b44462d53484132353600096d61696e2d3230323700010473"
+                    + "616c7400205d4161a858af2c4cec738732346b68fb50e2f130c9c14a9bf9126d603d168c"
+                    + "f00b7063a9f2d642317ab9007fbdddbb2add0831331b8926bceb1e89cc53e7a1be18d44b"
+                    + "ad7c72e902132db417cc00391700203fe74248b18e58ecfb05a77f230dee41d73459f0cb"
+                    + "00fe19ed65009e647dda4bb3c411d2a80af6c4a857f6bcf777b6431ddc3d");
+
+    BoundCodec<InvoiceRef, byte[]> codec = BullaBoundTransform.of(same).create(INVOICE);
+
+    assertThat(codec.decode(REF, stored)).containsExactly(1, 2, 3);
+  }
+
+  @Test
+  void a_second_binding_is_refused_even_if_it_looks_the_same() {
     Binding<InvoiceRef> copy =
-        Binding.of("acme.invoice", InvoiceRef.class).field("other", InvoiceRef::tenant);
+        Binding.of("acme.invoice", InvoiceRef.class)
+            .field("tenant", InvoiceRef::tenant)
+            .longField("number", InvoiceRef::number)
+            .uuidField("id", InvoiceRef::id);
 
     assertThatExceptionOfType(ConfigurationException.class)
         .isThrownBy(() -> codecs.create(Invoice.class, copy));
@@ -170,6 +205,28 @@ class BullaBoundTransformTest {
     BoundCodec<InvoiceRef, Invoice> many = codecs.create(Invoice.class, binding);
 
     assertThat(many.decode(REF, many.encode(REF, LAMP))).isEqualTo(LAMP);
+  }
+
+  /** The shortest values that reach Binding's limit are the ones that Bulla's form adds most to. */
+  @Test
+  void a_binding_can_be_as_long_as_it_allows() {
+    UUID uuid = new UUID(-1, -1);
+    Binding<String> binding = Binding.of("acme.long", String.class).field("text", text -> text);
+    for (int i = 1; i <= 30; i++) {
+      binding = binding.uuidField("f" + i, _ -> uuid);
+    }
+    String longest = "a".repeat(3500 - binding.encode("a").length + 1);
+    BoundCodec<String, Invoice> codec = codecs.create(Invoice.class, binding);
+
+    assertThat(codec.decode(longest, codec.encode(longest, LAMP))).isEqualTo(LAMP);
+  }
+
+  @Test
+  void a_ref_the_binding_refuses_is_refused_when_it_is_bound() {
+    BoundCodec<InvoiceRef, byte[]> step = BullaBoundTransform.of(bulla).create(INVOICE);
+    InvoiceRef noTenant = new InvoiceRef(null, 7, ID);
+
+    assertThatNullPointerException().isThrownBy(() -> step.bind(noTenant));
   }
 
   @Test

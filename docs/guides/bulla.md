@@ -110,8 +110,8 @@ public class OrderStore {
 
 The `Binding` is what ties a value to its order.
 [A codec for each record](composition.md#a-codec-for-each-record) explains what to put in it and
-why it must not change. Declare it once, as a constant: Bulla allows one kind for each purpose, so
-a second `Binding` with the same record name is refused, even if it looks the same.
+why it must not change. Declare it once, as a constant: Bulla allows one kind for each purpose, and
+may refuse a second `Binding` with the same record name even if it looks the same.
 
 With Spring Boot, set the encryption up once for every library that uses bound codecs, in a
 [customizer](spring-boot.md#customizing):
@@ -126,7 +126,9 @@ BoundCodecFactoryCustomizer records(Bulla bulla) {
 ### With a kind of your own
 
 A `Binding` becomes a Bulla kind: the record name is its purpose, and each field a context entry.
-Values are not signed. To sign them, or to keep reading values written under an earlier context,
+Bulla
+writes numbers and UUIDs as text, so unlike `codec-crypto` it does not tell the number 7 from the
+text `7`: give each record name one set of field types. Values are not signed. To sign them, or to keep reading values written under an earlier context,
 write the kind yourself. The result is a `BoundCodec` for one type of ref:
 
 ```java

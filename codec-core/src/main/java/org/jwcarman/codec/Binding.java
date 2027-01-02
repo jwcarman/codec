@@ -58,8 +58,12 @@ import java.util.function.ToLongFunction;
 public final class Binding<R> {
 
   private static final int FORMAT_VERSION = 1;
-  private static final int MAX_RECORD_NAME_BYTES = 128;
+  private static final int MAX_NAME_BYTES = 128;
   private static final int MAX_FIELDS = 31;
+
+  /** Low enough that every encryption module can take the same binding in its own form. */
+  private static final int MAX_ENCODED_BYTES = 3500;
+
   private static final int LENGTH_BYTES = Integer.BYTES;
 
   /**
@@ -149,9 +153,9 @@ public final class Binding<R> {
       throw new IllegalArgumentException(
           "a record name must not be empty, and must be printable without spaces");
     }
-    if (utf8(recordName, "the record name").length > MAX_RECORD_NAME_BYTES) {
+    if (utf8(recordName, "the record name").length > MAX_NAME_BYTES) {
       throw new IllegalArgumentException(
-          "a record name must be at most " + MAX_RECORD_NAME_BYTES + " bytes in UTF-8");
+          "a record name must be at most " + MAX_NAME_BYTES + " bytes in UTF-8");
     }
     if (recordName.equals("raw")) {
       throw new IllegalArgumentException("'raw' is reserved and cannot be a record name");
@@ -162,7 +166,8 @@ public final class Binding<R> {
   /**
    * Adds a field with text for a value, which must not be blank.
    *
-   * @param name the field's name; not blank, not {@code purpose}, and not used already
+   * @param name the field's name; at most 128 bytes, not blank, not {@code purpose}, and not used
+   *     already
    * @param value reads the value from a ref
    * @return a binding with the field added
    * @throws IllegalArgumentException if {@code name} is not allowed, or there are 31 fields already
@@ -174,7 +179,8 @@ public final class Binding<R> {
   /**
    * Adds a field with a whole number for a value.
    *
-   * @param name the field's name; not blank, not {@code purpose}, and not used already
+   * @param name the field's name; at most 128 bytes, not blank, not {@code purpose}, and not used
+   *     already
    * @param value reads the value from a ref
    * @return a binding with the field added
    * @throws IllegalArgumentException if {@code name} is not allowed, or there are 31 fields already
@@ -186,7 +192,8 @@ public final class Binding<R> {
   /**
    * Adds a field with a UUID for a value.
    *
-   * @param name the field's name; not blank, not {@code purpose}, and not used already
+   * @param name the field's name; at most 128 bytes, not blank, not {@code purpose}, and not used
+   *     already
    * @param value reads the value from a ref
    * @return a binding with the field added
    * @throws IllegalArgumentException if {@code name} is not allowed, or there are 31 fields already
@@ -200,7 +207,10 @@ public final class Binding<R> {
     if (name.isBlank()) {
       throw new IllegalArgumentException("a field name must not be blank");
     }
-    utf8(name, "a field name");
+    if (utf8(name, "a field name").length > MAX_NAME_BYTES) {
+      throw new IllegalArgumentException(
+          "a field name must be at most " + MAX_NAME_BYTES + " bytes in UTF-8");
+    }
     if (name.equals("purpose")) {
       throw new IllegalArgumentException("'purpose' is reserved and cannot be a field name");
     }
@@ -255,7 +265,8 @@ public final class Binding<R> {
    * @param ref the ref to read the fields from
    * @return the bytes
    * @throws NullPointerException if {@code ref} or a value is null
-   * @throws IllegalArgumentException if a text value is blank or not valid Unicode
+   * @throws IllegalArgumentException if a text value is blank or not valid Unicode, or the result
+   *     would be more than 3,500 bytes
    * @throws IllegalStateException if there are no fields
    */
   public byte[] encode(R ref) {
@@ -268,7 +279,18 @@ public final class Binding<R> {
       addSized(parts, utf8(field.name(), "a field name"));
       addValue(parts, field, ref);
     }
-    ByteBuffer bytes = ByteBuffer.allocate(parts.stream().mapToInt(part -> part.length).sum());
+    int size = parts.stream().mapToInt(part -> part.length).sum();
+    if (size > MAX_ENCODED_BYTES) {
+      throw new IllegalArgumentException(
+          "binding "
+              + recordName
+              + " comes to "
+              + size
+              + " bytes for this ref; at most "
+              + MAX_ENCODED_BYTES
+              + " are allowed");
+    }
+    ByteBuffer bytes = ByteBuffer.allocate(size);
     parts.forEach(bytes::put);
     return bytes.array();
   }

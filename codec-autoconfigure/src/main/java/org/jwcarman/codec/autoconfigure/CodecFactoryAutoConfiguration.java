@@ -20,10 +20,12 @@ import org.jwcarman.codec.BoundCodecFactory;
 import org.jwcarman.codec.CodecFactory;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
+import org.springframework.boot.autoconfigure.condition.AnyNestedCondition;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnSingleCandidate;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Conditional;
 
 /**
  * Creates the {@link CodecFactory} and {@link BoundCodecFactory} beans from the {@link
@@ -88,20 +90,34 @@ public class CodecFactoryAutoConfiguration {
    * {@link CodecFactory} where that takes the backend's place.
    *
    * @param backend the application's backend, if there is one
-   * @param codecs the codec factory
+   * @param codecs the codec factory, used if there is no backend
    * @param customizer what the application adjusts about the factory
    * @return the bound codec factory
    */
   @Bean
-  @ConditionalOnSingleCandidate(CodecFactory.class)
+  @Conditional(BackendOrSingleFactory.class)
   @ConditionalOnMissingBean
   public BoundCodecFactory boundCodecFactory(
       ObjectProvider<CodecBackend> backend,
-      CodecFactory codecs,
+      ObjectProvider<CodecFactory> codecs,
       BoundCodecFactoryCustomizer customizer) {
-    CodecBackend start = backend.getIfAvailable(() -> new CodecBackend(codecs));
+    CodecBackend start = backend.getIfAvailable(() -> new CodecBackend(codecs.getObject()));
     return Objects.requireNonNull(
         customizer.customize(start.codecs().asBound()),
         "a BoundCodecFactoryCustomizer must not return null");
+  }
+
+  /** With several factories and no backend, nothing says which one to start from. */
+  static class BackendOrSingleFactory extends AnyNestedCondition {
+
+    BackendOrSingleFactory() {
+      super(ConfigurationPhase.REGISTER_BEAN);
+    }
+
+    @ConditionalOnBean(CodecBackend.class)
+    static class Backend {}
+
+    @ConditionalOnSingleCandidate(CodecFactory.class)
+    static class SingleFactory {}
   }
 }

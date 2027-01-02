@@ -109,7 +109,11 @@ says what in it counts:
 
 Declare it once, as a constant, and do not change it while you have stored data. Encrypted data
 can only be read with the same record name, fields and values. Leave out anything that can
-change, such as a title.
+change, such as a title. Text has to match exactly: `é` can be written in Unicode as one character or
+as two, and the two do not match.
+
+A binding can have up to 31 fields, and come to 3,500 bytes for a ref, names included. Use ids, not
+long text.
 
 Take the ref from how you looked the record up, such as the key in your query. If it comes from
 something that whoever can change the value could change too, binding protects nothing.

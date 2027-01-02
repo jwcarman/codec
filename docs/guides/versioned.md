@@ -146,21 +146,24 @@ versioned codec for each record too. If only the encryption changes between vers
 version that step alone, then attach it once:
 
 ```java
-import org.jwcarman.codec.BoundCodecFactory;
+import org.jwcarman.codec.BoundCodec;
 import org.jwcarman.codec.versioned.VersionedCodec;
 
-BoundCodecFactory<Long, byte[]> encryption =
+BoundCodec<Long, byte[]> encryption =
     id -> VersionedCodec.<byte[]>builder()
-        .version(1, oldEncryption.create(id))
-        .version(2, newEncryption.create(id))
+        .version(1, oldEncryption.bind(id))
+        .version(2, newEncryption.bind(id))
         .writing(2)
         .build();
 
-BoundCodecFactory<Long, Order> orderCodecs = orderCodec.andThenBound(encryption);
+BoundCodec<Long, Order> orders = orderCodec.andThenBound(encryption);
 ```
 
+`oldEncryption` and `newEncryption` are each a `BoundCodec<Long, byte[]>`. A `BoundTransform`, such as
+`EnvelopeCodec.builder(provider).buildBound()`, makes one from a `Binding`: `transform.create(ORDER)`.
+
 If the backend or compression changes as well, version the whole codec the same way, with
-`VersionedCodec.<Order>builder()` and `.version(2, newOrders.create(id))`. A version that is
+`VersionedCodec.<Order>builder()` and `.version(2, newOrders.bind(id))`. A version that is
 not bound to a record is an ordinary codec: `.version(1, oldEncryption)`.
 
 !!! danger "An unbound version leaves every record open until it is removed"

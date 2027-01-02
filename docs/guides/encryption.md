@@ -77,43 +77,41 @@ which is what `JceDataKeyProvider` already does from its KEK map (see
 ## Tie a value to its record
 
 With one codec for a whole table, someone who can write to the database can copy one row's
-encrypted value into another row, and it decrypts without complaint. To prevent that, build
-a factory that gives each row a codec of its own:
+encrypted value into another row, and it decrypts without complaint. To prevent that, tie each
+value to its row:
 
 ```java
-import java.nio.charset.StandardCharsets;
+import org.jwcarman.codec.Binding;
+import org.jwcarman.codec.BoundCodec;
 import org.jwcarman.codec.BoundCodecFactory;
 import org.jwcarman.codec.crypto.EnvelopeCodec;
 import org.jwcarman.codec.transform.compress.GzipCodec;
 
-BoundCodecFactory<Long, Order> orderCodecs =       // once
-    codecFactory.create(Order.class)
-        .andThen(new GzipCodec())
-        .andThenBound(
-            EnvelopeCodec.builder(provider)
-                .buildBoundFactory((Long id) -> ("order:" + id).getBytes(StandardCharsets.UTF_8)));
+static final Binding<Long> ORDER =
+    Binding.of("acme.order", Long.class).longField("id", Long::longValue);
 
-byte[] stored = orderCodecs.create(orderId).encode(order);  // for each row
-Order restored = orderCodecs.create(orderId).decode(stored);
+// once, for everything the application stores
+BoundCodecFactory codecs =
+    codecFactory
+        .andThen(new GzipCodec())
+        .andThenBound(EnvelopeCodec.builder(provider).buildBound());
+BoundCodec<Long, Order> orders = codecs.create(Order.class, ORDER);
+
+// for each row
+byte[] stored = orders.encode(orderId, order);
+Order restored = orders.decode(orderId, stored);
 ```
 
-The function turns an id into the AAD for that row's codec. The AAD is checked on decode
-but not stored, so messages are no larger, and reading needs the same id as writing. Three
-rules for the function:
-
-- **Name the kind of data as well as the id.** With the id alone, order 42 and customer 42
-  could be swapped.
-- **Never let two records give the same bytes.** When joining several values, use a
-  separator that cannot appear in them: `"a" + "bc"` and `"ab" + "c"` are the same text.
-- **Keep it stable.** Changing its output makes everything already stored unreadable. Build it
-  from values such as numbers, strings and UUIDs, with a fixed charset, and not from the
-  `toString` of a class that does not define one: that differs after a restart.
-
-Take the id from how you looked the row up, such as the primary key in your query. If it comes
-from a column that someone who can change the value could change too, binding protects nothing.
+The record name and the fields become the AAD for that row. The AAD is checked on decode but not
+stored, so messages are no larger, and reading needs the same id as writing.
+[A codec for each record](composition.md#a-codec-for-each-record) explains `Binding`, what to put
+in it, and why it must not change.
 
 An older value of the same row still decodes, so this does not stop someone putting back a
-previous version of it. Decoding with the wrong id throws the same `DecryptionException` as tampering does.
+previous version of it. Decoding with the wrong id throws the same `DecryptionException` as
+tampering does.
+
+All rows share one strategy, so `BoundedDataKeyStrategy` still reuses data keys across them.
 
 Adding this to data that is already encrypted changes the format. If the stored
 data has a version header, use
@@ -122,10 +120,25 @@ about removing the old version. Data written by a bare `EnvelopeCodec` has no su
 so `VersionedCodec` rejects it: rewrite it once, reading with the old codec and writing with
 the new one.
 
-The factory's codecs share one strategy, so
-`BoundedDataKeyStrategy` still reuses data keys across rows.
-[A codec for each record](composition.md#a-codec-for-each-record) covers
-`BoundCodecFactory` in general.
+### With AAD of your own
+
+If stored data is already tied to other bytes, such as with 0.13.0's `buildBoundFactory`, pass the
+function that makes them. The result is a `BoundCodec` for one type of ref:
+
+```java
+import java.nio.charset.StandardCharsets;
+import org.jwcarman.codec.BoundCodec;
+
+BoundCodec<Long, byte[]> encryption =
+    EnvelopeCodec.builder(provider)
+        .buildBound((Long id) -> ("order:" + id).getBytes(StandardCharsets.UTF_8));
+
+BoundCodec<Long, Order> orders = codecFactory.create(Order.class).andThenBound(encryption);
+```
+
+What `Binding` does for you is then up to the function. It has to name the kind of data as well as
+the id, never give two records the same bytes (`"a" + "bc"` and `"ab" + "c"` are the same text),
+and never change.
 
 ## The envelope model
 
@@ -200,7 +213,8 @@ byte[] reencrypt(Codec<byte[]> row, Codec<byte[]> withoutOldKey, byte[] stored) 
 }
 ```
 
-Call it with `encryption.create(id)` and the same from a factory without the old key. Write the
+Call it with `encryption.bind(id)` and the same from a codec without the old key. For a
+`Binding`, `encryption` is `EnvelopeCodec.builder(provider).buildBound().create(ORDER)`. Write the
 result back only if the row has not changed since you read it, or the sweep can undo someone
 else's update:
 
@@ -214,7 +228,7 @@ databases cannot compare large binary columns; compare a version column there in
 - **Leave the value's own codec out of it.** Decoding to an `Order` and encoding that again
   drops every stored field that today's class does not have. If another step follows
   encryption, such as Base64, use the steps from encryption onward:
-  `encryption.create(id).andThen(Base64Codec.basic())`.
+  `encryption.bind(id).andThen(Base64Codec.basic())`.
 - **A reused data key can outlive step 2.** With `BoundedDataKeyStrategy` and a provider whose
   current key changes in place, such as an alias in a key service, new rows keep the old key
   until the data key expires. Restart the instances or wait for `maxAge` before step 3.

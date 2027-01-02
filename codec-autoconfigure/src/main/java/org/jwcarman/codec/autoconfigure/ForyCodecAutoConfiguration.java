@@ -18,7 +18,6 @@ package org.jwcarman.codec.autoconfigure;
 import org.apache.fory.ThreadSafeFory;
 import org.jwcarman.codec.CodecFactory;
 import org.jwcarman.codec.fory.ForyCodecFactory;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
@@ -50,16 +49,14 @@ public class ForyCodecAutoConfiguration {
   }
 
   /**
-   * Creates the factory around the application's {@link ThreadSafeFory} bean.
+   * Creates the backend around the application's {@link ThreadSafeFory} bean.
    *
    * @param fory the application's Fory instance
-   * @param customizers what the application adjusts about the factory
-   * @return the codec factory
+   * @return the backend
    */
   @Bean
-  @ConditionalOnMissingBean(CodecFactory.class)
-  public CodecFactory foryCodecFactory(
-      ThreadSafeFory fory, ObjectProvider<CodecFactoryCustomizer> customizers) {
-    return CodecFactoryCustomizers.customize(new ForyCodecFactory(fory), customizers);
+  @ConditionalOnMissingBean({CodecBackend.class, CodecFactory.class})
+  public CodecBackend foryCodecBackend(ThreadSafeFory fory) {
+    return new CodecBackend(new ForyCodecFactory(fory));
   }
 }

@@ -26,7 +26,7 @@ import org.springframework.context.annotation.Bean;
 
 /**
  * Auto-configures a {@link GsonCodecFactory} when the Gson backend is on the classpath and no other
- * {@link CodecFactory} bean exists. Yields to both Jackson backends.
+ * backend or {@link CodecFactory} bean exists. Yields to both Jackson backends.
  */
 @AutoConfiguration(
     after = {JacksonCodecAutoConfiguration.class, Jackson2CodecAutoConfiguration.class})
@@ -39,17 +39,14 @@ public class GsonCodecAutoConfiguration {
   }
 
   /**
-   * Creates the factory, reusing the application's {@link Gson} bean when one exists.
+   * Creates the backend, reusing the application's {@link Gson} bean when one exists.
    *
    * @param gson provider of the application's Gson instance, if any
-   * @param customizers what the application adjusts about the factory
-   * @return the codec factory
+   * @return the backend
    */
   @Bean
-  @ConditionalOnMissingBean(CodecFactory.class)
-  public CodecFactory gsonCodecFactory(
-      ObjectProvider<Gson> gson, ObjectProvider<CodecFactoryCustomizer> customizers) {
-    return CodecFactoryCustomizers.customize(
-        new GsonCodecFactory(gson.getIfAvailable(Gson::new)), customizers);
+  @ConditionalOnMissingBean({CodecBackend.class, CodecFactory.class})
+  public CodecBackend gsonCodecBackend(ObjectProvider<Gson> gson) {
+    return new CodecBackend(new GsonCodecFactory(gson.getIfAvailable(Gson::new)));
   }
 }

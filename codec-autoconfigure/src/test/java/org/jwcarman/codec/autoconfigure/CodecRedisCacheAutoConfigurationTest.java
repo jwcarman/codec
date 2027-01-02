@@ -43,7 +43,9 @@ class CodecRedisCacheAutoConfigurationTest {
       new ApplicationContextRunner()
           .withConfiguration(
               AutoConfigurations.of(
-                  JacksonCodecAutoConfiguration.class, CodecRedisCacheAutoConfiguration.class));
+                  JacksonCodecAutoConfiguration.class,
+                  CodecFactoryAutoConfiguration.class,
+                  CodecRedisCacheAutoConfiguration.class));
 
   private static RedisCacheManagerBuilder customized(
       RedisCacheManagerBuilderCustomizer customizer) {

@@ -54,45 +54,127 @@ be read with it. [Evolving Stored Formats](versioned.md) is how to change it lat
 
 ## A codec for each record
 
-Some transforms should differ for each record. Encryption is the usual one: bound to a
-record's id, a value copied into another record is refused instead of read. A
-`BoundCodecFactory<R, T>` creates those codecs. You give it a ref, such as an id, and it
-returns the codec for that ref. `andThenBound` adds such a step to a codec:
+Some steps should differ for each record. Encryption is the usual one: tied to a record, a
+value copied into another record is refused instead of read. Such a codec is *bound*, and
+needs to know the record every time:
+
+|       | One type           | Any type            |
+|-------|--------------------|---------------------|
+| Plain | `Codec<T>`         | `CodecFactory`      |
+| Bound | `BoundCodec<R, T>` | `BoundCodecFactory` |
 
 ```java
+import org.jwcarman.codec.Binding;
+import org.jwcarman.codec.BoundCodec;
 import org.jwcarman.codec.BoundCodecFactory;
 
-BoundCodecFactory<Long, byte[]> encryption = ...;  // codec-crypto or codec-bulla, see below
+record InvoiceRef(String tenant, long number) {}
 
-BoundCodecFactory<Long, Order> orderCodecs =       // once
-    codecFactory.create(Order.class)
-        .andThen(new GzipCodec())
-        .andThenBound(encryption);
+static final Binding<InvoiceRef> INVOICE =
+    Binding.of("acme-billing.invoice", InvoiceRef.class)
+        .field("tenant", InvoiceRef::tenant)
+        .longField("number", InvoiceRef::number);
 
-byte[] stored = orderCodecs.create(orderId).encode(order);  // for each record
-Order restored = orderCodecs.create(orderId).decode(stored);
+// once
+BoundCodecFactory codecs =
+    codecFactory.andThen(new GzipCodec()).andThenBound(encryption);
+BoundCodec<InvoiceRef, Invoice> invoices = codecs.create(Invoice.class, INVOICE);
+
+// for each record
+InvoiceRef ref = new InvoiceRef("acme", 2027001);
+byte[] stored = invoices.encode(ref, invoice);
+Invoice restored = invoices.decode(ref, stored);
 ```
 
-[`codec-crypto`](encryption.md#tie-a-value-to-its-record) and
-[`codec-bulla`](bulla.md#tie-a-value-to-its-record) both supply the encryption step. The
-steps chain in order, like any others:
+`encryption` comes from [`codec-crypto`](encryption.md#tie-a-value-to-its-record) or
+[`codec-bulla`](bulla.md#tie-a-value-to-its-record). Steps chain in order, like any others:
+`andThen` adds one that is the same for every record, and `andThenBound` one that differs.
 
-- `andThen(transform)` adds a step that is the same for every record.
-- `andThenBound(factory)` adds another that differs. `create(orderId)` gives the same id to
-  every bound step, so they must all take the same type of ref.
+!!! note "New in 0.14.0"
+    In 0.13.0, `BoundCodecFactory<R, T>` was the name of what is now `BoundCodec<R, T>`, and
+    `Binding` did not exist. The [changelog](https://github.com/jwcarman/codec/blob/main/CHANGELOG.md)
+    lists what to change.
 
-A library that stores values can accept a `BoundCodecFactory` and leave the encryption to
-the application. It is a functional interface, so an application that wants none passes a
-lambda that ignores the id:
+### What a value is tied to
+
+The *ref* is any object of yours that says which record a value belongs to. The `Binding`
+says what in it counts:
+
+- **The record name** keeps records of different kinds apart when their fields are equal, such
+  as an invoice and a receipt with the same number. Start it with a prefix of your own, because
+  two libraries that choose the same name and fields, and share keys, could have their records
+  swapped.
+- **The fields** are text, a `long` or a `UUID`. Their order does not matter, and values never
+  run together: tenant `ab` with id `c` is not tenant `a` with id `bc`.
+
+Declare it once, as a constant, and do not change it while you have stored data. Encrypted data
+can only be read with the same record name, fields and values. Leave out anything that can
+change, such as a title. Text has to match exactly: `é` can be written in Unicode as one character or
+as two, and the two do not match.
+
+A binding can have up to 31 fields, and come to 3,500 bytes for a ref, names included. Use ids, not
+long text.
+
+Take the ref from how you looked the record up, such as the key in your query. If it comes from
+something that whoever can change the value could change too, binding protects nothing.
+
+`invoices.bind(ref)` returns an ordinary `Codec<Invoice>` for one record, for code that takes one.
+
+## Taking codecs in a library
+
+A library that stores things should not decide how they are compressed or encrypted. Accept what
+fits, and let the application supply it:
+
+| Your library | Plain | Bound to a record |
+|---|---|---|
+| stores any type | `CodecFactory` | `BoundCodecFactory` |
+| stores one type | `Codec<T>` | `BoundCodec<R, T>` |
+
+`BoundCodecFactory` has no type parameter: you bring your own type of ref, and the application
+sets up encryption once for every library it uses.
 
 ```java
-public OrderStore(BoundCodecFactory<Long, Order> codecs) { ... }
+import org.jwcarman.codec.Binding;
+import org.jwcarman.codec.BoundCodec;
+import org.jwcarman.codec.BoundCodecFactory;
 
-new OrderStore(orderCodecs);       // encrypted, bound to each order
-new OrderStore(id -> orderCodec);  // the same codec for every order
+public class InvoiceStore {
+
+    public record InvoiceRef(String tenant, long number) {}
+
+    public static final Binding<InvoiceRef> BINDING =
+        Binding.of("acme-billing.invoice", InvoiceRef.class)
+            .field("tenant", InvoiceRef::tenant)
+            .longField("number", InvoiceRef::number);
+
+    private final BoundCodec<InvoiceRef, Invoice> codec;
+
+    public InvoiceStore(BoundCodecFactory codecs) {
+        this.codec = codecs.requireBoundStep().create(Invoice.class, BINDING);
+    }
+
+    byte[] toBytes(InvoiceRef ref, Invoice invoice) {
+        return codec.encode(ref, invoice);
+    }
+
+    Invoice fromBytes(InvoiceRef ref, byte[] stored) {
+        return codec.decode(ref, stored);
+    }
+}
 ```
 
-So a library cannot assume that the factory it is given protects anything.
+- **`requireBoundStep()`** makes the application fail at startup if nothing ties values to their
+  records. Leave it out if protection is optional. It cannot tell whether the step is encryption,
+  or whether it uses what it is given.
+- **Make the `Binding` public**, so that an application can move its data to a new key.
+
+**If your library must fix the backend**, build the codecs on your own and let the application
+add the rest, by taking a function from `BoundCodecFactory` to `BoundCodecFactory`. With Spring
+Boot, that is the [`BoundCodecFactoryCustomizer`](spring-boot.md#in-a-library) bean:
+
+```java
+BoundCodecFactory codecs = customizer.customize(new ProtobufCodecFactory().asBound());
+```
 
 !!! note "Not for caches or Kafka"
     Spring Data Redis and Kafka never tell a serializer which record a value belongs to, so

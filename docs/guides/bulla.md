@@ -77,50 +77,79 @@ still accepted.
 
 ```java
 import org.jwcarman.bulla.Bulla;
-import org.jwcarman.bulla.ByteKind;
-import org.jwcarman.bulla.Kind;
-import org.jwcarman.codec.BoundCodecFactory;
+import org.jwcarman.codec.Binding;
+import org.jwcarman.codec.BoundCodec;
 import org.jwcarman.codec.CodecFactory;
-import org.jwcarman.codec.bulla.BullaBoundCodecFactory;
+import org.jwcarman.codec.bulla.BullaBoundTransform;
 import org.jwcarman.codec.transform.compress.GzipCodec;
 
 public class OrderStore {
 
-    private static final ByteKind<Long> ORDER =
-        Kind.ofBytes("acme.order", Long.class).contextLong("order", Long::longValue).unsigned();
+    static final Binding<Long> ORDER =
+        Binding.of("acme.order", Long.class).longField("order", Long::longValue);
 
-    private final BoundCodecFactory<Long, Order> orderCodecs;
+    private final BoundCodec<Long, Order> orders;
 
     public OrderStore(CodecFactory codecs, Bulla bulla) {
-        this.orderCodecs =
-            codecs.create(Order.class)
+        this.orders =
+            codecs
                 .andThen(new GzipCodec())
-                .andThenBound(BullaBoundCodecFactory.of(bulla, ORDER));
+                .andThenBound(BullaBoundTransform.of(bulla))
+                .create(Order.class, ORDER);
     }
 
     public byte[] toBytes(Order order) {
-        return orderCodecs.create(order.id()).encode(order);
+        return orders.encode(order.id(), order);
     }
 
     public Order fromBytes(long id, byte[] stored) {
-        return orderCodecs.create(id).decode(stored);
+        return orders.decode(id, stored);
     }
 }
 ```
 
-The `contextLong` line is what ties a value to its order. A kind without a context entry
-compiles and works, but protects no better than [one codec for
-everything](#one-codec-for-everything), and nothing warns you. Take the id from how you
-looked the record up, such as the primary key in your query, never from a column that
-someone who can change the value could change too.
+The `Binding` is what ties a value to its order.
+[A codec for each record](composition.md#a-codec-for-each-record) explains what to put in it and
+why it must not change. Declare it once, as a constant: Bulla allows one kind for each purpose, and
+may refuse a second `Binding` with the same record name even if it looks the same.
 
-Create the factory once and ask it for a codec for each record. The id is needed to read as
-well as to write, and it is not stored in the bytes. The purpose (`acme.order`) and the
-context name (`order`) are part of what stored data depends on, so settle them before
-storing anything.
+With Spring Boot, set the encryption up once for every library that uses bound codecs, in a
+[customizer](spring-boot.md#customizing):
 
-[A codec for each record](composition.md#a-codec-for-each-record) covers
-`BoundCodecFactory` in general.
+```java
+@Bean
+BoundCodecFactoryCustomizer records(Bulla bulla) {
+    return codecs -> codecs.andThen(new GzipCodec()).andThenBound(BullaBoundTransform.of(bulla));
+}
+```
+
+### With a kind of your own
+
+A `Binding` becomes a Bulla kind: the record name is its purpose, and each field a context entry.
+Bulla
+writes numbers and UUIDs as text, so unlike `codec-crypto` it does not tell the number 7 from the
+text `7`: give each record name one set of field types. Values are not signed. To sign them, or to keep reading values written under an earlier context,
+write the kind yourself. The result is a `BoundCodec` for one type of ref:
+
+```java
+import org.jwcarman.bulla.ByteKind;
+import org.jwcarman.bulla.Kind;
+import org.jwcarman.codec.bulla.BullaBoundCodec;
+
+static final ByteKind<Long> SIGNED_ORDER =
+    Kind.ofBytes("acme.signed-order", Long.class)
+        .contextLong("order", Long::longValue)
+        .writtenBy("acme.order-service");
+
+BoundCodec<Long, Order> orders =
+    orderCodec.andThenBound(BullaBoundCodec.of(bulla, SIGNED_ORDER));
+```
+
+Here nothing warns you if the kind has no context entry. It works, but protects no better than
+[one codec for everything](#one-codec-for-everything).
+
+An unsigned kind reads what a `Binding` with the same name, fields and types wrote, and the
+reverse. So data written with 0.13.0's `BullaBoundCodecFactory` can move to a `Binding` as it is.
 
 ## One codec for everything
 
@@ -131,7 +160,7 @@ everything the auto-configured `CodecFactory` produces:
 ```java
 import org.jwcarman.bulla.Bulla;
 import org.jwcarman.codec.autoconfigure.CodecFactoryCustomizer;
-import org.jwcarman.codec.bulla.BullaBoundCodecFactory;
+import org.jwcarman.codec.bulla.BullaBoundCodec;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -140,7 +169,7 @@ public class EncryptionConfiguration {
 
     @Bean
     CodecFactoryCustomizer encrypted(Bulla bulla) {
-        return codecs -> codecs.andThen(BullaBoundCodecFactory.shared(bulla, "acme.cache"));
+        return codecs -> codecs.andThen(BullaBoundCodec.shared(bulla, "acme.cache"));
     }
 }
 ```
@@ -149,8 +178,8 @@ public class EncryptionConfiguration {
     Anyone who can write to the store can put one value in another's place, and it will be
     read without complaint. Bind values to their records wherever you know them.
 
-A purpose names one kind of value. Using the same one for `shared` and for a bound factory
-fails when the second is created. Both need a `Bulla` that can encrypt, even if you only
+A purpose names one kind of value. Using the same one for `shared` and for a `Binding`
+fails when the second is used. Both need a `Bulla` that can encrypt, even if you only
 read: one configured as open-only is refused at startup.
 
 ## When it fails
@@ -203,7 +232,7 @@ To retire a key, finish each step on every running instance before you start the
 
 Never sweep from an instance that has not finished step 2: it moves rows back to the old key.
 [Bulla's guide](https://jwcarman.org/bulla/guides/keeping-values-current/) explains the key
-settings. Its `Refresher` moves the rows, given the same kind and id as the codec:
+settings. Its `Refresher` moves the rows, given the same id as the codec and the kind behind the `Binding`:
 
 ```java
 import org.jwcarman.bulla.Envelope;
@@ -211,8 +240,9 @@ import org.jwcarman.bulla.Refresher;
 import org.jwcarman.bulla.error.RefusedException;
 import org.jwcarman.bulla.error.RejectedWriterException;
 import org.jwcarman.bulla.refresh.RefreshOutcome;
+import org.jwcarman.codec.bulla.BullaBoundTransform;
 
-Refresher<Long> refresher = bulla.refresher(ORDER);  // once
+Refresher<Long> refresher = bulla.refresher(BullaBoundTransform.kindFor(ORDER));  // once
 
 // for each row
 try {
@@ -256,26 +286,27 @@ Bulla cannot read `codec-crypto`'s messages, but
 step is versioned:
 
 ```java
-import java.nio.charset.StandardCharsets;
-import org.jwcarman.codec.BoundCodecFactory;
-import org.jwcarman.codec.bulla.BullaBoundCodecFactory;
+import org.jwcarman.codec.BoundCodec;
+import org.jwcarman.codec.bulla.BullaBoundTransform;
 import org.jwcarman.codec.crypto.EnvelopeCodec;
 import org.jwcarman.codec.versioned.VersionedCodec;
 
-BoundCodecFactory<Long, byte[]> before =
-    EnvelopeCodec.builder(provider)
-        .buildBoundFactory(id -> ("order:" + id).getBytes(StandardCharsets.UTF_8));
-BoundCodecFactory<Long, byte[]> after = BullaBoundCodecFactory.of(bulla, ORDER);
+BoundCodec<Long, byte[]> before =
+    EnvelopeCodec.builder(provider).buildBound().create(ORDER);
+BoundCodec<Long, byte[]> after = BullaBoundTransform.of(bulla).create(ORDER);
 
-BoundCodecFactory<Long, byte[]> encryption =
+BoundCodec<Long, byte[]> encryption =
     id -> VersionedCodec.<byte[]>builder()
-        .version(1, before.create(id))
-        .version(2, after.create(id))
+        .version(1, before.bind(id))
+        .version(2, after.bind(id))
         .writing(2)
         .build();
 
-BoundCodecFactory<Long, Order> orderCodecs = orderCodec.andThenBound(encryption);
+BoundCodec<Long, Order> orders = orderCodec.andThenBound(encryption);
 ```
+
+`before` must be tied to records exactly as the stored data is. If that was with a function of your
+own, pass it to [`buildBound`](encryption.md#with-aad-of-your-own).
 
 This works only if the stored data already has a version header; [re-encrypting the stored
 rows](encryption.md#re-encrypting-stored-data) then moves them all to version 2. Data written
@@ -303,7 +334,8 @@ equivalent.
 A `Codec` returns only the value. To see who signed it or whether its key is due to be
 replaced, to move a value to a new key without decrypting it yourself, or to encrypt a
 stream, use Bulla directly. It opens the same bytes, given the same kind and id, as long as
-its step is the last one in the chain. For values from `shared`, the kind is
+its step is the last one in the chain. `BullaBoundTransform.kindFor(binding)` is the kind behind
+a `Binding`. For values from `shared`, the kind is
 `Kind.ofBytes(purpose, String.class).unsigned()`, and any text will do as the id.
 
 ## Where next

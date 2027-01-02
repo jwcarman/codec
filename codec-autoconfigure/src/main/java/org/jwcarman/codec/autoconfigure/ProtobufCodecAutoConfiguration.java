@@ -18,7 +18,6 @@ package org.jwcarman.codec.autoconfigure;
 import com.google.protobuf.GeneratedMessage;
 import org.jwcarman.codec.CodecFactory;
 import org.jwcarman.codec.protobuf.ProtobufCodecFactory;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
@@ -26,7 +25,7 @@ import org.springframework.context.annotation.Bean;
 
 /**
  * Auto-configures a {@link ProtobufCodecFactory} when the Protocol Buffers backend is on the
- * classpath and no other {@link CodecFactory} bean exists. Lowest-precedence backend.
+ * classpath and no other backend or {@link CodecFactory} bean exists. Lowest-precedence backend.
  */
 @AutoConfiguration(
     after = {
@@ -44,14 +43,13 @@ public class ProtobufCodecAutoConfiguration {
   }
 
   /**
-   * Creates the factory.
+   * Creates the backend.
    *
-   * @param customizers what the application adjusts about the factory
-   * @return the codec factory
+   * @return the backend
    */
   @Bean
-  @ConditionalOnMissingBean(CodecFactory.class)
-  public CodecFactory protobufCodecFactory(ObjectProvider<CodecFactoryCustomizer> customizers) {
-    return CodecFactoryCustomizers.customize(new ProtobufCodecFactory(), customizers);
+  @ConditionalOnMissingBean({CodecBackend.class, CodecFactory.class})
+  public CodecBackend protobufCodecBackend() {
+    return new CodecBackend(new ProtobufCodecFactory());
   }
 }

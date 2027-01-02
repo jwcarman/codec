@@ -16,71 +16,133 @@
 package org.jwcarman.codec;
 
 import java.util.Objects;
+import org.jwcarman.specular.TypeRef;
 
 /**
- * Creates codecs for one type of value, each bound to what the value belongs to, such as the id of
- * its row.
+ * Produces {@link BoundCodec} instances for arbitrary types: the counterpart of {@link
+ * CodecFactory} for values that are each tied to a record.
  *
- * <p>A {@link CodecFactory} is given a type and returns a codec for it. This factory already has
- * its type; it is given a ref and returns a codec for that ref. Encryption is the usual reason: a
- * value encrypted for one row can then be refused when it turns up in another.
+ * <p>A library that stores values can ask for one of these without knowing how they are serialized,
+ * compressed or encrypted. It brings its own type of ref, and a {@link Binding} that says what in
+ * it identifies a record:
  *
  * {@snippet lang = java :
- * BoundCodecFactory<Long, Order> orderCodecs = orderCodec.andThenBound(encryption); // once
- * byte[] stored = orderCodecs.create(orderId).encode(order); // for each row
+ * static final Binding<InvoiceRef> INVOICE =
+ *     Binding.of("acme-billing.invoice", InvoiceRef.class)
+ *         .field("tenant", InvoiceRef::tenant)
+ *         .longField("number", InvoiceRef::number);
+ *
+ * BoundCodec<InvoiceRef, Invoice> invoices =
+ *     codecs.requireBoundStep().create(Invoice.class, INVOICE);
  * }
  *
- * <p>Code that stores values and knows their refs can accept one of these and work with any
- * encryption, or with none: {@code ref -> codec} gives every ref the same codec. Whether a value
- * can be read with another ref is therefore up to the factory, and is not promised here.
+ * <p>The application decides the rest, once for every library:
  *
- * <p>Implementations are expected to be thread-safe, and {@code create} to be cheap enough to call
- * for every value.
+ * {@snippet lang = java :
+ * BoundCodecFactory codecs =
+ *     new JacksonCodecFactory(mapper).andThen(new GzipCodec()).andThenBound(encryption);
+ * }
  *
- * @param <R> what a value belongs to
- * @param <T> the type the codecs convert
+ * <p>Implementations are expected to be thread-safe.
  */
-@FunctionalInterface
-public interface BoundCodecFactory<R, T> {
+public interface BoundCodecFactory {
 
   /**
-   * Creates the codec for one ref.
+   * Creates a bound codec for the given type reference, supporting full generic types.
    *
-   * @param ref what the value belongs to; decoding needs a ref equal to the one used to encode
-   * @return a codec for values that belong to {@code ref}
+   * @param typeRef the type to create a codec for
+   * @param binding how a ref becomes a record name and fields; declare it once, as a constant
+   * @param <R> the type of ref
+   * @param <T> the codec's value type
+   * @return a bound codec for the type
+   * @throws IllegalStateException if {@code binding} has no fields
    */
-  Codec<T> create(R ref);
+  <R, T> BoundCodec<R, T> create(TypeRef<T> typeRef, Binding<R> binding);
 
   /**
-   * Derives a factory that layers a byte transform, the same one for every ref, onto each codec it
-   * creates. This factory is left as it was.
+   * Creates a bound codec for a non-generic class.
+   *
+   * @param type the class to create a codec for
+   * @param binding how a ref becomes a record name and fields; declare it once, as a constant
+   * @param <R> the type of ref
+   * @param <T> the codec's value type
+   * @return a bound codec for the class
+   * @throws IllegalStateException if {@code binding} has no fields
+   */
+  default <R, T> BoundCodec<R, T> create(Class<T> type, Binding<R> binding) {
+    return create(TypeRef.of(type), binding);
+  }
+
+  /**
+   * Whether any step depends on the ref. Without one, values are not tied to their records.
+   *
+   * @return true if {@link #andThenBound} is part of how this factory was made
+   */
+  boolean hasBoundStep();
+
+  /**
+   * Returns this factory if it has a bound step, and refuses otherwise. A library whose data needs
+   * protecting calls this at startup, rather than finding out later that there was none.
+   *
+   * <p>It cannot tell whether the step is encryption, or whether it uses what it is given.
+   *
+   * @return this factory
+   * @throws IllegalStateException if there is no bound step
+   */
+  default BoundCodecFactory requireBoundStep() {
+    if (!hasBoundStep()) {
+      throw new IllegalStateException(
+          "Nothing ties values to their records: add a step such as encryption with andThenBound");
+    }
+    return this;
+  }
+
+  /**
+   * Derives a factory that layers a byte transform, the same one for every record, onto every codec
+   * it creates. This factory is left as it was.
    *
    * @param transform the byte transform to apply after encoding (and invert before decoding)
    * @return a factory whose codecs have the transform applied
    * @throws NullPointerException if {@code transform} is null
-   * @see Codec#andThen(Codec)
+   * @see CodecFactory#andThen(Codec)
    */
-  default BoundCodecFactory<R, T> andThen(Codec<byte[]> transform) {
+  default BoundCodecFactory andThen(Codec<byte[]> transform) {
     Objects.requireNonNull(transform, "transform must not be null");
-    return ref -> create(ref).andThen(transform);
+    BoundCodecFactory self = this;
+    return new BoundCodecFactory() {
+      @Override
+      public <R, T> BoundCodec<R, T> create(TypeRef<T> typeRef, Binding<R> binding) {
+        return self.create(typeRef, binding).andThen(transform);
+      }
+
+      @Override
+      public boolean hasBoundStep() {
+        return self.hasBoundStep();
+      }
+    };
   }
 
   /**
-   * Derives a factory that layers a byte transform which also differs for each ref onto each codec
-   * it creates. Every step is given the same ref. This factory is left as it was.
+   * Derives a factory that layers a step which differs for each record, such as encryption, onto
+   * every codec it creates. This factory is left as it was.
    *
-   * {@snippet lang = java :
-   * BoundCodecFactory<Long, Order> orderCodecs =
-   *     orderCodec.andThenBound(encryption).andThenBound(signing);
-   * }
-   *
-   * @param next creates the byte transform for a ref
-   * @return a factory whose codecs have the transform for their ref applied
+   * @param next creates the step for a kind of record
+   * @return a factory whose codecs have the step for their record applied
    * @throws NullPointerException if {@code next} is null
-   * @see Codec#andThenBound(BoundCodecFactory)
    */
-  default BoundCodecFactory<R, T> andThenBound(BoundCodecFactory<? super R, byte[]> next) {
+  default BoundCodecFactory andThenBound(BoundTransform next) {
     Objects.requireNonNull(next, "next must not be null");
-    return ref -> create(ref).andThen(next.create(ref));
+    BoundCodecFactory self = this;
+    return new BoundCodecFactory() {
+      @Override
+      public <R, T> BoundCodec<R, T> create(TypeRef<T> typeRef, Binding<R> binding) {
+        return self.create(typeRef, binding).andThenBound(next.create(binding));
+      }
+
+      @Override
+      public boolean hasBoundStep() {
+        return true;
+      }
+    };
   }
 }

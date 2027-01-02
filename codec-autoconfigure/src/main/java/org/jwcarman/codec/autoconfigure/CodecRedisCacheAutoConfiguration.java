@@ -39,14 +39,7 @@ import org.springframework.util.ClassUtils;
  * CodecRedisCacheProperties}.
  */
 @AutoConfiguration(
-    after = {
-      ForyCodecAutoConfiguration.class,
-      JacksonCodecAutoConfiguration.class,
-      Jackson2CodecAutoConfiguration.class,
-      GsonCodecAutoConfiguration.class,
-      JsonbCodecAutoConfiguration.class,
-      ProtobufCodecAutoConfiguration.class
-    },
+    after = CodecFactoryAutoConfiguration.class,
     before = CacheAutoConfiguration.class)
 @ConditionalOnClass({
   CodecRedisSerializer.class,

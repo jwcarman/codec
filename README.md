@@ -173,7 +173,7 @@ Codec<Person> codec = VersionedCodec.<Person>builder()
 
 | Module | What it is | Artifact |
 |--------|------------|----------|
-| Core | Core interfaces (`Codec`, `CodecFactory`, `BoundCodecFactory`) | `codec-core` |
+| Core | Core interfaces (`Codec`, `CodecFactory`, `BoundCodec`, `BoundCodecFactory`) | `codec-core` |
 | Transforms | Byte transforms with no dependencies beyond `codec-core`: gzip, deflate, Base64, Base32, hex, checksum, text | `codec-transforms` |
 | Versioned | Format versioning: a version header that lets the storage strategy change | `codec-versioned` |
 | Jackson | Jackson 3.x JSON (`tools.jackson`) | `codec-jackson` |
@@ -250,7 +250,7 @@ making it safe to use as a map key for caching codecs.
 ## Auto-Configuration
 
 The `codec-spring-boot-starter` (via `codec-autoconfigure`) registers a
-`CodecFactory` bean for whichever backend is on the classpath. The backend
+`CodecFactory` and a `BoundCodecFactory` bean for whichever backend is on the classpath. The backend
 modules themselves are Spring-free. See
 [Spring Boot](https://jwcarman.org/codec/guides/spring-boot/) for
 backend precedence, bean reuse, and what the starter does not include.

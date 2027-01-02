@@ -234,7 +234,7 @@ class BullaBoundCodecFactoryTest {
 
     /**
      * The Javadoc and guide warn of this. Bulla refuses without saying why, so the codec cannot
-     * tell this from tampering. Real key services do it too, when permission to decrypt is lost.
+     * tell this from tampering. With AWS KMS and OpenBao, losing permission to decrypt does it too.
      */
     @Test
     void in_an_unexpected_way_on_decode_looks_like_tampering() {
@@ -266,6 +266,49 @@ class BullaBoundCodecFactoryTest {
       assertThatExceptionOfType(TransientCodecException.class)
           .isThrownBy(() -> codec.encode(PAYLOAD))
           .withMessage("Bulla failed unexpectedly")
+          .withCause(failure);
+    }
+  }
+
+  /** The Javadoc says what happens when one of the kind's own functions fails. */
+  @Nested
+  class When_a_function_of_the_kind_fails {
+
+    private static Codec<byte[]> failingWith(RuntimeException failure) {
+      ByteKind<Long> kind =
+          Kind.ofBytes("acme.failing", Long.class)
+              .context(
+                  "order",
+                  _ -> {
+                    throw failure;
+                  })
+              .unsigned();
+      return BullaBoundCodecFactory.of(TestBulla.create().bulla(), kind).create(1L);
+    }
+
+    private final byte[] stored = orders.create(1L).encode(PAYLOAD);
+
+    static Stream<RuntimeException> an_argument_error_is_passed_through() {
+      return Stream.of(new IllegalArgumentException("bad id"), new NullPointerException("no id"));
+    }
+
+    @ParameterizedTest
+    @MethodSource
+    void an_argument_error_is_passed_through(RuntimeException failure) {
+      Codec<byte[]> codec = failingWith(failure);
+      assertThat(catchThrowable(() -> codec.encode(PAYLOAD))).isSameAs(failure);
+      assertThat(catchThrowable(() -> codec.decode(stored))).isSameAs(failure);
+    }
+
+    @Test
+    void anything_else_is_the_cause_of_a_transient_failure() {
+      IllegalStateException failure = new IllegalStateException("no tenant");
+      Codec<byte[]> codec = failingWith(failure);
+      assertThatExceptionOfType(TransientCodecException.class)
+          .isThrownBy(() -> codec.encode(PAYLOAD))
+          .withCause(failure);
+      assertThatExceptionOfType(TransientCodecException.class)
+          .isThrownBy(() -> codec.decode(stored))
           .withCause(failure);
     }
   }

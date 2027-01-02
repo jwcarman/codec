@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.13.0] - 2027-01-01
+
 ### Added
 - `BoundCodecFactory`, which creates a codec for each record, and `Codec.andThenBound`, which
   adds such a step to a codec
@@ -15,7 +17,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   format is unchanged
 - `codec-bulla`: encryption through [Bulla](https://jwcarman.org/bulla/), with keys from AWS
   KMS, Google Cloud KMS, Azure Key Vault, OpenBao or PKCS#11. Experimental until Bulla has had
-  its outside cryptographic review
+  its outside cryptographic review. Tested with local keys only, not yet with a real key
+  service
 
 ### Documentation
 - New guide to encryption with Bulla, and sections on tying a value to its record and on
@@ -424,6 +427,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Maven Central publishing workflow
 - Dependabot for automated dependency updates
 
+[0.13.0]: https://github.com/jwcarman/codec/releases/tag/0.13.0
 [0.12.0]: https://github.com/jwcarman/codec/releases/tag/0.12.0
 [0.11.0]: https://github.com/jwcarman/codec/releases/tag/0.11.0
 [0.10.0]: https://github.com/jwcarman/codec/releases/tag/0.10.0

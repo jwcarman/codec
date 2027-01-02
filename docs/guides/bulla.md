@@ -163,6 +163,7 @@ read: one configured as open-only is refused at startup.
 | A key cannot be used, for example because it is disabled | `TransientCodecException` | Alert someone, and keep the data |
 | Anything else goes wrong while encoding | `TransientCodecException` | Read the cause |
 | Anything else goes wrong in the key service while decoding | `InvalidPayloadException` | See the warning below |
+| One of the kind's own functions throws | `TransientCodecException`, or the exception itself if it is a `NullPointerException` or `IllegalArgumentException` | Fix the function or the id |
 
 Bulla's own exception is the cause. See [Handling Failures](error-handling.md) for what the
 families mean.
@@ -172,7 +173,8 @@ families mean.
     forged data is when:
 
     - its key is no longer in the configuration,
-    - your service has lost permission to decrypt with the key, such as `kms:Decrypt` on AWS,
+    - your service has lost permission to decrypt with the key on AWS (`kms:Decrypt`) or
+      OpenBao; on Google Cloud and Azure that is a `TransientCodecException`,
     - the key service fails in a way Bulla does not expect, or
     - a newer version of Bulla wrote it.
 
@@ -183,38 +185,69 @@ families mean.
 Forged data that names a key which is disabled or unreachable gets the retry answer, because
 nothing can be checked without the key. Put a limit on retries.
 
-A `NullPointerException` or `IllegalArgumentException` while encoding is passed on as it is. It
-usually means an id that the kind cannot use.
+A `NullPointerException` or `IllegalArgumentException` usually means an id that the kind cannot
+use, such as a blank name. It is passed on as it is when encoding and when decoding, so code that
+catches only `CodecException` does not see it.
 
 ## Re-encrypting stored data
 
-To retire a key, add the new one, make the old one decrypt-only, move the stored rows, and
-then remove the old one. Backups made before the sweep still need it.
+To retire a key, finish each step on every running instance before you start the next:
+
+1. **Add the new key**, with `seal.keys` still naming the old one. An instance without the new
+   key reports rows written with it as invalid.
+2. **Switch `seal.keys` to the new key**, and make the old one decrypt-only.
+3. **Refresh the stored rows**, as below.
+4. **Repeat the sweep until every row comes back `Current`**, with no exceptions.
+5. **Remove the old key** from the configuration. Keep the key itself until every backup made
+   before the sweep has expired.
+
+Never sweep from an instance that has not finished step 2: it moves rows back to the old key.
 [Bulla's guide](https://jwcarman.org/bulla/guides/keeping-values-current/) explains the key
 settings. Its `Refresher` moves the rows, given the same kind and id as the codec:
 
 ```java
 import org.jwcarman.bulla.Envelope;
 import org.jwcarman.bulla.Refresher;
+import org.jwcarman.bulla.error.RefusedException;
+import org.jwcarman.bulla.error.RejectedWriterException;
 import org.jwcarman.bulla.refresh.RefreshOutcome;
 
 Refresher<Long> refresher = bulla.refresher(ORDER);  // once
 
 // for each row
-RefreshOutcome<Envelope> outcome = refresher.refresh(id, Envelope.fromBytes(stored));
-if (outcome instanceof RefreshOutcome.Replaced<Envelope>(Envelope fresh, var remaining)) {
-    replaceIfUnchanged(id, stored, fresh.bytes());
+try {
+    switch (refresher.refresh(id, Envelope.fromBytes(stored))) {
+        case RefreshOutcome.Current<Envelope> _ -> { }
+        case RefreshOutcome.Replaced<Envelope>(Envelope fresh, var remaining) -> {
+            replaceIfUnchanged(id, stored, fresh.bytes());
+            if (!remaining.isEmpty()) {
+                needsAttention(id);
+            }
+        }
+        case RefreshOutcome.Blocked<Envelope> _ -> needsAttention(id);
+    }
+} catch (RefusedException | RejectedWriterException e) {
+    needsAttention(id);  // leave the row as it is
 }
 ```
 
-It skips rows that are already current, and can replace the wrapped key without encrypting
-the payload again. `Blocked`, or a `Replaced` with anything in `remaining`, means the row
-still needs something this service could not do, so keep the old key.
+It skips rows that are already current, and can replace the wrapped key without encrypting the
+payload again. Anything passed to `needsAttention` still needs something this service could not
+do, so keep the old key until those rows are dealt with. `Refresher` throws Bulla's own
+exceptions, not codec's. Let the others, such as `KeyServiceUnavailableException`, stop the
+sweep, and run it again later.
+
+!!! warning "A new version of the same key does not count"
+    Where a key is rotated in place, as with OpenBao's `rotate` or automatic rotation in a cloud
+    key service, rows under an older version still come back `Current`. Before you retire old
+    versions, pass `RefreshOption.ALWAYS_REWRAP` to `refresh`, or encrypt the rows again with
+    the codec. `ALWAYS_REWRAP` never reports `Current`, so for step 4 check the versions in each
+    envelope's header, as Bulla's guide shows.
 
 `Refresher` needs Bulla's bytes exactly as they were written. If a step follows encryption,
-or a `VersionedCodec` puts its header in front, use the codec instead, as [the encryption
-guide](encryption.md#re-encrypting-stored-data) shows. Its advice on writing back only
-unchanged rows, and on rows that cannot be decoded, applies here too.
+or a `VersionedCodec` puts its header in front, use the encryption step's codec instead, as [the
+encryption guide](encryption.md#re-encrypting-stored-data) shows. Its advice on writing back
+only unchanged rows, on binding rows that were not bound, and on leaks applies here too.
 
 ## Moving from `codec-crypto`
 

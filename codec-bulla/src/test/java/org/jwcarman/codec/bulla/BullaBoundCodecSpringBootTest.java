@@ -16,6 +16,7 @@
 package org.jwcarman.codec.bulla;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 
 import java.nio.charset.StandardCharsets;
 import java.security.SecureRandom;
@@ -25,8 +26,14 @@ import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.api.Test;
 import org.jwcarman.bulla.Bulla;
 import org.jwcarman.bulla.autoconfigure.BullaAutoConfiguration;
+import org.jwcarman.codec.Binding;
+import org.jwcarman.codec.BoundCodec;
+import org.jwcarman.codec.BoundCodecFactory;
 import org.jwcarman.codec.Codec;
 import org.jwcarman.codec.CodecFactory;
+import org.jwcarman.codec.InvalidPayloadException;
+import org.jwcarman.codec.autoconfigure.BoundCodecFactoryCustomizer;
+import org.jwcarman.codec.autoconfigure.CodecFactoryAutoConfiguration;
 import org.jwcarman.codec.autoconfigure.CodecFactoryCustomizer;
 import org.jwcarman.codec.autoconfigure.JacksonCodecAutoConfiguration;
 import org.springframework.boot.autoconfigure.AutoConfigurations;
@@ -45,13 +52,25 @@ class BullaBoundCodecSpringBootTest {
     CodecFactoryCustomizer encrypted(Bulla bulla) {
       return codecs -> codecs.andThen(BullaBoundCodec.shared(bulla, "acme.cache"));
     }
+
+    @Bean
+    BoundCodecFactoryCustomizer bound(Bulla bulla) {
+      return codecs -> codecs.andThenBound(BullaBoundTransform.of(bulla));
+    }
   }
+
+  record OrderRef(long id) {}
+
+  private static final Binding<OrderRef> ORDER =
+      Binding.of("acme.order", OrderRef.class).longField("id", OrderRef::id);
 
   private final ApplicationContextRunner runner =
       new ApplicationContextRunner()
           .withConfiguration(
               AutoConfigurations.of(
-                  BullaAutoConfiguration.class, JacksonCodecAutoConfiguration.class))
+                  BullaAutoConfiguration.class,
+                  JacksonCodecAutoConfiguration.class,
+                  CodecFactoryAutoConfiguration.class))
           .withUserConfiguration(Encryption.class)
           .withPropertyValues(
               "bulla.keys.main.alg=LOCAL-HKDF-SHA256",
@@ -76,6 +95,22 @@ class BullaBoundCodecSpringBootTest {
       assertThat(new String(stored, StandardCharsets.ISO_8859_1)).doesNotContain("lamp");
       Codec<byte[]> outer = BullaBoundCodec.shared(context.getBean(Bulla.class), "acme.cache");
       assertThat(outer.decode(stored)).asString().isEqualTo("{\"id\":1,\"item\":\"lamp\"}");
+    });
+  }
+
+  @Test
+  void the_auto_configured_bound_factory_ties_each_value_to_its_record() {
+    runner.run(context -> {
+      BoundCodec<OrderRef, Order> orders =
+          context.getBean(BoundCodecFactory.class).requireBoundStep().create(Order.class, ORDER);
+      Order order = new Order(1L, "lamp");
+
+      byte[] stored = orders.encode(new OrderRef(1), order);
+
+      assertThat(orders.decode(new OrderRef(1), stored)).isEqualTo(order);
+      OrderRef other = new OrderRef(2);
+      assertThatExceptionOfType(InvalidPayloadException.class)
+          .isThrownBy(() -> orders.decode(other, stored));
     });
   }
 }

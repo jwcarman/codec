@@ -29,11 +29,12 @@ import org.jwcarman.codec.CodecFactory;
  * }
  * }
  *
- * <p>Several are applied in {@link org.springframework.core.annotation.Order} order, each to what
- * the one before returned. The order of transforms decides what the bytes look like, so prefer to
- * put them all in one customizer, where it can be seen.
+ * <p>There can be only one, or one marked {@link org.springframework.context.annotation.Primary}:
+ * otherwise the application does not start. The order of transforms decides what the stored bytes
+ * look like, so it is written in one place, where no new dependency can change it.
  *
- * <p>A {@code CodecFactory} bean the application defines itself is not customized.
+ * <p>A {@code CodecFactory} bean the application defines itself is not customized; define a {@link
+ * CodecBackend} instead if it should be. {@link BoundCodecFactoryCustomizer} adjusts bound codecs.
  *
  * @see CodecFactory#andThen(Codec)
  */
@@ -43,7 +44,7 @@ public interface CodecFactoryCustomizer {
   /**
    * Adjusts the factory.
    *
-   * @param codecs the factory so far
+   * @param codecs the backend's factory
    * @return the factory to use instead, or the same one
    */
   CodecFactory customize(CodecFactory codecs);

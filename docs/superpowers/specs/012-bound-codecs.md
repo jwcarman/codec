@@ -200,7 +200,8 @@ public interface BoundCodecFactoryCustomizer {
 | several `CodecBackend`s, one `@Primary` | the primary + customizer | the primary + customizer |
 | several `CodecBackend`s, none `@Primary` | startup fails | startup fails |
 | a `CodecFactory` | that, as is (as in 0.13.0) | starts from that + customizer |
-| both | the `CodecFactory`, as is | the `CodecBackend` + customizer |
+| several `CodecFactory`s, none `@Primary` | chosen by qualifier, as in 0.13.0 | no bean |
+| a `CodecFactory` and a `CodecBackend` | the `CodecFactory`, as is | the `CodecBackend` + customizer |
 
 If an application's own `CodecFactory` already encrypts, records would be encrypted twice. The
 guide says to define a `CodecBackend` instead.

@@ -26,7 +26,7 @@ import tools.jackson.databind.ObjectMapper;
 
 /**
  * Auto-configures a {@link JacksonCodecFactory} when the Jackson 3.x backend is on the classpath
- * and no other {@link CodecFactory} bean exists. Highest-precedence backend.
+ * and no other backend or {@link CodecFactory} bean exists. Highest-precedence backend.
  */
 @AutoConfiguration
 @ConditionalOnClass({ObjectMapper.class, JacksonCodecFactory.class})
@@ -38,18 +38,15 @@ public class JacksonCodecAutoConfiguration {
   }
 
   /**
-   * Creates the factory, reusing the application's {@link ObjectMapper} bean when one exists.
+   * Creates the backend, reusing the application's {@link ObjectMapper} bean when one exists.
    *
    * @param objectMapper provider of the application's mapper, if any
-   * @param customizers what the application adjusts about the factory
-   * @return the codec factory
+   * @return the backend
    */
   @Bean
-  @ConditionalOnMissingBean(CodecFactory.class)
-  public CodecFactory jacksonCodecFactory(
-      ObjectProvider<ObjectMapper> objectMapper,
-      ObjectProvider<CodecFactoryCustomizer> customizers) {
-    return CodecFactoryCustomizers.customize(
-        new JacksonCodecFactory(objectMapper.getIfAvailable(ObjectMapper::new)), customizers);
+  @ConditionalOnMissingBean({CodecBackend.class, CodecFactory.class})
+  public CodecBackend jacksonCodecBackend(ObjectProvider<ObjectMapper> objectMapper) {
+    return new CodecBackend(
+        new JacksonCodecFactory(objectMapper.getIfAvailable(ObjectMapper::new)));
   }
 }

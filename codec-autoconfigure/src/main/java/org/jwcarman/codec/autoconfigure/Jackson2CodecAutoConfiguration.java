@@ -26,7 +26,7 @@ import org.springframework.context.annotation.Bean;
 
 /**
  * Auto-configures a {@link Jackson2CodecFactory} when the Jackson 2.x backend is on the classpath
- * and no other {@link CodecFactory} bean exists. Yields to the Jackson 3.x backend.
+ * and no other backend or {@link CodecFactory} bean exists. Yields to the Jackson 3.x backend.
  */
 @AutoConfiguration(after = JacksonCodecAutoConfiguration.class)
 @ConditionalOnClass({ObjectMapper.class, Jackson2CodecFactory.class})
@@ -38,19 +38,16 @@ public class Jackson2CodecAutoConfiguration {
   }
 
   /**
-   * Creates the factory, reusing the application's Jackson 2.x {@link ObjectMapper} bean when one
+   * Creates the backend, reusing the application's Jackson 2.x {@link ObjectMapper} bean when one
    * exists.
    *
    * @param objectMapper provider of the application's mapper, if any
-   * @param customizers what the application adjusts about the factory
-   * @return the codec factory
+   * @return the backend
    */
   @Bean
-  @ConditionalOnMissingBean(CodecFactory.class)
-  public CodecFactory jackson2CodecFactory(
-      ObjectProvider<ObjectMapper> objectMapper,
-      ObjectProvider<CodecFactoryCustomizer> customizers) {
-    return CodecFactoryCustomizers.customize(
-        new Jackson2CodecFactory(objectMapper.getIfAvailable(ObjectMapper::new)), customizers);
+  @ConditionalOnMissingBean({CodecBackend.class, CodecFactory.class})
+  public CodecBackend jackson2CodecBackend(ObjectProvider<ObjectMapper> objectMapper) {
+    return new CodecBackend(
+        new Jackson2CodecFactory(objectMapper.getIfAvailable(ObjectMapper::new)));
   }
 }

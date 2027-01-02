@@ -26,6 +26,7 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
+import org.jwcarman.codec.BoundCodecFactory;
 import org.jwcarman.codec.Codec;
 import org.jwcarman.codec.CodecFactory;
 import org.jwcarman.codec.fory.ForyCodecFactory;
@@ -40,7 +41,6 @@ import org.springframework.boot.test.context.FilteredClassLoader;
 import org.springframework.boot.test.context.runner.ApplicationContextRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.core.annotation.Order;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.SerializationFeature;
 import tools.jackson.databind.json.JsonMapper;
@@ -57,7 +57,8 @@ class CodecAutoConfigurationTest {
                   Jackson2CodecAutoConfiguration.class,
                   GsonCodecAutoConfiguration.class,
                   JsonbCodecAutoConfiguration.class,
-                  ProtobufCodecAutoConfiguration.class));
+                  ProtobufCodecAutoConfiguration.class,
+                  CodecFactoryAutoConfiguration.class));
 
   @Nested
   class Backend_precedence {
@@ -131,7 +132,11 @@ class CodecAutoConfigurationTest {
                   com.google.gson.Gson.class,
                   jakarta.json.bind.Jsonb.class,
                   com.google.protobuf.GeneratedMessage.class))
-          .run(context -> assertThat(context).doesNotHaveBean(CodecFactory.class));
+          .run(context -> {
+            assertThat(context).hasNotFailed();
+            assertThat(context).doesNotHaveBean(CodecFactory.class);
+            assertThat(context).doesNotHaveBean(BoundCodecFactory.class);
+          });
     }
   }
 
@@ -237,32 +242,6 @@ class CodecAutoConfigurationTest {
             assertThat(codec.encode(1)).asString().isEqualTo("1!");
             assertThat(codec.decode(codec.encode(1))).isEqualTo(1);
           });
-    }
-
-    @Test
-    void happens_in_order() {
-      contextRunner
-          .withUserConfiguration(TwoCustomizersConfig.class)
-          .run(context ->
-              assertThat(context.getBean(CodecFactory.class).create(Integer.class).encode(1))
-                  .asString()
-                  .isEqualTo("1ab"));
-    }
-
-    @Configuration(proxyBeanMethods = false)
-    static class TwoCustomizersConfig {
-
-      @Bean
-      @Order(2)
-      CodecFactoryCustomizer second() {
-        return codecs -> codecs.andThen(new Marking("b"));
-      }
-
-      @Bean
-      @Order(1)
-      CodecFactoryCustomizer first() {
-        return codecs -> codecs.andThen(new Marking("a"));
-      }
     }
 
     @Test

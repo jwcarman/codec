@@ -27,7 +27,7 @@ import org.springframework.context.annotation.Bean;
 
 /**
  * Registers a {@link JsonbCodecFactory} when the JSON-B backend and API are on the classpath and no
- * other backend has claimed the {@link CodecFactory} slot. Ordered after the Jackson and Gson
+ * other backend or {@link CodecFactory} bean exists. Ordered after the Jackson and Gson
  * auto-configurations so the documented precedence holds; reuses the application's {@link Jsonb}
  * bean when one exists (Spring Boot's own JSON-B auto-configuration provides one), otherwise builds
  * a default instance.
@@ -47,17 +47,14 @@ public class JsonbCodecAutoConfiguration {
   }
 
   /**
-   * Creates the factory, reusing the application's {@link Jsonb} bean when one exists.
+   * Creates the backend, reusing the application's {@link Jsonb} bean when one exists.
    *
    * @param jsonb provider of the application's JSON-B instance, if any
-   * @param customizers what the application adjusts about the factory
-   * @return the codec factory
+   * @return the backend
    */
   @Bean
-  @ConditionalOnMissingBean(CodecFactory.class)
-  public CodecFactory jsonbCodecFactory(
-      ObjectProvider<Jsonb> jsonb, ObjectProvider<CodecFactoryCustomizer> customizers) {
-    return CodecFactoryCustomizers.customize(
-        new JsonbCodecFactory(jsonb.getIfAvailable(JsonbBuilder::create)), customizers);
+  @ConditionalOnMissingBean({CodecBackend.class, CodecFactory.class})
+  public CodecBackend jsonbCodecBackend(ObjectProvider<Jsonb> jsonb) {
+    return new CodecBackend(new JsonbCodecFactory(jsonb.getIfAvailable(JsonbBuilder::create)));
   }
 }

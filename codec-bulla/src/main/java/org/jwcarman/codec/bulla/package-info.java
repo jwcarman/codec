@@ -16,7 +16,8 @@
 /**
  * Envelope encryption as {@code Codec<byte[]>} transforms, through <a
  * href="https://jwcarman.org/bulla/">Bulla</a> and the key services it supports. {@link
- * org.jwcarman.codec.bulla.BullaBoundCodecFactory} makes the codecs. Experimental until Bulla has
- * had its outside cryptographic review.
+ * org.jwcarman.codec.bulla.BullaBoundTransform} is the step for any kind of record, and {@link
+ * org.jwcarman.codec.bulla.BullaBoundCodec} the one for a Bulla kind of your own. Experimental
+ * until Bulla has had its outside cryptographic review.
  */
 package org.jwcarman.codec.bulla;

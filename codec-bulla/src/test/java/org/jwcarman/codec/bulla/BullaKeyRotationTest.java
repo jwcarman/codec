@@ -59,7 +59,7 @@ class BullaKeyRotationTest {
   }
 
   private static Codec<byte[]> row(Bulla bulla) {
-    return BullaBoundCodecFactory.of(bulla, ORDER).create(1L);
+    return BullaBoundCodec.of(bulla, ORDER).bind(1L);
   }
 
   private static RefreshOutcome<Envelope> refresh(

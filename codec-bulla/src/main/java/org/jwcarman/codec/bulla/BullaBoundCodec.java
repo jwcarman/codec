@@ -28,26 +28,26 @@ import org.jwcarman.bulla.error.KeyServiceUnavailableException;
 import org.jwcarman.bulla.error.KeyUnusableException;
 import org.jwcarman.bulla.error.RefusedException;
 import org.jwcarman.bulla.error.RejectedWriterException;
-import org.jwcarman.codec.BoundCodecFactory;
+import org.jwcarman.codec.BoundCodec;
 import org.jwcarman.codec.Codec;
 import org.jwcarman.codec.InvalidPayloadException;
 import org.jwcarman.codec.TransientCodecException;
 
 /**
- * Makes codecs that encrypt through Bulla, to layer onto any other codec with {@link
- * Codec#andThenBound}.
+ * Encrypts through Bulla with a {@link Kind} of your own, to layer onto any other codec with {@link
+ * Codec#andThenBound}. Use it for stored data that already has a kind, or for what only a kind can
+ * say, such as who must have signed a value. Otherwise {@link BullaBoundTransform} is simpler.
  *
- * <p>Where the caller knows which record a value belongs to, make one of these and ask it for a
- * codec for each record. A value written for one record cannot be read as another's, as long as the
- * kind puts what identifies the record into its context:
+ * <p>Each value is bound to the record it belongs to. A value written for one record cannot be read
+ * as another's, as long as the kind puts what identifies the record into its context:
  *
  * <pre>{@code
  * static final ByteKind<Long> ORDER =
  *     Kind.ofBytes("acme.order", Long.class).contextLong("order", Long::longValue).unsigned();
  *
- * BoundCodecFactory<Long, Order> orderCodecs =
- *     orderCodec.andThenBound(BullaBoundCodecFactory.of(bulla, ORDER)); // once
- * byte[] stored = orderCodecs.create(orderId).encode(order);            // for each record
+ * BoundCodec<Long, Order> orders =
+ *     orderCodec.andThenBound(BullaBoundCodec.of(bulla, ORDER)); // once
+ * byte[] stored = orders.encode(orderId, order);                 // for each record
  * }</pre>
  *
  * <p>Where one codec has to serve every value, as in a cache or a Kafka serializer, use {@link
@@ -64,42 +64,42 @@ import org.jwcarman.codec.TransientCodecException;
  * Bulla wrote it, when a key service fails in a way Bulla does not expect while decoding, and, with
  * some key services such as AWS KMS, when permission to decrypt is lost.
  *
- * <p>Instances and the codecs they make are immutable and thread-safe. Experimental until Bulla has
- * had its outside cryptographic review.
+ * <p>Instances are immutable and thread-safe. Experimental until Bulla has had its outside
+ * cryptographic review.
  *
  * @param <R> what identifies a record, such as its id
  */
-public final class BullaBoundCodecFactory<R> implements BoundCodecFactory<R, byte[]> {
+public final class BullaBoundCodec<R> implements BoundCodec<R, byte[]> {
 
   private final ByteSealer<R> sealer;
   private final ByteOpener<R> opener;
 
-  private BullaBoundCodecFactory(Bulla bulla, ByteKind<R> kind) {
+  private BullaBoundCodec(Bulla bulla, ByteKind<R> kind) {
     this.sealer = bulla.sealer(kind);
     this.opener = bulla.opener(kind);
   }
 
   /**
-   * Makes codecs for values of one kind, each bound to a record.
+   * Makes a bound codec for values of one kind.
    *
    * @param bulla the Bulla to encrypt with; it must be able to seal
    * @param kind the kind of value, which turns a record's ref into the context it is bound to. Only
    *     its context entries tell records apart: a kind without any gives every ref the same
    *     protection as {@link #shared}, and this method cannot detect that
    * @param <R> what identifies a record
-   * @return the factory, to create once and share
+   * @return the bound codec, to create once and share
    * @throws ConfigurationException if {@code bulla} is open-only, cannot sign as the kind asks, or
    *     already uses the kind's purpose for another kind
    */
-  public static <R> BullaBoundCodecFactory<R> of(Bulla bulla, ByteKind<R> kind) {
+  public static <R> BullaBoundCodec<R> of(Bulla bulla, ByteKind<R> kind) {
     Objects.requireNonNull(bulla, "bulla must not be null");
     Objects.requireNonNull(kind, "kind must not be null");
-    return new BullaBoundCodecFactory<>(bulla, kind);
+    return new BullaBoundCodec<>(bulla, kind);
   }
 
   /**
    * Makes one codec for every value with this purpose. Its values are unsigned and bound to the
-   * purpose only, so they can be swapped with each other. Prefer {@link #create(Object)} where the
+   * purpose only, so they can be swapped with each other. Prefer {@link #bind(Object)} where the
    * record is known.
    *
    * <p>To use the same values with Bulla directly, for example to move them to a new key, use the
@@ -116,7 +116,7 @@ public final class BullaBoundCodecFactory<R> implements BoundCodecFactory<R, byt
   public static Codec<byte[]> shared(Bulla bulla, String purpose) {
     Objects.requireNonNull(purpose, "purpose must not be null");
     // The kind has no context, so Bulla never looks at the ref.
-    return of(bulla, Kind.ofBytes(purpose, String.class).unsigned()).create(purpose);
+    return of(bulla, Kind.ofBytes(purpose, String.class).unsigned()).bind(purpose);
   }
 
   /**
@@ -130,12 +130,12 @@ public final class BullaBoundCodecFactory<R> implements BoundCodecFactory<R, byt
    * @return a codec that only reads what was written for refs with the same context
    */
   @Override
-  public Codec<byte[]> create(R ref) {
+  public Codec<byte[]> bind(R ref) {
     Objects.requireNonNull(ref, "ref must not be null");
-    return new BoundCodec<>(sealer, opener, ref);
+    return new RefCodec<>(sealer, opener, ref);
   }
 
-  private record BoundCodec<R>(ByteSealer<R> sealer, ByteOpener<R> opener, R ref)
+  private record RefCodec<R>(ByteSealer<R> sealer, ByteOpener<R> opener, R ref)
       implements Codec<byte[]> {
 
     @Override
@@ -172,7 +172,7 @@ public final class BullaBoundCodecFactory<R> implements BoundCodecFactory<R, byt
     /** Leaves out the ref, which may identify a person. */
     @Override
     public String toString() {
-      return "BoundCodec[" + sealer + "]";
+      return "BullaBoundCodec[" + sealer + "]";
     }
   }
 }

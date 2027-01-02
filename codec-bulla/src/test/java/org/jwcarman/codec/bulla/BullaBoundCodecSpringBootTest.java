@@ -35,7 +35,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 @DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
-class BullaBoundCodecFactorySpringBootTest {
+class BullaBoundCodecSpringBootTest {
 
   record Order(long id, String item) {}
 
@@ -43,7 +43,7 @@ class BullaBoundCodecFactorySpringBootTest {
   static class Encryption {
     @Bean
     CodecFactoryCustomizer encrypted(Bulla bulla) {
-      return codecs -> codecs.andThen(BullaBoundCodecFactory.shared(bulla, "acme.cache"));
+      return codecs -> codecs.andThen(BullaBoundCodec.shared(bulla, "acme.cache"));
     }
   }
 
@@ -74,8 +74,7 @@ class BullaBoundCodecFactorySpringBootTest {
 
       assertThat(codec.decode(stored)).isEqualTo(order);
       assertThat(new String(stored, StandardCharsets.ISO_8859_1)).doesNotContain("lamp");
-      Codec<byte[]> outer =
-          BullaBoundCodecFactory.shared(context.getBean(Bulla.class), "acme.cache");
+      Codec<byte[]> outer = BullaBoundCodec.shared(context.getBean(Bulla.class), "acme.cache");
       assertThat(outer.decode(stored)).asString().isEqualTo("{\"id\":1,\"item\":\"lamp\"}");
     });
   }

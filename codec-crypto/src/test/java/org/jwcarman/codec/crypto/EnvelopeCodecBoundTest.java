@@ -33,11 +33,11 @@ import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
-import org.jwcarman.codec.BoundCodecFactory;
+import org.jwcarman.codec.BoundCodec;
 import org.jwcarman.codec.Codec;
 
 @DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
-class EnvelopeCodecBoundFactoryTest {
+class EnvelopeCodecBoundTest {
 
   private static final byte[] PAYLOAD = "hello".getBytes(UTF_8);
   private static final byte[] NEW_KEK_BYTES = "another key of thirty-two bytes!".getBytes(UTF_8);
@@ -45,8 +45,8 @@ class EnvelopeCodecBoundFactoryTest {
   private final DataKeyProvider keys =
       new JceDataKeyProvider("kek", Map.of("kek", new SecretKeySpec(new byte[32], "AES")));
 
-  private final BoundCodecFactory<Long, byte[]> orders =
-      EnvelopeCodec.builder(keys).buildBoundFactory(EnvelopeCodecBoundFactoryTest::orderAad);
+  private final BoundCodec<Long, byte[]> orders =
+      EnvelopeCodec.builder(keys).buildBound(EnvelopeCodecBoundTest::orderAad);
 
   private static byte[] orderAad(Long id) {
     return ("order:" + id).getBytes(UTF_8);
@@ -65,23 +65,23 @@ class EnvelopeCodecBoundFactoryTest {
 
     @Test
     void reads_what_was_written_for_the_same_ref() {
-      byte[] encoded = orders.create(1L).encode(PAYLOAD);
+      byte[] encoded = orders.bind(1L).encode(PAYLOAD);
 
-      assertThat(orders.create(1L).decode(encoded)).isEqualTo(PAYLOAD);
+      assertThat(orders.bind(1L).decode(encoded)).isEqualTo(PAYLOAD);
     }
 
     @Test
     void refuses_what_was_written_for_another_ref() {
-      byte[] encoded = orders.create(1L).encode(PAYLOAD);
-      Codec<byte[]> other = orders.create(2L);
+      byte[] encoded = orders.bind(1L).encode(PAYLOAD);
+      Codec<byte[]> other = orders.bind(2L);
 
       assertThatExceptionOfType(DecryptionException.class).isThrownBy(() -> other.decode(encoded));
     }
 
     @Test
     void tells_apart_refs_that_start_the_same() {
-      byte[] encoded = orders.create(1L).encode(PAYLOAD);
-      Codec<byte[]> longer = orders.create(12L);
+      byte[] encoded = orders.bind(1L).encode(PAYLOAD);
+      Codec<byte[]> longer = orders.bind(12L);
 
       assertThatExceptionOfType(DecryptionException.class).isThrownBy(() -> longer.decode(encoded));
     }
@@ -89,7 +89,7 @@ class EnvelopeCodecBoundFactoryTest {
     @Test
     void refuses_what_was_written_without_a_ref() {
       byte[] encoded = EnvelopeCodec.builder(keys).build().encode(PAYLOAD);
-      Codec<byte[]> bound = orders.create(1L);
+      Codec<byte[]> bound = orders.bind(1L);
 
       assertThatExceptionOfType(DecryptionException.class).isThrownBy(() -> bound.decode(encoded));
     }
@@ -97,7 +97,7 @@ class EnvelopeCodecBoundFactoryTest {
     @Test
     void exchanges_data_with_a_codec_built_with_the_same_aad() {
       EnvelopeCodec plain = EnvelopeCodec.builder(keys).aad(orderAad(1L)).build();
-      Codec<byte[]> bound = orders.create(1L);
+      Codec<byte[]> bound = orders.bind(1L);
 
       assertThat(bound.decode(plain.encode(PAYLOAD))).isEqualTo(PAYLOAD);
       assertThat(plain.decode(bound.encode(PAYLOAD))).isEqualTo(PAYLOAD);
@@ -106,9 +106,8 @@ class EnvelopeCodecBoundFactoryTest {
     @Test
     void keeps_its_own_copy_of_the_aad() {
       byte[] reused = orderAad(1L);
-      BoundCodecFactory<Long, byte[]> factory =
-          EnvelopeCodec.builder(keys).buildBoundFactory(id -> reused);
-      Codec<byte[]> codec = factory.create(1L);
+      BoundCodec<Long, byte[]> bound = EnvelopeCodec.builder(keys).buildBound(id -> reused);
+      Codec<byte[]> codec = bound.bind(1L);
       byte[] encoded = codec.encode(PAYLOAD);
 
       reused[0] = 'X';
@@ -124,26 +123,25 @@ class EnvelopeCodecBoundFactoryTest {
     private final SecretKey oldKek = new SecretKeySpec(new byte[32], "AES");
     private final SecretKey newKek = new SecretKeySpec(NEW_KEK_BYTES, "AES");
 
-    private final BoundCodecFactory<Long, byte[]> before =
+    private final BoundCodec<Long, byte[]> before =
         bound(new JceDataKeyProvider("old", Map.of("old", oldKek)));
-    private final BoundCodecFactory<Long, byte[]> during =
+    private final BoundCodec<Long, byte[]> during =
         bound(new JceDataKeyProvider("new", Map.of("old", oldKek, "new", newKek)));
-    private final BoundCodecFactory<Long, byte[]> after =
+    private final BoundCodec<Long, byte[]> after =
         bound(new JceDataKeyProvider("new", Map.of("new", newKek)));
 
-    private static BoundCodecFactory<Long, byte[]> bound(DataKeyProvider provider) {
-      return EnvelopeCodec.builder(provider)
-          .buildBoundFactory(EnvelopeCodecBoundFactoryTest::orderAad);
+    private static BoundCodec<Long, byte[]> bound(DataKeyProvider provider) {
+      return EnvelopeCodec.builder(provider).buildBound(EnvelopeCodecBoundTest::orderAad);
     }
 
     @Test
     void lets_the_old_key_be_removed() {
-      byte[] stored = before.create(1L).encode(PAYLOAD);
-      Codec<byte[]> row = during.create(1L);
+      byte[] stored = before.bind(1L).encode(PAYLOAD);
+      Codec<byte[]> row = during.bind(1L);
 
       byte[] fresh = row.encode(row.decode(stored));
 
-      Codec<byte[]> withoutOldKey = after.create(1L);
+      Codec<byte[]> withoutOldKey = after.bind(1L);
       assertThat(withoutOldKey.decode(fresh)).isEqualTo(PAYLOAD);
       assertThatExceptionOfType(DecryptionException.class)
           .isThrownBy(() -> withoutOldKey.decode(stored));
@@ -151,10 +149,10 @@ class EnvelopeCodecBoundFactoryTest {
 
     @Test
     void keeps_the_value_bound_to_its_row() {
-      byte[] stored = before.create(1L).encode(PAYLOAD);
-      Codec<byte[]> row = during.create(1L);
+      byte[] stored = before.bind(1L).encode(PAYLOAD);
+      Codec<byte[]> row = during.bind(1L);
       byte[] fresh = row.encode(row.decode(stored));
-      Codec<byte[]> other = after.create(2L);
+      Codec<byte[]> other = after.bind(2L);
 
       assertThatExceptionOfType(DecryptionException.class).isThrownBy(() -> other.decode(fresh));
     }
@@ -174,13 +172,13 @@ class EnvelopeCodecBoundFactoryTest {
       Codec<byte[]> row =
           EnvelopeCodec.builder(new JceDataKeyProvider("new", both))
               .allowedKeyIds(forgotten)
-              .buildBoundFactory(EnvelopeCodecBoundFactoryTest::orderAad)
-              .create(1L);
+              .buildBound(EnvelopeCodecBoundTest::orderAad)
+              .bind(1L);
       Codec<byte[]> withoutOldKey =
           EnvelopeCodec.builder(new JceDataKeyProvider("new", Map.of("new", newKek)))
               .allowedKeyIds(forgotten)
-              .buildBoundFactory(EnvelopeCodecBoundFactoryTest::orderAad)
-              .create(1L);
+              .buildBound(EnvelopeCodecBoundTest::orderAad)
+              .bind(1L);
 
       byte[] fresh = row.encode(PAYLOAD);
 
@@ -194,8 +192,8 @@ class EnvelopeCodecBoundFactoryTest {
       Codec<byte[]> row =
           EnvelopeCodec.builder(provider)
               .strategy(new BoundedDataKeyStrategy(100, Duration.ofHours(1)))
-              .buildBoundFactory(EnvelopeCodecBoundFactoryTest::orderAad)
-              .create(1L);
+              .buildBound(EnvelopeCodecBoundTest::orderAad)
+              .bind(1L);
       byte[] stored = row.encode(PAYLOAD);
       provider.current = new JceDataKeyProvider("new", both);
 
@@ -203,8 +201,8 @@ class EnvelopeCodecBoundFactoryTest {
 
       Codec<byte[]> withoutOldKey =
           EnvelopeCodec.builder(new JceDataKeyProvider("new", Map.of("new", newKek)))
-              .buildBoundFactory(EnvelopeCodecBoundFactoryTest::orderAad)
-              .create(1L);
+              .buildBound(EnvelopeCodecBoundTest::orderAad)
+              .bind(1L);
       assertThatExceptionOfType(DecryptionException.class)
           .isThrownBy(() -> withoutOldKey.decode(fresh));
     }
@@ -254,25 +252,25 @@ class EnvelopeCodecBoundFactoryTest {
               return keys.unwrap(keyId, wrapped);
             }
           };
-      BoundCodecFactory<Long, byte[]> factory =
+      BoundCodec<Long, byte[]> bound =
           EnvelopeCodec.builder(counting)
               .strategy(new BoundedDataKeyStrategy(100, Duration.ofMinutes(5)))
-              .buildBoundFactory(EnvelopeCodecBoundFactoryTest::orderAad);
+              .buildBound(EnvelopeCodecBoundTest::orderAad);
 
-      factory.create(1L).encode(PAYLOAD);
-      factory.create(2L).encode(PAYLOAD);
+      bound.bind(1L).encode(PAYLOAD);
+      bound.bind(2L).encode(PAYLOAD);
 
       assertThat(newKeys).hasValue(1);
     }
 
     @Test
     void still_decide_which_key_ids_are_allowed() {
-      byte[] encoded = orders.create(1L).encode(PAYLOAD);
+      byte[] encoded = orders.bind(1L).encode(PAYLOAD);
       Codec<byte[]> codec =
           EnvelopeCodec.builder(keys)
               .allowedKeyIds(keyId -> false)
-              .buildBoundFactory(EnvelopeCodecBoundFactoryTest::orderAad)
-              .create(1L);
+              .buildBound(EnvelopeCodecBoundTest::orderAad)
+              .bind(1L);
 
       assertThatExceptionOfType(DecryptionException.class)
           .isThrownBy(() -> codec.decode(encoded))
@@ -282,13 +280,12 @@ class EnvelopeCodecBoundFactoryTest {
     @Test
     void no_longer_matter_once_the_factory_is_built() {
       EnvelopeCodec.Builder builder = EnvelopeCodec.builder(keys);
-      BoundCodecFactory<Long, byte[]> factory =
-          builder.buildBoundFactory(EnvelopeCodecBoundFactoryTest::orderAad);
-      byte[] encoded = factory.create(1L).encode(PAYLOAD);
+      BoundCodec<Long, byte[]> bound = builder.buildBound(EnvelopeCodecBoundTest::orderAad);
+      byte[] encoded = bound.bind(1L).encode(PAYLOAD);
 
       builder.allowedKeyIds(keyId -> false).aad(orderAad(2L));
 
-      assertThat(factory.create(1L).decode(encoded)).isEqualTo(PAYLOAD);
+      assertThat(bound.bind(1L).decode(encoded)).isEqualTo(PAYLOAD);
     }
 
     @Test
@@ -296,7 +293,7 @@ class EnvelopeCodecBoundFactoryTest {
       EnvelopeCodec.Builder builder = EnvelopeCodec.builder(keys).provider(new EmptyProvider());
 
       assertThatIllegalStateException()
-          .isThrownBy(() -> builder.buildBoundFactory(EnvelopeCodecBoundFactoryTest::orderAad))
+          .isThrownBy(() -> builder.buildBound(EnvelopeCodecBoundTest::orderAad))
           .withMessageContaining("AES/GCM/NoPadding");
     }
 
@@ -305,7 +302,7 @@ class EnvelopeCodecBoundFactoryTest {
       EnvelopeCodec.Builder builder = EnvelopeCodec.builder(keys).aad(orderAad(1L));
 
       assertThatIllegalStateException()
-          .isThrownBy(() -> builder.buildBoundFactory(EnvelopeCodecBoundFactoryTest::orderAad))
+          .isThrownBy(() -> builder.buildBound(EnvelopeCodecBoundTest::orderAad))
           .withMessageContaining("aad");
     }
   }
@@ -318,37 +315,35 @@ class EnvelopeCodecBoundFactoryTest {
       EnvelopeCodec.Builder builder = EnvelopeCodec.builder(keys);
 
       assertThatNullPointerException()
-          .isThrownBy(() -> builder.buildBoundFactory(null))
+          .isThrownBy(() -> builder.buildBound(null))
           .withMessage("aad must not be null");
     }
 
     @Test
     void null_ref() {
-      BoundCodecFactory<Long, byte[]> ignoresItsRef =
-          EnvelopeCodec.builder(keys).buildBoundFactory(id -> PAYLOAD);
+      BoundCodec<Long, byte[]> ignoresItsRef =
+          EnvelopeCodec.builder(keys).buildBound(id -> PAYLOAD);
 
       assertThatNullPointerException()
-          .isThrownBy(() -> ignoresItsRef.create(null))
+          .isThrownBy(() -> ignoresItsRef.bind(null))
           .withMessage("ref must not be null");
     }
 
     @Test
     void null_aad() {
-      BoundCodecFactory<Long, byte[]> factory =
-          EnvelopeCodec.builder(keys).buildBoundFactory(id -> null);
+      BoundCodec<Long, byte[]> bound = EnvelopeCodec.builder(keys).buildBound(id -> null);
 
       assertThatNullPointerException()
-          .isThrownBy(() -> factory.create(1L))
+          .isThrownBy(() -> bound.bind(1L))
           .withMessage("aad must not be null");
     }
 
     @Test
     void empty_aad() {
-      BoundCodecFactory<Long, byte[]> factory =
-          EnvelopeCodec.builder(keys).buildBoundFactory(id -> new byte[0]);
+      BoundCodec<Long, byte[]> bound = EnvelopeCodec.builder(keys).buildBound(id -> new byte[0]);
 
       assertThatIllegalArgumentException()
-          .isThrownBy(() -> factory.create(1L))
+          .isThrownBy(() -> bound.bind(1L))
           .withMessageContaining("aad must not be empty");
     }
   }

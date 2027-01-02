@@ -5,9 +5,9 @@ classPath:
 - {name: org.jwcarman.codec.Binding$TextField, hash: 1489777033, hierarchicalHash: 128f2adac}
 - {name: org.jwcarman.codec.Binding$UuidField, hash: 1504194243, hierarchicalHash: 129ceaae6}
 - {name: org.jwcarman.codec.BoundCodec, hash: 2686128425, hierarchicalHash: a01b1129}
-- {name: org.jwcarman.codec.BoundCodecFactory, hash: 3014323454, hierarchicalHash: b3aaecfe}
-- {name: org.jwcarman.codec.BoundCodecFactory$1, hash: 4224829658, hierarchicalHash: 1af7cb5d8}
-- {name: org.jwcarman.codec.BoundCodecFactory$2, hash: 2817194503, hierarchicalHash: 15b95e705}
+- {name: org.jwcarman.codec.BoundCodecFactory, hash: 571798736, hierarchicalHash: 2214f4d0}
+- {name: org.jwcarman.codec.BoundCodecFactory$1, hash: 150129410, hierarchicalHash: 2b07bfd2}
+- {name: org.jwcarman.codec.BoundCodecFactory$2, hash: 2765945903, hierarchicalHash: c6f1f0ff}
 - {name: org.jwcarman.codec.BoundTransform, hash: 65364137, hierarchicalHash: 3e560a9}
 - {name: org.jwcarman.codec.Codec, hash: 2479136689, hierarchicalHash: 93c49fb1}
 - {name: org.jwcarman.codec.Codec$1, hash: 3063159247, hierarchicalHash: 14a58b980}
@@ -16,7 +16,7 @@ classPath:
 - {name: org.jwcarman.codec.CodecException, hash: 1088324764, hierarchicalHash: 40de849c}
 - {name: org.jwcarman.codec.CodecFactory, hash: 1007494262, hierarchicalHash: 3c0d2476}
 - {name: org.jwcarman.codec.CodecFactory$1, hash: 1058779053, hierarchicalHash: 7b28d423}
-- {name: org.jwcarman.codec.CodecFactory$2, hash: 1987036067, hierarchicalHash: b27ce819}
+- {name: org.jwcarman.codec.CodecFactory$2, hash: 1228260808, hierarchicalHash: 8542ea3e}
 - {name: org.jwcarman.codec.InvalidPayloadException, hash: 984322563, hierarchicalHash: 7b8a169f}
 - {name: org.jwcarman.codec.InvalidValueException, hash: 3593113482, hierarchicalHash: '117091426'}
 - {name: org.jwcarman.codec.TransientCodecException, hash: 1377079830, hierarchicalHash: 92f316b2}

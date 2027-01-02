@@ -17,13 +17,13 @@ classPath:
   hash: 2982834891, hierarchicalHash: '1935e2184'}
 - {name: org.jwcarman.codec.bulla.BullaBoundCodecCompositionTest$Re_encrypting_with_a_step_after_encryption$OrderWithNote,
   hash: 483666, hierarchicalHash: b1d1d41d}
-- {name: org.jwcarman.codec.bulla.BullaBoundCodecSpringBootTest, hash: 1279251131, hierarchicalHash: 4c3fd2bb}
+- {name: org.jwcarman.codec.bulla.BullaBoundCodecSpringBootTest, hash: 3960591877, hierarchicalHash: ec11d605}
 - {name: org.jwcarman.codec.bulla.BullaBoundCodecSpringBootTest$Encryption, hash: 1847859862,
-  hierarchicalHash: ba63ed51}
+  hierarchicalHash: 15a35f09b}
 - {name: org.jwcarman.codec.bulla.BullaBoundCodecSpringBootTest$Order, hash: 1673503463,
-  hierarchicalHash: afff75a2}
+  hierarchicalHash: 14fd178ec}
 - {name: org.jwcarman.codec.bulla.BullaBoundCodecSpringBootTest$OrderRef, hash: 3400503617,
-  hierarchicalHash: 116ef63fc}
+  hierarchicalHash: 1b6c16746}
 - {name: org.jwcarman.codec.bulla.BullaBoundCodecTest, hash: 1948351264, hierarchicalHash: 74217b20}
 - {name: org.jwcarman.codec.bulla.BullaBoundCodecTest$Bulla_and_the_codec_share_a_format,
   hash: 610256501, hierarchicalHash: '98814195'}

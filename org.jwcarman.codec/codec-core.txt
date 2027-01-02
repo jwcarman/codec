@@ -11,24 +11,24 @@ classPath:
 - {name: org.jwcarman.codec.BindingTest$Its_bytes$1Pair, hash: 3953633913, hierarchicalHash: 1c9c8429d}
 - {name: org.jwcarman.codec.BindingTest$Ref, hash: 933133561, hierarchicalHash: a4b0a2a1}
 - {name: org.jwcarman.codec.BoundCodec, hash: 2686128425, hierarchicalHash: a01b1129}
-- {name: org.jwcarman.codec.BoundCodecFactory, hash: 3014323454, hierarchicalHash: b3aaecfe}
-- {name: org.jwcarman.codec.BoundCodecFactory$1, hash: 4224829658, hierarchicalHash: 1af7cb5d8}
-- {name: org.jwcarman.codec.BoundCodecFactory$2, hash: 2817194503, hierarchicalHash: 15b95e705}
-- {name: org.jwcarman.codec.BoundCodecFactoryTest, hash: 3618486550, hierarchicalHash: d7adb916}
-- {name: org.jwcarman.codec.BoundCodecFactoryTest$1, hash: 616303969, hierarchicalHash: fc69c677}
+- {name: org.jwcarman.codec.BoundCodecFactory, hash: 571798736, hierarchicalHash: 2214f4d0}
+- {name: org.jwcarman.codec.BoundCodecFactory$1, hash: 150129410, hierarchicalHash: 2b07bfd2}
+- {name: org.jwcarman.codec.BoundCodecFactory$2, hash: 2765945903, hierarchicalHash: c6f1f0ff}
+- {name: org.jwcarman.codec.BoundCodecFactoryTest, hash: 1273414607, hierarchicalHash: 4be6c3cf}
+- {name: org.jwcarman.codec.BoundCodecFactoryTest$1, hash: 616303969, hierarchicalHash: 70a2d130}
 - {name: org.jwcarman.codec.BoundCodecFactoryTest$1$1, hash: 2621292699, hierarchicalHash: c0f9cdfc}
-- {name: org.jwcarman.codec.BoundCodecFactoryTest$2, hash: 900715197, hierarchicalHash: 10d5d8bd3}
-- {name: org.jwcarman.codec.BoundCodecFactoryTest$3, hash: 472661303, hierarchicalHash: f3d9f64d}
-- {name: org.jwcarman.codec.BoundCodecFactoryTest$DocumentId, hash: 4251811700, hierarchicalHash: 1d51b388a}
-- {name: org.jwcarman.codec.BoundCodecFactoryTest$PageId, hash: 317024554, hierarchicalHash: ea932240}
-- {name: org.jwcarman.codec.BoundCodecFactoryTest$Steps, hash: 209398902, hierarchicalHash: e428e58c}
-- {name: org.jwcarman.codec.BoundCodecFactoryTest$Suffix, hash: 2590734475, hierarchicalHash: 1721931a1}
-- {name: org.jwcarman.codec.BoundCodecFactoryTest$With_a_bound_step, hash: 3484498654,
-  hierarchicalHash: 1a75ef3f4}
-- {name: org.jwcarman.codec.BoundCodecFactoryTest$With_a_bound_step$1, hash: 900797785,
-  hierarchicalHash: 1a37b9faa}
-- {name: org.jwcarman.codec.BoundCodecFactoryTest$Without_a_bound_step, hash: 2837962224,
-  hierarchicalHash: 180d59706}
+- {name: org.jwcarman.codec.BoundCodecFactoryTest$2, hash: 900715197, hierarchicalHash: 8196968c}
+- {name: org.jwcarman.codec.BoundCodecFactoryTest$3, hash: 472661303, hierarchicalHash: '68130106'}
+- {name: org.jwcarman.codec.BoundCodecFactoryTest$DocumentId, hash: 4251811700, hierarchicalHash: '149544343'}
+- {name: org.jwcarman.codec.BoundCodecFactoryTest$PageId, hash: 317024554, hierarchicalHash: 5ecc2cf9}
+- {name: org.jwcarman.codec.BoundCodecFactoryTest$Steps, hash: 1074015899, hierarchicalHash: 8beaf26a}
+- {name: org.jwcarman.codec.BoundCodecFactoryTest$Suffix, hash: 2590734475, hierarchicalHash: e6523c5a}
+- {name: org.jwcarman.codec.BoundCodecFactoryTest$With_a_bound_transform, hash: 4162997254,
+  hierarchicalHash: 144090fd5}
+- {name: org.jwcarman.codec.BoundCodecFactoryTest$With_a_bound_transform$1, hash: 322970167,
+  hierarchicalHash: 1a97bbdb0}
+- {name: org.jwcarman.codec.BoundCodecFactoryTest$Without_a_bound_transform, hash: 1031334606,
+  hierarchicalHash: 895fae9d}
 - {name: org.jwcarman.codec.BoundCodecTest, hash: 628784529, hierarchicalHash: 257a7d91}
 - {name: org.jwcarman.codec.BoundCodecTest$1, hash: 3529836824, hierarchicalHash: f7df86a9}
 - {name: org.jwcarman.codec.BoundCodecTest$A_codec_followed_by_a_bound_step, hash: 2258876374,
@@ -49,7 +49,7 @@ classPath:
 - {name: org.jwcarman.codec.CodecExceptionsTest$Family, hash: 3615033087, hierarchicalHash: 14f0bdaab}
 - {name: org.jwcarman.codec.CodecFactory, hash: 1007494262, hierarchicalHash: 3c0d2476}
 - {name: org.jwcarman.codec.CodecFactory$1, hash: 1058779053, hierarchicalHash: 7b28d423}
-- {name: org.jwcarman.codec.CodecFactory$2, hash: 1987036067, hierarchicalHash: b27ce819}
+- {name: org.jwcarman.codec.CodecFactory$2, hash: 1228260808, hierarchicalHash: 8542ea3e}
 - {name: org.jwcarman.codec.CodecFactoryTest, hash: 2527322400, hierarchicalHash: 96a3e120}
 - {name: org.jwcarman.codec.CodecFactoryTest$1, hash: 1261091937, hierarchicalHash: e1ce9d81}
 - {name: org.jwcarman.codec.CodecFactoryTest$1$1, hash: 2179408691, hierarchicalHash: cd11df94}
@@ -600,53 +600,53 @@ files:
       killingTestClass: org.jwcarman.codec.BoundCodecFactoryTest
       coveringTestClasses: [org.jwcarman.codec.BoundCodecFactoryTest]
     - line: 93
-      method: requireBoundStep
+      method: requireBoundTransform
       methodDesc: ()Lorg/jwcarman/codec/BoundCodecFactory;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [5]
       status: KILLED
-      killingTest: org.jwcarman.codec.BoundCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.BoundCodecFactoryTest]/[nested-class:Without_a_bound_step]/[method:says_so_when_one_is_required()]
+      killingTest: org.jwcarman.codec.BoundCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.BoundCodecFactoryTest]/[nested-class:Without_a_bound_transform]/[method:says_so_when_one_is_required()]
       killingTestClass: org.jwcarman.codec.BoundCodecFactoryTest
       coveringTestClasses: [org.jwcarman.codec.BoundCodecFactoryTest]
     - line: 93
-      method: requireBoundStep
+      method: requireBoundTransform
       methodDesc: ()Lorg/jwcarman/codec/BoundCodecFactory;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [5]
       status: KILLED
-      killingTest: org.jwcarman.codec.BoundCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.BoundCodecFactoryTest]/[nested-class:With_a_bound_step]/[method:has_a_bound_step_whatever_follows()]
+      killingTest: org.jwcarman.codec.BoundCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.BoundCodecFactoryTest]/[nested-class:With_a_bound_transform]/[method:has_a_bound_transform_whatever_follows()]
       killingTestClass: org.jwcarman.codec.BoundCodecFactoryTest
       coveringTestClasses: [org.jwcarman.codec.BoundCodecFactoryTest]
-    - line: 97
-      method: requireBoundStep
+    - line: 98
+      method: requireBoundTransform
       methodDesc: ()Lorg/jwcarman/codec/BoundCodecFactory;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
       indexes: [17]
       status: KILLED
-      killingTest: org.jwcarman.codec.BoundCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.BoundCodecFactoryTest]/[nested-class:With_a_bound_step]/[method:has_a_bound_step_whatever_follows()]
+      killingTest: org.jwcarman.codec.BoundCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.BoundCodecFactoryTest]/[nested-class:With_a_bound_transform]/[method:has_a_bound_transform_whatever_follows()]
       killingTestClass: org.jwcarman.codec.BoundCodecFactoryTest
       coveringTestClasses: [org.jwcarman.codec.BoundCodecFactoryTest]
-    - line: 112
+    - line: 113
       method: andThen
       methodDesc: (Lorg/jwcarman/codec/Codec;)Lorg/jwcarman/codec/BoundCodecFactory;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
       indexes: [19]
       status: KILLED
-      killingTest: org.jwcarman.codec.BoundCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.BoundCodecFactoryTest]/[nested-class:Without_a_bound_step]/[method:says_so_when_one_is_required()]
+      killingTest: org.jwcarman.codec.BoundCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.BoundCodecFactoryTest]/[nested-class:Without_a_bound_transform]/[method:says_so_when_one_is_required()]
       killingTestClass: org.jwcarman.codec.BoundCodecFactoryTest
       coveringTestClasses: [org.jwcarman.codec.BoundCodecFactoryTest]
-    - line: 136
+    - line: 137
       method: andThenBound
       methodDesc: (Lorg/jwcarman/codec/BoundTransform;)Lorg/jwcarman/codec/BoundCodecFactory;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
       indexes: [19]
       status: KILLED
-      killingTest: org.jwcarman.codec.BoundCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.BoundCodecFactoryTest]/[nested-class:With_a_bound_step]/[method:has_a_bound_step_whatever_follows()]
+      killingTest: org.jwcarman.codec.BoundCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.BoundCodecFactoryTest]/[nested-class:With_a_bound_transform]/[method:has_a_bound_transform_whatever_follows()]
       killingTestClass: org.jwcarman.codec.BoundCodecFactoryTest
       coveringTestClasses: [org.jwcarman.codec.BoundCodecFactoryTest]
   - name: org.jwcarman.codec.BoundCodecFactory$1
     mutants:
-    - line: 115
+    - line: 116
       method: create
       methodDesc: (Lorg/jwcarman/specular/TypeRef;Lorg/jwcarman/codec/Binding;)Lorg/jwcarman/codec/BoundCodec;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -655,42 +655,42 @@ files:
       killingTest: org.jwcarman.codec.BoundCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.BoundCodecFactoryTest]/[nested-class:Steps]/[method:apply_in_order_and_unwind_in_reverse()]
       killingTestClass: org.jwcarman.codec.BoundCodecFactoryTest
       coveringTestClasses: [org.jwcarman.codec.BoundCodecFactoryTest]
-    - line: 120
-      method: hasBoundStep
+    - line: 121
+      method: hasBoundTransform
       methodDesc: ()Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
       indexes: [6]
       status: KILLED
-      killingTest: org.jwcarman.codec.BoundCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.BoundCodecFactoryTest]/[nested-class:With_a_bound_step]/[method:has_a_bound_step_whatever_follows()]
+      killingTest: org.jwcarman.codec.BoundCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.BoundCodecFactoryTest]/[nested-class:With_a_bound_transform]/[method:has_a_bound_transform_whatever_follows()]
       killingTestClass: org.jwcarman.codec.BoundCodecFactoryTest
       coveringTestClasses: [org.jwcarman.codec.BoundCodecFactoryTest]
-    - line: 120
-      method: hasBoundStep
+    - line: 121
+      method: hasBoundTransform
       methodDesc: ()Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
       indexes: [6]
       status: KILLED
-      killingTest: org.jwcarman.codec.BoundCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.BoundCodecFactoryTest]/[nested-class:Without_a_bound_step]/[method:says_so_when_one_is_required()]
+      killingTest: org.jwcarman.codec.BoundCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.BoundCodecFactoryTest]/[nested-class:Without_a_bound_transform]/[method:says_so_when_one_is_required()]
       killingTestClass: org.jwcarman.codec.BoundCodecFactoryTest
       coveringTestClasses: [org.jwcarman.codec.BoundCodecFactoryTest]
   - name: org.jwcarman.codec.BoundCodecFactory$2
     mutants:
-    - line: 139
+    - line: 140
       method: create
       methodDesc: (Lorg/jwcarman/specular/TypeRef;Lorg/jwcarman/codec/Binding;)Lorg/jwcarman/codec/BoundCodec;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
       indexes: [13]
       status: KILLED
-      killingTest: org.jwcarman.codec.BoundCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.BoundCodecFactoryTest]/[nested-class:With_a_bound_step]/[method:refuses_another_records_bytes()]
+      killingTest: org.jwcarman.codec.BoundCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.BoundCodecFactoryTest]/[nested-class:With_a_bound_transform]/[method:refuses_another_records_bytes()]
       killingTestClass: org.jwcarman.codec.BoundCodecFactoryTest
       coveringTestClasses: [org.jwcarman.codec.BoundCodecFactoryTest]
-    - line: 144
-      method: hasBoundStep
+    - line: 145
+      method: hasBoundTransform
       methodDesc: ()Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
       indexes: [4]
       status: KILLED
-      killingTest: org.jwcarman.codec.BoundCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.BoundCodecFactoryTest]/[nested-class:With_a_bound_step]/[method:has_a_bound_step_whatever_follows()]
+      killingTest: org.jwcarman.codec.BoundCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.BoundCodecFactoryTest]/[nested-class:With_a_bound_transform]/[method:has_a_bound_transform_whatever_follows()]
       killingTestClass: org.jwcarman.codec.BoundCodecFactoryTest
       coveringTestClasses: [org.jwcarman.codec.BoundCodecFactoryTest]
 - name: Codec.java
@@ -869,7 +869,7 @@ files:
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
       indexes: [7]
       status: KILLED
-      killingTest: org.jwcarman.codec.BoundCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.BoundCodecFactoryTest]/[nested-class:With_a_bound_step]/[method:has_a_bound_step_whatever_follows()]
+      killingTest: org.jwcarman.codec.BoundCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.BoundCodecFactoryTest]/[nested-class:With_a_bound_transform]/[method:has_a_bound_transform_whatever_follows()]
       killingTestClass: org.jwcarman.codec.BoundCodecFactoryTest
       coveringTestClasses: [org.jwcarman.codec.BoundCodecFactoryTest]
   - name: org.jwcarman.codec.CodecFactory$1
@@ -913,11 +913,11 @@ files:
       killingTestClass: org.jwcarman.codec.BoundCodecFactoryTest
       coveringTestClasses: [org.jwcarman.codec.BoundCodecFactoryTest]
     - line: 100
-      method: hasBoundStep
+      method: hasBoundTransform
       methodDesc: ()Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
       indexes: [4]
       status: KILLED
-      killingTest: org.jwcarman.codec.BoundCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.BoundCodecFactoryTest]/[nested-class:Without_a_bound_step]/[method:says_so_when_one_is_required()]
+      killingTest: org.jwcarman.codec.BoundCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.BoundCodecFactoryTest]/[nested-class:Without_a_bound_transform]/[method:says_so_when_one_is_required()]
       killingTestClass: org.jwcarman.codec.BoundCodecFactoryTest
       coveringTestClasses: [org.jwcarman.codec.BoundCodecFactoryTest]

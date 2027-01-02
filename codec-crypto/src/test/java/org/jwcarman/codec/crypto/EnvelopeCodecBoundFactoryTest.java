@@ -26,6 +26,7 @@ import java.security.Provider;
 import java.time.Duration;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.Predicate;
 import javax.crypto.SecretKey;
 import javax.crypto.spec.SecretKeySpec;
 import org.junit.jupiter.api.DisplayNameGeneration;
@@ -156,6 +157,81 @@ class EnvelopeCodecBoundFactoryTest {
       Codec<byte[]> other = after.create(2L);
 
       assertThatExceptionOfType(DecryptionException.class).isThrownBy(() -> other.decode(fresh));
+    }
+  }
+
+  /** Mistakes that leave a swept row unreadable, each caught by the check the guide adds. */
+  @Nested
+  class Checking_a_re_encrypted_row_without_the_old_key {
+
+    private final SecretKey oldKek = new SecretKeySpec(new byte[32], "AES");
+    private final SecretKey newKek = new SecretKeySpec(NEW_KEK_BYTES, "AES");
+    private final Map<String, SecretKey> both = Map.of("old", oldKek, "new", newKek);
+
+    @Test
+    void catches_a_new_key_missing_from_the_allowed_key_ids() {
+      Predicate<String> forgotten = "old"::equals;
+      Codec<byte[]> row =
+          EnvelopeCodec.builder(new JceDataKeyProvider("new", both))
+              .allowedKeyIds(forgotten)
+              .buildBoundFactory(EnvelopeCodecBoundFactoryTest::orderAad)
+              .create(1L);
+      Codec<byte[]> withoutOldKey =
+          EnvelopeCodec.builder(new JceDataKeyProvider("new", Map.of("new", newKek)))
+              .allowedKeyIds(forgotten)
+              .buildBoundFactory(EnvelopeCodecBoundFactoryTest::orderAad)
+              .create(1L);
+
+      byte[] fresh = row.encode(PAYLOAD);
+
+      assertThatExceptionOfType(DecryptionException.class)
+          .isThrownBy(() -> withoutOldKey.decode(fresh));
+    }
+
+    @Test
+    void catches_a_reused_data_key_still_wrapped_under_the_old_key() {
+      SwitchingProvider provider = new SwitchingProvider(new JceDataKeyProvider("old", both));
+      Codec<byte[]> row =
+          EnvelopeCodec.builder(provider)
+              .strategy(new BoundedDataKeyStrategy(100, Duration.ofHours(1)))
+              .buildBoundFactory(EnvelopeCodecBoundFactoryTest::orderAad)
+              .create(1L);
+      byte[] stored = row.encode(PAYLOAD);
+      provider.current = new JceDataKeyProvider("new", both);
+
+      byte[] fresh = row.encode(row.decode(stored));
+
+      Codec<byte[]> withoutOldKey =
+          EnvelopeCodec.builder(new JceDataKeyProvider("new", Map.of("new", newKek)))
+              .buildBoundFactory(EnvelopeCodecBoundFactoryTest::orderAad)
+              .create(1L);
+      assertThatExceptionOfType(DecryptionException.class)
+          .isThrownBy(() -> withoutOldKey.decode(fresh));
+    }
+  }
+
+  /** A provider whose current key changes in place, as behind a key service's alias. */
+  private static final class SwitchingProvider implements DataKeyProvider {
+
+    private DataKeyProvider current;
+
+    SwitchingProvider(DataKeyProvider current) {
+      this.current = current;
+    }
+
+    @Override
+    public DataKey newDataKey() {
+      return current.newDataKey();
+    }
+
+    @Override
+    public SecretKey unwrap(String keyId, byte[] wrapped) {
+      return current.unwrap(keyId, wrapped);
+    }
+
+    @Override
+    public boolean allowsKeyId(String keyId) {
+      return current.allowsKeyId(keyId);
     }
   }
 

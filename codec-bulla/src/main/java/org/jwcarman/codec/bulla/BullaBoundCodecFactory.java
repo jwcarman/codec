@@ -53,15 +53,16 @@ import org.jwcarman.codec.TransientCodecException;
  * <p>Where one codec has to serve every value, as in a cache or a Kafka serializer, use {@link
  * #shared(Bulla, String)}. Anyone who can write to the store can swap its values with each other.
  *
- * <p>Encoding throws {@link TransientCodecException} when the key service is unavailable, a key
- * cannot be used, or Bulla fails in any other way, except that a {@link NullPointerException} or
- * {@link IllegalArgumentException} is passed on as it is. Decoding throws it when Bulla reports
- * that the key service is unavailable or a key cannot be used.
+ * <p>Encoding and decoding throw {@link TransientCodecException} when Bulla reports that the key
+ * service is unavailable or a key cannot be used, and when Bulla or one of the kind's functions
+ * fails in an unexpected way. A {@link NullPointerException} or {@link IllegalArgumentException} is
+ * passed on as it is.
  *
  * <p><strong>Never delete or overwrite data because decoding threw {@link
- * InvalidPayloadException}.</strong> Bulla refuses without saying why, so intact data is reported
- * exactly as forged data is when its key is no longer configured, when the service has lost
- * permission to decrypt with it, or when a key service fails in a way Bulla does not expect.
+ * InvalidPayloadException}.</strong> Bulla refuses without saying why, so intact data can be
+ * reported exactly as forged data is: when its key is no longer configured, when a newer version of
+ * Bulla wrote it, when a key service fails in a way Bulla does not expect while decoding, and, with
+ * some key services such as AWS KMS, when permission to decrypt is lost.
  *
  * <p>Instances and the codecs they make are immutable and thread-safe. Experimental until Bulla has
  * had its outside cryptographic review.
@@ -123,7 +124,7 @@ public final class BullaBoundCodecFactory<R> implements BoundCodecFactory<R, byt
    *
    * <p>A ref that the kind cannot turn into a context, such as a blank name, is not noticed here:
    * encoding or decoding with the codec throws {@link IllegalArgumentException}. An exception from
-   * the kind's own functions is passed on too, so its message may contain the ref.
+   * the kind's own functions is passed on, or kept as the cause, so its message may reveal the ref.
    *
    * @param ref the record a value belongs to; decoding needs the same one
    * @return a codec that only reads what was written for refs with the same context

@@ -17,6 +17,7 @@ package org.jwcarman.codec.crypto;
 
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 
 import java.security.SecureRandom;
 import java.util.HexFormat;
@@ -25,6 +26,7 @@ import javax.crypto.spec.SecretKeySpec;
 import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.api.Test;
+import org.jwcarman.codec.BoundCodecFactory;
 
 @DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
 class WireFormatVectorTest {
@@ -107,6 +109,22 @@ class WireFormatVectorTest {
         .isNotEqualTo(java.util.Arrays.copyOfRange(first, headerLength - 12, headerLength));
     assertThat(codec.decode(first)).isEqualTo("one".getBytes(UTF_8));
     assertThat(codec.decode(second)).isEqualTo("two".getBytes(UTF_8));
+  }
+
+  @Test
+  void the_frozen_vector_with_aad_still_decodes_and_only_with_its_aad() {
+    EnvelopeCodec.Builder builder =
+        EnvelopeCodec.builder(
+            new JceDataKeyProvider("kek", Map.of("kek", new SecretKeySpec(new byte[32], "AES"))));
+    byte[] frozen = HexFormat.of().parseHex(FROZEN_VECTOR_WITH_AAD_HEX);
+    BoundCodecFactory<Long, byte[]> bound =
+        builder.buildBoundFactory(id -> ("order:" + id).getBytes(UTF_8));
+    EnvelopeCodec unbound = builder.build();
+    EnvelopeCodec fixed = builder.aad("order:42".getBytes(UTF_8)).build();
+
+    assertThat(bound.create(42L).decode(frozen)).isEqualTo("codec-crypto v1".getBytes(UTF_8));
+    assertThat(fixed.decode(frozen)).isEqualTo("codec-crypto v1".getBytes(UTF_8));
+    assertThatExceptionOfType(DecryptionException.class).isThrownBy(() -> unbound.decode(frozen));
   }
 
   @Test

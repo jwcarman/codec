@@ -167,7 +167,8 @@ not bound to a record is an ordinary codec: `.version(1, oldEncryption)`.
     Moving from unbound to bound encryption does not protect anything while the old version
     is still registered. Anyone who can write to the store can put a version 1 value, such
     as one saved from a backup, into any record, and it will be read. [Rewrite the old
-    values](encryption.md#re-encrypting-stored-data), then remove version 1.
+    values](encryption.md#re-encrypting-stored-data), check that none are left, then remove
+    version 1.
 
 ## A payload without the header
 

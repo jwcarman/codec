@@ -37,6 +37,7 @@ import org.jwcarman.codec.crypto.EnvelopeCodec;
 import org.jwcarman.codec.crypto.JceDataKeyProvider;
 import org.jwcarman.codec.jackson.JacksonCodecFactory;
 import org.jwcarman.codec.transform.compress.GzipCodec;
+import org.jwcarman.codec.transform.encoding.Base64Codec;
 import org.jwcarman.codec.versioned.VersionedCodec;
 import tools.jackson.databind.json.JsonMapper;
 
@@ -159,6 +160,38 @@ class BullaBoundCodecFactoryCompositionTest {
       byte[] fresh = row.encode(row.decode(stored));
 
       assertThat(json.andThenBound(after).create(1L).decode(fresh)).isEqualTo(LAMP);
+    }
+  }
+
+  /** Why the encryption guide says to leave the value's own codec out of the sweep. */
+  @Nested
+  class Re_encrypting_with_a_step_after_encryption {
+
+    record OrderWithNote(long id, String item, String note) {}
+
+    private final Codec<OrderWithNote> jsonWithNote =
+        new JacksonCodecFactory(JsonMapper.builder().build()).create(OrderWithNote.class);
+    private final OrderWithNote gift = new OrderWithNote(1L, "lamp", "gift wrap");
+    private final Codec<OrderWithNote> writer =
+        jsonWithNote.andThenBound(crypto).create(1L).andThen(Base64Codec.basic());
+    private final byte[] stored = writer.encode(gift);
+
+    @Test
+    void from_encryption_onward_keeps_everything() {
+      Codec<byte[]> row = crypto.create(1L).andThen(Base64Codec.basic());
+
+      byte[] fresh = row.encode(row.decode(stored));
+
+      assertThat(writer.decode(fresh)).isEqualTo(gift);
+    }
+
+    @Test
+    void with_the_whole_codec_drops_fields_the_class_no_longer_has() {
+      Codec<Order> whole = json.andThenBound(crypto).create(1L).andThen(Base64Codec.basic());
+
+      byte[] fresh = whole.encode(whole.decode(stored));
+
+      assertThat(writer.decode(fresh)).isEqualTo(new OrderWithNote(1L, "lamp", null));
     }
   }
 

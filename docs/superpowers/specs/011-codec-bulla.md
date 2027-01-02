@@ -126,9 +126,10 @@ CodecFactoryCustomizer encrypted(Bulla bulla) {
 | `RejectedWriterException` | `InvalidPayloadException` | quarantine |
 | `KeyServiceUnavailableException` | `TransientCodecException` | retry |
 | `KeyUnusableException` | `TransientCodecException` | alert; keep the data |
-| anything else unchecked while encoding, such as `ConfigurationException`, except `NullPointerException` and `IllegalArgumentException` | `TransientCodecException` | read the cause; keep the data |
+| anything else unchecked, such as `ConfigurationException`, except `NullPointerException` and `IllegalArgumentException` | `TransientCodecException` | read the cause; keep the data |
 
 - The mapping is the same for encode and decode. The Bulla exception is kept as the cause.
+  Bulla itself throws different things, though: see the last known limit below.
 - From `of` and `shared`, `ConfigurationException` is a wiring error and passes through.
   They also fail this way on an open-only `Bulla`, which cannot seal.
 - A `null` payload or ref, and a ref Bulla cannot turn into a context, keep the JDK's
@@ -140,8 +141,9 @@ key that way. The guide must say so: after removing a key from the configuration
 looks corrupt, so do not delete data on this exception alone. An envelope version newer
 than the Bulla in use is refused the same way, not reported as `UnsupportedFormatException`.
 
-**Known limit: so do lost permission to decrypt and unexpected key-service failures while
-decoding.** Bulla refuses those without a cause too, so they are also `InvalidPayloadException`.
+**Known limit: so do unexpected key-service failures while decoding.** Bulla refuses those
+without a cause too, so they are also `InvalidPayloadException`. Lost permission to decrypt is
+one of them on AWS KMS and OpenBao; on Google Cloud KMS and Azure it is `KeyUnusableException`.
 
 ## Moving from `codec-crypto`
 

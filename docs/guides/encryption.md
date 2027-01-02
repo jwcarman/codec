@@ -172,43 +172,64 @@ rejected before decryption is attempted.
 
 ## Re-encrypting stored data
 
-To stop depending on an old key, move the stored rows to the new one:
+To stop depending on an old key, move the stored rows to a new one. Finish each step on
+every running instance before you start the next:
 
-1. Add the new key to every running instance, with the old one still current.
-2. Make the new key current everywhere. New rows use it from now on.
-3. Re-encrypt the old rows.
-4. Remove the old key. Backups made before the sweep still need it.
+1. **Add the new key**, with the old one still current. If you set `allowedKeyIds`, allow the
+   new key there too.
+2. **Make the new key current.** New rows use it from now on.
+3. **Re-encrypt the stored rows**, as below.
+4. **Check that every row can be read without the old key.** Decode them all with a codec that
+   has only the new key. If one fails, leave it as it is, find out why, and go back to step 3.
+5. **Remove the old key** from the configuration. Keep the key itself until every backup made
+   before the sweep has expired.
 
-Step 3 needs only the encryption step, which turns bytes into bytes. Decoding accepts any
-key still in the map, and encoding uses the current one:
+Re-encrypting needs only the encryption step, which turns bytes into bytes. This version makes
+the check in step 4 for each row before it is written, so a mistake in the configuration stops
+the sweep at the first row. It does not replace step 4, which also finds rows written by others
+behind the sweep:
 
 ```java
-import org.jwcarman.codec.BoundCodecFactory;
 import org.jwcarman.codec.Codec;
 
-byte[] reencrypt(BoundCodecFactory<Long, byte[]> encryption, long id, byte[] stored) {
-    Codec<byte[]> row = encryption.create(id);
-    return row.encode(row.decode(stored));
+/** Both codecs are for the same record; the second has only the new key. */
+byte[] reencrypt(Codec<byte[]> row, Codec<byte[]> withoutOldKey, byte[] stored) {
+    byte[] fresh = row.encode(row.decode(stored));
+    withoutOldKey.decode(fresh);  // throws if the result still needs the old key
+    return fresh;
 }
 ```
 
-Write the result back only if the row has not changed since you read it, or the sweep can
-undo someone else's update:
+Call it with `encryption.create(id)` and the same from a factory without the old key. Write the
+result back only if the row has not changed since you read it, or the sweep can undo someone
+else's update:
 
 ```sql
 UPDATE orders SET data = :fresh WHERE id = :id AND data = :stored
 ```
 
-- **This needs encryption to be the last step in the chain.** If another step follows it,
-  such as Base64, decode and encode with the whole codec instead.
-- **If a row cannot be decoded, leave it as it is** and look into it. Do not remove the old
-  key while any such row remains.
-- **The sweep rewrites every row**, because a codec cannot say which key a row uses. Running
-  it twice is harmless.
+If no row was updated, someone changed it meanwhile, and the next pass looks at it again. Some
+databases cannot compare large binary columns; compare a version column there instead.
+
+- **Leave the value's own codec out of it.** Decoding to an `Order` and encoding that again
+  drops every stored field that today's class does not have. If another step follows
+  encryption, such as Base64, use the steps from encryption onward:
+  `encryption.create(id).andThen(Base64Codec.basic())`.
+- **A reused data key can outlive step 2.** With `BoundedDataKeyStrategy` and a provider whose
+  current key changes in place, such as an alias in a key service, new rows keep the old key
+  until the data key expires. Restart the instances or wait for `maxAge` before step 3.
+- **The sweep rewrites every row**, because a codec cannot say which key a row uses. Running it
+  twice is harmless.
 - **The payload is always encrypted again.** The wrapped key is part of what GCM
   authenticates, so it cannot be replaced on its own.
-- **A `VersionedCodec` as the encryption step** works the same way: the sweep moves each
-  row to the version being written, and the old version can then be removed.
+- **A `VersionedCodec` as the encryption step** works the same way, with versions in place of
+  keys: the sweep moves each row to the version being written, and the old version can be
+  removed after the same check.
+- **Binding rows that were not bound** makes their current places permanent. A value that was
+  swapped into another row before the sweep belongs to that row afterwards. If the value holds
+  its own id, compare it with the row's during the sweep.
+- **It does not undo a leak.** Anyone who has the old key and an old copy can still read that
+  copy.
 
 ## Choosing a data-key strategy
 

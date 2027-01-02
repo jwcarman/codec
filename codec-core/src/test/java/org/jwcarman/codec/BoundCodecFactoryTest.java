@@ -172,6 +172,62 @@ class BoundCodecFactoryTest {
     assertThat(second.create(42L).encode("hello")).asString().isEqualTo("hello22");
   }
 
+  @Nested
+  class A_plain_codec_as_a_bound_factory {
+
+    private final BoundCodecFactory<Character, String> unbound = TEXT.asBoundFactory();
+
+    @Test
+    void gives_every_ref_that_same_codec() {
+      assertThat(unbound.create('x')).isSameAs(TEXT);
+      assertThat(unbound.create('y')).isSameAs(TEXT);
+    }
+
+    @Test
+    void takes_a_bound_step_as_the_codec_itself_would() {
+      BoundCodecFactory<Character, String> chained = unbound.andThenBound(Appending::new);
+
+      assertThat(chained.create('x').encode("hello")).asString().isEqualTo("hellox");
+      assertThat(chained.create('x').decode(bytes("hellox"))).isEqualTo("hello");
+    }
+
+    @Test
+    void keeps_the_ref_of_a_codec_that_is_already_bound() {
+      BoundCodecFactory<Character, String> factory = bound.create('x').asBoundFactory();
+
+      assertThat(factory.create('y').encode("hello")).asString().isEqualTo("hellox");
+    }
+  }
+
+  /** What a library does when it chooses the root codec and lets an application add steps. */
+  @Nested
+  class Steps_collected_before_there_is_a_codec_to_add_them_to {
+
+    private final BoundCodecFactory<Character, byte[]> none = Codec.identity().asBoundFactory();
+
+    @Test
+    void change_nothing_when_there_are_none() {
+      Codec<String> codec = TEXT.andThenBound(none).create('x');
+
+      assertThat(codec.encode("hello")).asString().isEqualTo("hello");
+      assertThat(codec.decode(bytes("hello"))).isEqualTo("hello");
+    }
+
+    @Test
+    void apply_in_the_order_they_were_added() {
+      BoundCodecFactory<Character, byte[]> steps =
+          none.andThen(new Appending('1')).andThenBound(Appending::new).andThen(new Appending('2'));
+      Codec<String> codec = TEXT.andThenBound(steps).create('x');
+
+      assertThat(codec.encode("hello")).asString().isEqualTo("hello1x2");
+      assertThat(codec.decode(bytes("hello1x2"))).isEqualTo("hello");
+    }
+  }
+
+  private static byte[] bytes(String text) {
+    return text.getBytes(StandardCharsets.UTF_8);
+  }
+
   @Test
   void a_lambda_can_give_every_ref_the_same_codec() {
     BoundCodecFactory<Long, String> unbound = id -> TEXT;

@@ -39,6 +39,29 @@ import java.util.function.Function;
 public interface Codec<T> {
 
   /**
+   * Returns a byte transform that changes nothing: both directions return the array they are given,
+   * not a copy.
+   *
+   * <p>It is the starting point for steps that are collected before there is a codec to add them
+   * to; see {@link #asBoundFactory()}.
+   *
+   * @return a codec that passes bytes through as they are
+   */
+  static Codec<byte[]> identity() {
+    return new Codec<>() {
+      @Override
+      public byte[] encode(byte[] value) {
+        return Objects.requireNonNull(value, "value must not be null");
+      }
+
+      @Override
+      public byte[] decode(byte[] bytes) {
+        return Objects.requireNonNull(bytes, "bytes must not be null");
+      }
+    };
+  }
+
+  /**
    * Encodes a value to bytes.
    *
    * @param value the value to encode
@@ -115,6 +138,30 @@ public interface Codec<T> {
   default <R> BoundCodecFactory<R, T> andThenBound(BoundCodecFactory<? super R, byte[]> next) {
     Objects.requireNonNull(next, "next must not be null");
     return ref -> andThen(next.create(ref));
+  }
+
+  /**
+   * Returns a factory that gives every ref this same codec, for code that takes a {@link
+   * BoundCodecFactory} when nothing needs to differ for each ref.
+   *
+   * <p>The factory ignores the ref, so it ties nothing to it: what is written for one ref can be
+   * read with any other. That includes a codec that came from a {@link BoundCodecFactory}, which
+   * stays bound to the ref it was created for, whatever ref this factory is given.
+   *
+   * <p>A library that chooses the codec itself and lets an application add steps can start from no
+   * steps at all:
+   *
+   * {@snippet lang = java :
+   * BoundCodecFactory<String, byte[]> steps = Codec.identity().asBoundFactory();
+   * steps = steps.andThen(new GzipCodec()).andThenBound(encryption); // what the application adds
+   * byte[] stored = codecs.create(type).andThenBound(steps).create(id).encode(value);
+   * }
+   *
+   * @param <R> the type of ref to accept and ignore
+   * @return a factory whose every codec is this one
+   */
+  default <R> BoundCodecFactory<R, T> asBoundFactory() {
+    return ref -> this;
   }
 
   /**

@@ -81,18 +81,76 @@ steps chain in order, like any others:
 - `andThenBound(factory)` adds another that differs. `create(orderId)` gives the same id to
   every bound step, so they must all take the same type of ref.
 
+## Taking codecs in a library
+
 A library that stores values can accept a `BoundCodecFactory` and leave the encryption to
-the application. It is a functional interface, so an application that wants none passes a
-lambda that ignores the id:
+the application. An application that wants none calls `asBoundFactory()` on its plain codec,
+which gives a factory that ignores the id:
 
 ```java
 public OrderStore(BoundCodecFactory<Long, Order> codecs) { ... }
 
-new OrderStore(orderCodecs);       // encrypted, bound to each order
-new OrderStore(id -> orderCodec);  // the same codec for every order
+new OrderStore(orderCodecs);                  // encrypted, bound to each order
+new OrderStore(orderCodec.asBoundFactory());  // the same codec for every order
 ```
 
 So a library cannot assume that the factory it is given protects anything.
+
+!!! note "New in 0.14.0"
+    `asBoundFactory()` and `Codec.identity()` are not in 0.13.0. There, write the lambda
+    `id -> orderCodec` instead of `orderCodec.asBoundFactory()`.
+
+A library can also choose the format itself and only let the application add steps after it.
+Collect the steps in a `BoundCodecFactory<R, byte[]>`, starting from `Codec.identity()`,
+which changes nothing:
+
+```java
+import org.jwcarman.codec.BoundCodecFactory;
+import org.jwcarman.codec.Codec;
+import org.jwcarman.codec.CodecFactory;
+
+public class DocumentStore {
+
+    private final CodecFactory codecs;  // the library's choice, such as a JacksonCodecFactory
+    private BoundCodecFactory<String, byte[]> steps = Codec.identity().asBoundFactory();
+
+    DocumentStore(CodecFactory codecs) {
+        this.codecs = codecs;
+    }
+
+    /** Adds a step that is the same for every document. */
+    public DocumentStore andThen(Codec<byte[]> step) {
+        steps = steps.andThen(step);
+        return this;
+    }
+
+    /** Adds a step that differs for each document. Its ref is the document's id. */
+    public DocumentStore andThenBound(BoundCodecFactory<? super String, byte[]> step) {
+        steps = steps.andThenBound(step);
+        return this;
+    }
+
+    <T> byte[] encode(String id, Class<T> type, T value) {
+        return codecs.create(type).andThenBound(steps).create(id).encode(value);
+    }
+
+    <T> T decode(String id, Class<T> type, byte[] stored) {
+        return codecs.create(type).andThenBound(steps).create(id).decode(stored);
+    }
+}
+```
+
+The application uses the verbs it knows from a codec:
+
+```java
+store.andThen(new GzipCodec()).andThenBound(encryption);
+```
+
+Say in your library's documentation what the ref is, because the application's encryption is
+set up for it. Use something that identifies the record and never changes: encrypted data
+can only be read with the ref it was written with. Changing the steps, or their order, also
+stops stored data from being read, unless a [`VersionedCodec`](versioned.md) covers the
+change.
 
 !!! note "Not for caches or Kafka"
     Spring Data Redis and Kafka never tell a serializer which record a value belongs to, so

@@ -60,6 +60,29 @@ class CodecTest {
   }
 
   @Nested
+  class Identity {
+
+    private final Codec<byte[]> identity = Codec.identity();
+    private final byte[] bytes = {1, 2, 3};
+
+    @Test
+    void returns_the_bytes_it_is_given() {
+      assertThat(identity.encode(bytes)).isSameAs(bytes);
+      assertThat(identity.decode(bytes)).isSameAs(bytes);
+    }
+
+    @Test
+    void rejects_null_like_any_other_transform() {
+      assertThatNullPointerException()
+          .isThrownBy(() -> identity.encode(null))
+          .withMessage("value must not be null");
+      assertThatNullPointerException()
+          .isThrownBy(() -> identity.decode(null))
+          .withMessage("bytes must not be null");
+    }
+  }
+
+  @Nested
   class And_then {
 
     @Test

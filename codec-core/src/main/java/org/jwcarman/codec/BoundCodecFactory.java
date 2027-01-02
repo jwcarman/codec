@@ -31,8 +31,8 @@ import java.util.Objects;
  * }
  *
  * <p>Code that stores values and knows their refs can accept one of these and work with any
- * encryption, or with none: {@code ref -> codec} gives every ref the same codec. Whether a value
- * can be read with another ref is therefore up to the factory, and is not promised here.
+ * encryption, or with none: {@link Codec#asBoundFactory()} gives every ref the same codec. Whether
+ * a value can be read with another ref is therefore up to the factory, and is not promised here.
  *
  * <p>Implementations are expected to be thread-safe, and {@code create} to be cheap enough to call
  * for every value.

@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- `Codec.asBoundFactory`, which passes a plain codec to code that takes a `BoundCodecFactory`
+- `Codec.identity`, a byte transform that changes nothing, as a starting point for libraries
+  that let an application add steps
+
+### Documentation
+- How a library can choose the codec itself and let an application add steps
+
 ## [0.13.0] - 2027-01-01
 
 ### Added

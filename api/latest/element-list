@@ -1,5 +1,6 @@
 org.jwcarman.codec
 org.jwcarman.codec.autoconfigure
+org.jwcarman.codec.bulla
 org.jwcarman.codec.crypto
 org.jwcarman.codec.fory
 org.jwcarman.codec.gson

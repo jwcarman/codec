@@ -1,7 +1,7 @@
 # Spec 012: bound codecs for every library, and `CodecBackend`
 
 Date: 2027-01-02
-Status: proposed
+Status: approved
 Replaces: the `BoundCodecFactory` parts of spec 011
 
 ## Purpose
@@ -163,8 +163,8 @@ BullaBoundCodec.shared(Bulla bulla, String purpose)       // unchanged
 ## Spring Boot
 
 ```
-codec-jackson ──► CodecBackend ──┬─► CodecFactory       + CodecFactoryCustomizer beans
-                                 └─► BoundCodecFactory  + BoundCodecFactoryCustomizer beans
+codec-jackson ──► CodecBackend ──┬─► CodecFactory       + one CodecFactoryCustomizer
+                                 └─► BoundCodecFactory  + one BoundCodecFactoryCustomizer
 ```
 
 In `codec-autoconfigure`:
@@ -183,6 +183,11 @@ public interface BoundCodecFactoryCustomizer {
   `CodecFactory`.
 - One shared auto-configuration builds the `CodecFactory` and `BoundCodecFactory` beans from it.
   Each steps aside for an application's own bean of that type.
+- **One customizer per side.** The order of the steps decides what the stored bytes look like, so
+  it is written in one place, and a new dependency cannot change it. The auto-configuration
+  provides a default of each that changes nothing, `@ConditionalOnMissingBean`, and each factory
+  asks for exactly one. Several without a `@Primary` therefore fail at startup. 0.12.0 and 0.13.0
+  applied several plain ones in order; merging them into one in that order gives the same bytes.
 - The two sides are independent. Plain customizers do not affect bound codecs, so encrypting
   caches never encrypts records twice. The cost is naming gzip on both sides.
 - `BoundCodecFactory` always exists when there is a backend, with no bound step until the
@@ -190,12 +195,12 @@ public interface BoundCodecFactoryCustomizer {
 
 | The application defines | Plain | Bound |
 |---|---|---|
-| nothing | classpath backend + customizers | classpath backend + customizers |
-| one `CodecBackend` | that backend + customizers | that backend + customizers |
-| several `CodecBackend`s, one `@Primary` | the primary + customizers | the primary + customizers |
+| nothing | classpath backend + customizer | classpath backend + customizer |
+| one `CodecBackend` | that backend + customizer | that backend + customizer |
+| several `CodecBackend`s, one `@Primary` | the primary + customizer | the primary + customizer |
 | several `CodecBackend`s, none `@Primary` | startup fails | startup fails |
-| a `CodecFactory` | that, as is (as in 0.13.0) | starts from that + customizers |
-| both | the `CodecFactory`, as is | the `CodecBackend` + customizers |
+| a `CodecFactory` | that, as is (as in 0.13.0) | starts from that + customizer |
+| both | the `CodecFactory`, as is | the `CodecBackend` + customizer |
 
 If an application's own `CodecFactory` already encrypts, records would be encrypted twice. The
 guide says to define a `CodecBackend` instead.
@@ -221,11 +226,8 @@ InvoiceStore(BoundCodecFactory codecs) {
 }
 invoices.encode(ref, invoice);
 
-// library with a fixed backend: apply the application's customizers to its own
-BoundCodecFactory codecs = new ProtobufCodecFactory().asBound();
-for (BoundCodecFactoryCustomizer customizer : customizers.orderedStream().toList()) {
-  codecs = customizer.customize(codecs);
-}
+// library with a fixed backend: apply the application's customizer to its own
+BoundCodecFactory codecs = customizer.customize(new ProtobufCodecFactory().asBound());
 
 // old and new formats side by side
 BoundCodec<Long, byte[]> both =
@@ -244,6 +246,7 @@ This breaks source compatibility. 0.13.0 came out on 2027-01-01, so this is the 
 | `EnvelopeCodec.Builder.buildBoundFactory(aad)` | `buildBound(aad)` |
 | `BullaBoundCodecFactory` | `BullaBoundCodec` |
 | auto-configured `CodecFactory` | the same |
+| several `CodecFactoryCustomizer` beans | one, applying the same steps in the same order |
 
 Stored data reads unchanged through the renamed methods with the same AAD function or kind.
 Moving data to a `Binding` changes what it is bound to. With Bulla, a kind with the same purpose,
@@ -298,6 +301,6 @@ Not tried: a real key service, and two libraries side by side in one Spring appl
 - Each encryption module: the same ref reads; changing any one field or the record name is
   refused; one binding serves two codecs; data written by 0.13.0's API still reads, through the
   existing frozen vectors.
-- Spring: every row of the table; precedence among backends; each side's customizers leave the
-  other alone; two libraries with different ref types share one encryption customizer.
+- Spring: every row of the table; precedence among backends; each side's customizer leaves the
+  other alone; several customizers fail unless one is `@Primary`; two libraries with different ref types share one encryption customizer.
 - Every example in the guides is compiled, and the library ones are run.

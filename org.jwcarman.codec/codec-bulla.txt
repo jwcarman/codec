@@ -1,40 +1,47 @@
 classPath:
-- {name: org.jwcarman.codec.bulla.BullaBoundCodecFactory, hash: 1225796494, hierarchicalHash: 49102b8e}
-- {name: org.jwcarman.codec.bulla.BullaBoundCodecFactory$BoundCodec, hash: 3207176216,
-  hierarchicalHash: 10839cba6}
-- {name: org.jwcarman.codec.bulla.BullaBoundCodecFactoryCompositionTest, hash: 1767729653,
-  hierarchicalHash: 695d69f5}
+- {name: org.jwcarman.codec.bulla.BullaBoundCodecFactory, hash: 1460677529, hierarchicalHash: 57102b99}
+- {name: org.jwcarman.codec.bulla.BullaBoundCodecFactory$BoundCodec, hash: 870031412,
+  hierarchicalHash: 8aebcbcd}
+- {name: org.jwcarman.codec.bulla.BullaBoundCodecFactoryCompositionTest, hash: 3235963495,
+  hierarchicalHash: c0e0e267}
 - {name: org.jwcarman.codec.bulla.BullaBoundCodecFactoryCompositionTest$Compressed_json,
-  hash: 3780220214, hierarchicalHash: 14aaeff2b}
+  hash: 4088894787, hierarchicalHash: 1b49877aa}
 - {name: org.jwcarman.codec.bulla.BullaBoundCodecFactoryCompositionTest$Moving_from_a_codec_that_was_not_bound,
-  hash: 378286501, hierarchicalHash: 7fe99b9a}
+  hash: 1461924921, hierarchicalHash: 1180416a0}
 - {name: org.jwcarman.codec.bulla.BullaBoundCodecFactoryCompositionTest$Moving_from_codec_crypto,
-  hash: 2816494081, hierarchicalHash: 1113db3f6}
-- {name: org.jwcarman.codec.bulla.BullaBoundCodecFactoryCompositionTest$Order, hash: 2993142492,
-  hierarchicalHash: 11bc524d1}
+  hash: 157305380, hierarchicalHash: ca412c8b}
+- {name: org.jwcarman.codec.bulla.BullaBoundCodecFactoryCompositionTest$Order, hash: 3098720994,
+  hierarchicalHash: 179939d49}
 - {name: org.jwcarman.codec.bulla.BullaBoundCodecFactoryCompositionTest$Re_encrypting_through_a_versioned_step,
-  hash: 3488385507, hierarchicalHash: 13949f3d8}
+  hash: 4019227125, hierarchicalHash: 1b0716c5c}
+- {name: org.jwcarman.codec.bulla.BullaBoundCodecFactoryCompositionTest$Re_encrypting_with_a_step_after_encryption,
+  hash: 3062602656, hierarchicalHash: 1776c7e07}
+- {name: org.jwcarman.codec.bulla.BullaBoundCodecFactoryCompositionTest$Re_encrypting_with_a_step_after_encryption$OrderWithNote,
+  hash: 2317711434, hierarchicalHash: 140b113ea}
 - {name: org.jwcarman.codec.bulla.BullaBoundCodecFactorySpringBootTest, hash: 2213766382,
   hierarchicalHash: 83f364ee}
 - {name: org.jwcarman.codec.bulla.BullaBoundCodecFactorySpringBootTest$Encryption, hash: 515062826,
   hierarchicalHash: a2a6a118}
 - {name: org.jwcarman.codec.bulla.BullaBoundCodecFactorySpringBootTest$Order, hash: 603305686,
   hierarchicalHash: a7e91bc4}
-- {name: org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest, hash: 877294419, hierarchicalHash: 344a7353}
+- {name: org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest, hash: 3995968829, hierarchicalHash: ee2da53d}
 - {name: org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest$Bulla_and_the_codec_share_a_format,
-  hash: 775281754, hierarchicalHash: 62804fad}
+  hash: 2504187486, hierarchicalHash: 18370839b}
 - {name: org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest$Mistakes_in_the_wiring,
-  hash: 2611948503, hierarchicalHash: cff99f2a}
+  hash: 1789014843, hierarchicalHash: 158cfd878}
 - {name: org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest$Per_record, hash: 3087893834,
-  hierarchicalHash: ec57f89d}
+  hierarchicalHash: 1a63b2a87}
 - {name: org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest$Re_encrypting_stored_data,
-  hash: 480267067, hierarchicalHash: 50eabe8e}
+  hash: 3371716462, hierarchicalHash: 1b725f4ab}
 - {name: org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest$Refuses, hash: 2984746302,
-  hierarchicalHash: e6321091}
+  hierarchicalHash: 1a015427b}
 - {name: org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest$Shared, hash: 566717187,
-  hierarchicalHash: 5611de56}
+  hierarchicalHash: 10ff51040}
+- {name: org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest$When_a_function_of_the_kind_fails,
+  hash: 1172003356, hierarchicalHash: 13408ff59}
 - {name: org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest$When_the_key_service_fails,
-  hash: 592898498, hierarchicalHash: 57a15d15}
+  hash: 592898498, hierarchicalHash: 111848eff}
+- {name: org.jwcarman.codec.bulla.BullaKeyRotationTest, hash: 1289221466, hierarchicalHash: 4cd7f55a}
 - {name: org.jwcarman.codec.bulla.StubKeyWrapper, hash: 3897655411, hierarchicalHash: e8518073}
 - {name: org.jwcarman.codec.bulla.package-info, hash: 1872372358, hierarchicalHash: 6f9a2286}
 files:
@@ -42,7 +49,7 @@ files:
   classes:
   - name: org.jwcarman.codec.bulla.BullaBoundCodecFactory
     mutants:
-    - line: 96
+    - line: 97
       method: of
       methodDesc: (Lorg/jwcarman/bulla/Bulla;Lorg/jwcarman/bulla/ByteKind;)Lorg/jwcarman/codec/bulla/BullaBoundCodecFactory;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -51,8 +58,9 @@ files:
       killingTest: org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest]/[method:printing_a_codec_does_not_reveal_its_ref()]
       killingTestClass: org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest
       coveringTestClasses: [org.jwcarman.codec.bulla.BullaBoundCodecFactoryCompositionTest,
-        org.jwcarman.codec.bulla.BullaBoundCodecFactorySpringBootTest, org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest]
-    - line: 118
+        org.jwcarman.codec.bulla.BullaBoundCodecFactorySpringBootTest, org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest,
+        org.jwcarman.codec.bulla.BullaKeyRotationTest]
+    - line: 119
       method: shared
       methodDesc: (Lorg/jwcarman/bulla/Bulla;Ljava/lang/String;)Lorg/jwcarman/codec/Codec;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -62,7 +70,7 @@ files:
       killingTestClass: org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest
       coveringTestClasses: [org.jwcarman.codec.bulla.BullaBoundCodecFactorySpringBootTest,
         org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest]
-    - line: 134
+    - line: 135
       method: create
       methodDesc: (Ljava/lang/Object;)Lorg/jwcarman/codec/Codec;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -71,10 +79,11 @@ files:
       killingTest: org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest]/[method:printing_a_codec_does_not_reveal_its_ref()]
       killingTestClass: org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest
       coveringTestClasses: [org.jwcarman.codec.bulla.BullaBoundCodecFactoryCompositionTest,
-        org.jwcarman.codec.bulla.BullaBoundCodecFactorySpringBootTest, org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest]
+        org.jwcarman.codec.bulla.BullaBoundCodecFactorySpringBootTest, org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest,
+        org.jwcarman.codec.bulla.BullaKeyRotationTest]
   - name: org.jwcarman.codec.bulla.BullaBoundCodecFactory$BoundCodec
     mutants:
-    - line: 143
+    - line: 144
       method: encode
       methodDesc: ([B)[B
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -83,8 +92,9 @@ files:
       killingTest: org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest]/[nested-class:Shared]/[method:round_trips()]
       killingTestClass: org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest
       coveringTestClasses: [org.jwcarman.codec.bulla.BullaBoundCodecFactoryCompositionTest,
-        org.jwcarman.codec.bulla.BullaBoundCodecFactorySpringBootTest, org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest]
-    - line: 143
+        org.jwcarman.codec.bulla.BullaBoundCodecFactorySpringBootTest, org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest,
+        org.jwcarman.codec.bulla.BullaKeyRotationTest]
+    - line: 144
       method: lambda$encode$0
       methodDesc: ([B)[B
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -93,8 +103,9 @@ files:
       killingTest: org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest]/[nested-class:Shared]/[method:round_trips()]
       killingTestClass: org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest
       coveringTestClasses: [org.jwcarman.codec.bulla.BullaBoundCodecFactoryCompositionTest,
-        org.jwcarman.codec.bulla.BullaBoundCodecFactorySpringBootTest, org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest]
-    - line: 149
+        org.jwcarman.codec.bulla.BullaBoundCodecFactorySpringBootTest, org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest,
+        org.jwcarman.codec.bulla.BullaKeyRotationTest]
+    - line: 150
       method: decode
       methodDesc: ([B)[B
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -103,8 +114,9 @@ files:
       killingTest: org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest]/[nested-class:Shared]/[method:round_trips()]
       killingTestClass: org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest
       coveringTestClasses: [org.jwcarman.codec.bulla.BullaBoundCodecFactoryCompositionTest,
-        org.jwcarman.codec.bulla.BullaBoundCodecFactorySpringBootTest, org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest]
-    - line: 149
+        org.jwcarman.codec.bulla.BullaBoundCodecFactorySpringBootTest, org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest,
+        org.jwcarman.codec.bulla.BullaKeyRotationTest]
+    - line: 150
       method: lambda$decode$0
       methodDesc: ([B)[B
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -113,8 +125,9 @@ files:
       killingTest: org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest]/[nested-class:Shared]/[method:round_trips()]
       killingTestClass: org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest
       coveringTestClasses: [org.jwcarman.codec.bulla.BullaBoundCodecFactoryCompositionTest,
-        org.jwcarman.codec.bulla.BullaBoundCodecFactorySpringBootTest, org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest]
-    - line: 154
+        org.jwcarman.codec.bulla.BullaBoundCodecFactorySpringBootTest, org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest,
+        org.jwcarman.codec.bulla.BullaKeyRotationTest]
+    - line: 155
       method: translating
       methodDesc: (Ljava/util/function/Supplier;)[B
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -123,8 +136,9 @@ files:
       killingTest: org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest]/[nested-class:Shared]/[method:round_trips()]
       killingTestClass: org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest
       coveringTestClasses: [org.jwcarman.codec.bulla.BullaBoundCodecFactoryCompositionTest,
-        org.jwcarman.codec.bulla.BullaBoundCodecFactorySpringBootTest, org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest]
-    - line: 174
+        org.jwcarman.codec.bulla.BullaBoundCodecFactorySpringBootTest, org.jwcarman.codec.bulla.BullaBoundCodecFactoryTest,
+        org.jwcarman.codec.bulla.BullaKeyRotationTest]
+    - line: 175
       method: toString
       methodDesc: ()Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator

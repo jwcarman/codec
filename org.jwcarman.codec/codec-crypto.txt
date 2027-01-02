@@ -54,19 +54,24 @@ classPath:
   hierarchicalHash: 138d82970}
 - {name: org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest$Tamper_matrix, hash: 2166287625,
   hierarchicalHash: f56fd4ac}
-- {name: org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, hash: 968570568, hierarchicalHash: 39bb36c8}
-- {name: org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest$Binding, hash: 3541949991,
-  hierarchicalHash: 10cd914ef}
-- {name: org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest$Builder_settings, hash: 1942638341,
-  hierarchicalHash: ad8585cd}
+- {name: org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, hash: 4210334870,
+  hierarchicalHash: faf49c96}
+- {name: org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest$Binding, hash: 1155653192,
+  hierarchicalHash: 13fd67ade}
+- {name: org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest$Builder_settings, hash: 1714500593,
+  hierarchicalHash: 16125d087}
 - {name: org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest$Builder_settings$1,
-  hash: 972354629, hierarchicalHash: adbf434a}
-- {name: org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest$EmptyProvider, hash: 2604186486,
-  hierarchicalHash: d4f3f23e}
+  hash: 199751029, hierarchicalHash: '72192966'}
+- {name: org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest$Checking_a_re_encrypted_row_without_the_old_key,
+  hash: 2897532060, hierarchicalHash: 1a7a97132}
+- {name: org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest$EmptyProvider, hash: 2611395448,
+  hierarchicalHash: 1969b580e}
 - {name: org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest$Mistakes_are_refused_at_once,
-  hash: 2224295889, hierarchicalHash: be4f4699}
+  hash: 3440774162, hierarchicalHash: 1c80aa8a8}
 - {name: org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest$Re_encrypting_stored_data,
-  hash: 179430934, hierarchicalHash: 446d1cde}
+  hash: 1464788531, hierarchicalHash: 1524382c9}
+- {name: org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest$SwitchingProvider,
+  hash: 3773503755, hierarchicalHash: 1dbdfb5a1}
 - {name: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest, hash: 1152633642, hierarchicalHash: 44b3cb2a}
 - {name: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest$1, hash: 115556960, hierarchicalHash: 4b970d8a}
 - {name: org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest$Admission, hash: 1555834892,
@@ -175,8 +180,8 @@ classPath:
 - {name: org.jwcarman.codec.crypto.ProviderInjectionTest$Operational_call_sites, hash: 2538026692,
   hierarchicalHash: a2b1586f}
 - {name: org.jwcarman.codec.crypto.Providers, hash: 3772878144, hierarchicalHash: e0e18d40}
-- {name: org.jwcarman.codec.crypto.WireFormatVectorTest, hash: 3078372095, hierarchicalHash: b77c3aff}
-- {name: org.jwcarman.codec.crypto.WireFormatVectorTest$1, hash: 1106488009, hierarchicalHash: f96fe5c8}
+- {name: org.jwcarman.codec.crypto.WireFormatVectorTest, hash: 1555373480, hierarchicalHash: 5cb51da8}
+- {name: org.jwcarman.codec.crypto.WireFormatVectorTest$1, hash: 1212918485, hierarchicalHash: a500c87d}
 - {name: org.jwcarman.codec.crypto.package-info, hash: 2993890072, hierarchicalHash: b2732318}
 - {name: org.jwcarman.codec.package-info, hash: 1421287489, hierarchicalHash: 54b72041}
 - {name: org.jwcarman.codec.transform.checksum.ChecksumCodec, hash: 3844913561, hierarchicalHash: e52cb999}
@@ -735,7 +740,7 @@ files:
       coveringTestClasses: [org.jwcarman.codec.crypto.EnvelopeCodecAdversarialTest,
         org.jwcarman.codec.crypto.EnvelopeCodecBoundFactoryTest, org.jwcarman.codec.crypto.EnvelopeCodecDecodeTest,
         org.jwcarman.codec.crypto.ExceptionTaxonomyTest, org.jwcarman.codec.crypto.JceDataKeyProviderTest,
-        org.jwcarman.codec.crypto.OperationalFailureTest]
+        org.jwcarman.codec.crypto.OperationalFailureTest, org.jwcarman.codec.crypto.WireFormatVectorTest]
 - name: DirectDataKeyStrategy.java
   classes:
   - name: org.jwcarman.codec.crypto.DirectDataKeyStrategy

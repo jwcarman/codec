@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.14.0] - 2027-01-02
+
 ### Breaking changes
 - The types for a codec for each record are renamed, so that `BoundCodecFactory` can be the
   counterpart of `CodecFactory`. Stored data still reads:
@@ -39,6 +41,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   replace the backend and keep the customizers
 - Spring Boot: a warning in the log when a codec is made from that `BoundCodecFactory` and nothing,
   such as encryption, ties its values to their records
+
+### Changed
+- `codec-zstd` uses zstd-jni 1.6.0-3. Data written with the earlier version still reads
 
 ### Documentation
 - How a library should take codecs, and how to tie a value to several fields of its record
@@ -463,6 +468,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Maven Central publishing workflow
 - Dependabot for automated dependency updates
 
+[0.14.0]: https://github.com/jwcarman/codec/releases/tag/0.14.0
 [0.13.0]: https://github.com/jwcarman/codec/releases/tag/0.13.0
 [0.12.0]: https://github.com/jwcarman/codec/releases/tag/0.12.0
 [0.11.0]: https://github.com/jwcarman/codec/releases/tag/0.11.0

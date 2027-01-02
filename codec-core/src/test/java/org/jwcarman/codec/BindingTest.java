@@ -70,9 +70,9 @@ class BindingTest {
     void do_not_depend_on_the_order_the_fields_were_declared_in() {
       Binding<Ref> reordered =
           Binding.of("acme.invoice", Ref.class)
-              .uuidField("id", Ref::id)
               .longField("number", Ref::number)
-              .field("tenant", Ref::tenant);
+              .field("tenant", Ref::tenant)
+              .uuidField("id", Ref::id);
 
       assertThat(reordered.encode(REF)).isEqualTo(INVOICE.encode(REF));
     }

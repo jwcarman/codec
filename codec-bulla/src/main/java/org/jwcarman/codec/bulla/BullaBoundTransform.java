@@ -72,8 +72,11 @@ public final class BullaBoundTransform implements BoundTransform {
   }
 
   /**
-   * {@inheritDoc}
+   * Makes the encryption step for one binding.
    *
+   * @param binding what to tie values to
+   * @param <R> the type of ref
+   * @return the step
    * @throws ConfigurationException if the Bulla is open-only, or already uses the record name as
    *     the purpose of another kind
    */

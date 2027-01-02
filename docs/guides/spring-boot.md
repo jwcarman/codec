@@ -122,6 +122,19 @@ public class CodecConfiguration {
 - **Each affects everything that uses the bean**, caches included for `CodecFactory`. To change only
   some of it, call `andThen` where the bean is used.
 
+Without a bound step such as encryption, nothing ties values to their records. The first codec made
+from the auto-configured `BoundCodecFactory` then logs a warning:
+
+```
+Codecs for acme-billing.invoice are not tied to their records: no bound step, such as encryption,
+was added. Add one in a BoundCodecFactoryCustomizer.
+```
+
+If that is what you want, set `logging.level.org.jwcarman.codec.BoundCodecFactory=error`. There is no
+warning from a `BoundCodecFactory` you or a library made by hand. A library whose data has to be
+protected should call [`requireBoundStep()`](composition.md#taking-codecs-in-a-library), which stops
+the application from starting.
+
 !!! note "New in 0.14.0"
     `BoundCodecFactoryCustomizer` and `CodecBackend` are not in 0.13.0. There, several
     `CodecFactoryCustomizer` beans were applied in `@Order` order: merge them into one, with the

@@ -196,6 +196,8 @@ public interface BoundCodecFactoryCustomizer {
   caches never encrypts records twice. The cost is naming gzip on both sides.
 - `BoundCodecFactory` always exists when there is a backend, with no bound step until the
   application adds one. A library that needs protection calls `requireBoundStep()` at startup.
+  For the others, the auto-configured bean logs one warning when the first codec is made without a
+  bound step: not at startup, because every application has the bean and many never use it.
 
 | The application defines | Plain | Bound |
 |---|---|---|

@@ -100,8 +100,10 @@ public class CodecFactoryAutoConfiguration {
       CodecFactory codecs,
       BoundCodecFactoryCustomizer customizer) {
     CodecBackend start = backend.getIfAvailable(() -> new CodecBackend(codecs));
-    return Objects.requireNonNull(
-        customizer.customize(start.codecs().asBound()),
-        "a BoundCodecFactoryCustomizer must not return null");
+    BoundCodecFactory customized =
+        Objects.requireNonNull(
+            customizer.customize(start.codecs().asBound()),
+            "a BoundCodecFactoryCustomizer must not return null");
+    return customized.hasBoundTransform() ? customized : new UnboundWarning(customized);
   }
 }

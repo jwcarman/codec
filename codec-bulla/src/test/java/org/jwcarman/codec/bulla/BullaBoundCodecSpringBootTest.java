@@ -102,7 +102,10 @@ class BullaBoundCodecSpringBootTest {
   void the_auto_configured_bound_factory_ties_each_value_to_its_record() {
     runner.run(context -> {
       BoundCodec<OrderRef, Order> orders =
-          context.getBean(BoundCodecFactory.class).requireBoundStep().create(Order.class, ORDER);
+          context
+              .getBean(BoundCodecFactory.class)
+              .requireBoundTransform()
+              .create(Order.class, ORDER);
       Order order = new Order(1L, "lamp");
 
       byte[] stored = orders.encode(new OrderRef(1), order);

@@ -80,7 +80,7 @@ public interface CodecFactory {
    * <p>Its codecs still check each ref against the binding, so a library finds a mistake before an
    * application adds encryption.
    *
-   * @return a factory of bound codecs without a bound step
+   * @return a factory of bound codecs without a bound transform
    */
   default BoundCodecFactory asBound() {
     CodecFactory self = this;
@@ -96,7 +96,7 @@ public interface CodecFactory {
       }
 
       @Override
-      public boolean hasBoundStep() {
+      public boolean hasBoundTransform() {
         return false;
       }
     };

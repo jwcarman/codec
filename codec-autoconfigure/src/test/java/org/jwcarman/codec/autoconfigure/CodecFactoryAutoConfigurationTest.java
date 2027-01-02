@@ -19,8 +19,15 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.assertj.core.api.Assertions.assertThatIllegalStateException;
 
+import ch.qos.logback.classic.Level;
+import ch.qos.logback.classic.Logger;
+import ch.qos.logback.classic.spi.ILoggingEvent;
+import ch.qos.logback.core.read.ListAppender;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
+import java.util.function.UnaryOperator;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.api.Nested;
@@ -33,6 +40,7 @@ import org.jwcarman.codec.Codec;
 import org.jwcarman.codec.CodecFactory;
 import org.jwcarman.codec.InvalidPayloadException;
 import org.jwcarman.specular.TypeRef;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.NoUniqueBeanDefinitionException;
 import org.springframework.boot.autoconfigure.AutoConfigurations;
 import org.springframework.boot.test.context.assertj.AssertableApplicationContext;
@@ -153,11 +161,11 @@ class CodecFactoryAutoConfigurationTest {
     }
 
     @Test
-    void has_no_bound_step_until_one_is_added() {
+    void has_no_bound_transform_until_one_is_added() {
       runner.run(context -> {
         BoundCodecFactory codecs = context.getBean(BoundCodecFactory.class);
 
-        assertThatIllegalStateException().isThrownBy(codecs::requireBoundStep);
+        assertThatIllegalStateException().isThrownBy(codecs::requireBoundTransform);
       });
     }
 
@@ -345,7 +353,8 @@ class CodecFactoryAutoConfigurationTest {
     runner
         .withBean(BoundCodecFactoryCustomizer.class, () -> codecs -> codecs.andThenBound(TIED))
         .run(context -> {
-          BoundCodecFactory codecs = context.getBean(BoundCodecFactory.class).requireBoundStep();
+          BoundCodecFactory codecs =
+              context.getBean(BoundCodecFactory.class).requireBoundTransform();
           BoundCodec<Long, String> orders = codecs.create(String.class, ORDER);
           BoundCodec<String, String> customers = codecs.create(String.class, CUSTOMER);
 
@@ -359,5 +368,77 @@ class CodecFactoryAutoConfigurationTest {
           assertThatExceptionOfType(InvalidPayloadException.class)
               .isThrownBy(() -> customers.decode("ann", order));
         });
+  }
+
+  @Nested
+  class Without_a_bound_transform {
+
+    private final Logger logger = (Logger) LoggerFactory.getLogger(BoundCodecFactory.class);
+    private final ListAppender<ILoggingEvent> logged = new ListAppender<>();
+
+    @BeforeEach
+    void listen() {
+      logged.start();
+      logger.addAppender(logged);
+    }
+
+    @AfterEach
+    void stop_listening() {
+      logger.detachAppender(logged);
+    }
+
+    private void create(ApplicationContextRunner app, UnaryOperator<BoundCodecFactory> library) {
+      app.run(context -> {
+        BoundCodecFactory codecs = library.apply(context.getBean(BoundCodecFactory.class));
+        codecs.create(String.class, ORDER);
+        codecs.create(String.class, CUSTOMER);
+      });
+    }
+
+    @Test
+    void nothing_is_logged_until_a_codec_is_made() {
+      runner.run(context -> assertThat(context).hasSingleBean(BoundCodecFactory.class));
+
+      assertThat(logged.list).isEmpty();
+    }
+
+    @Test
+    void the_first_codec_made_logs_a_warning() {
+      create(runner, codecs -> codecs);
+
+      assertThat(logged.list)
+          .singleElement()
+          .satisfies(event -> {
+            assertThat(event.getLevel()).isEqualTo(Level.WARN);
+            assertThat(event.getFormattedMessage())
+                .startsWith("Codecs for acme.order are not tied");
+          });
+    }
+
+    @Test
+    void plain_steps_do_not_prevent_the_warning() {
+      create(
+          runner.withUserConfiguration(Customizers.class),
+          codecs -> codecs.andThen(new Marking("+more")));
+
+      assertThat(logged.list).hasSize(1);
+    }
+
+    @Test
+    void a_bound_transform_from_the_application_prevents_it() {
+      create(
+          runner.withBean(
+              BoundCodecFactoryCustomizer.class, () -> codecs -> codecs.andThenBound(TIED)),
+          codecs -> codecs);
+
+      assertThat(logged.list).isEmpty();
+    }
+
+    @Test
+    void a_bound_transform_from_the_library_prevents_it() {
+      create(runner, codecs -> codecs.andThen(new Marking("+more")).andThenBound(TIED));
+
+      assertThat(logged.list).isEmpty();
+    }
   }
 }

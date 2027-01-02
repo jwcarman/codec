@@ -65,8 +65,8 @@ public interface BoundCodecFactory {
   default <R, T> BoundCodec<R, T> create(Class<T> type, Binding<R> binding);
   default BoundCodecFactory andThen(Codec<byte[]> transform);
   default BoundCodecFactory andThenBound(BoundTransform next);
-  boolean hasBoundStep();
-  default BoundCodecFactory requireBoundStep();   // IllegalStateException if there is none
+  boolean hasBoundTransform();
+  default BoundCodecFactory requireBoundTransform();   // IllegalStateException if there is none
 }
 
 public interface BoundTransform {
@@ -77,7 +77,7 @@ public interface BoundTransform {
 default <R> BoundCodec<R, T> andThenBound(BoundCodec<? super R, byte[]> next);
 
 // on CodecFactory: new
-default BoundCodecFactory asBound();               // same backend and steps, no bound step yet
+default BoundCodecFactory asBound();               // same backend and steps, no bound transform yet
 default BoundCodecFactory andThenBound(BoundTransform next);   // asBound().andThenBound(next)
 ```
 
@@ -194,8 +194,10 @@ public interface BoundCodecFactoryCustomizer {
   applied several plain ones in order; merging them into one in that order gives the same bytes.
 - The two sides are independent. Plain customizers do not affect bound codecs, so encrypting
   caches never encrypts records twice. The cost is naming gzip on both sides.
-- `BoundCodecFactory` always exists when there is a backend, with no bound step until the
-  application adds one. A library that needs protection calls `requireBoundStep()` at startup.
+- `BoundCodecFactory` always exists when there is a backend, with no bound transform until the
+  application adds one. A library that needs protection calls `requireBoundTransform()` at startup.
+  For the others, the auto-configured bean logs one warning when the first codec is made without a
+  bound transform: not at startup, because every application has the bean and many never use it.
 
 | The application defines | Plain | Bound |
 |---|---|---|
@@ -227,7 +229,7 @@ BoundCodecFactoryCustomizer records(Bulla bulla) {
 
 // library: any backend, any steps, its own ref type
 InvoiceStore(BoundCodecFactory codecs) {
-  this.invoices = codecs.requireBoundStep().create(Invoice.class, INVOICE);
+  this.invoices = codecs.requireBoundTransform().create(Invoice.class, INVOICE);
 }
 invoices.encode(ref, invoice);
 
@@ -299,8 +301,8 @@ Not tried: a real key service, and two libraries side by side in one Spring appl
 ## Tests
 
 - `BoundCodec` and `BoundCodecFactory`: steps apply in order and unwind in reverse; the ref
-  reaches every bound step; originals are left alone; nulls are refused at once.
-- `requireBoundStep` fails without a bound step and passes with one, whatever follows it.
+  reaches every bound transform; originals are left alone; nulls are refused at once.
+- `requireBoundTransform` fails without a bound transform and passes with one, whatever follows it.
 - `Binding`: each limit above; declaration order does not matter; values that run together,
   such as `("ab", "c")` and `("a", "bc")`, give different bytes; a frozen vector.
 - Each encryption module: the same ref reads; changing any one field or the record name is

@@ -37,6 +37,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the encryption steps for any `Binding`
 - Spring Boot: a `BoundCodecFactory` bean, `BoundCodecFactoryCustomizer`, and `CodecBackend` to
   replace the backend and keep the customizers
+- Spring Boot: a warning in the log when a codec is made from that `BoundCodecFactory` and nothing,
+  such as encryption, ties its values to their records
 
 ### Documentation
 - How a library should take codecs, and how to tie a value to several fields of its record

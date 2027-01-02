@@ -72,4 +72,50 @@ public interface CodecFactory {
       }
     };
   }
+
+  /**
+   * Derives a {@link BoundCodecFactory} that serializes as this factory does, steps included, and
+   * ties nothing to a record until a step is added with {@link BoundCodecFactory#andThenBound}.
+   *
+   * <p>Its codecs still check each ref against the binding, so a library finds a mistake before an
+   * application adds encryption.
+   *
+   * @return a factory of bound codecs without a bound step
+   */
+  default BoundCodecFactory asBound() {
+    CodecFactory self = this;
+    return new BoundCodecFactory() {
+      @Override
+      public <R, T> BoundCodec<R, T> create(TypeRef<T> typeRef, Binding<R> binding) {
+        binding.fields(); // refuses a binding without any
+        Codec<T> codec = self.create(typeRef);
+        return ref -> {
+          binding.encode(ref);
+          return codec;
+        };
+      }
+
+      @Override
+      public boolean hasBoundStep() {
+        return false;
+      }
+    };
+  }
+
+  /**
+   * Derives a {@link BoundCodecFactory} that adds a step which differs for each record, such as
+   * encryption, to what this factory does. This factory is left as it was.
+   *
+   * {@snippet lang = java :
+   * BoundCodecFactory codecs =
+   *     new JacksonCodecFactory(mapper).andThen(new GzipCodec()).andThenBound(encryption);
+   * }
+   *
+   * @param next creates the step for a kind of record
+   * @return a factory of bound codecs with the step applied
+   * @throws NullPointerException if {@code next} is null
+   */
+  default BoundCodecFactory andThenBound(BoundTransform next) {
+    return asBound().andThenBound(next);
+  }
 }

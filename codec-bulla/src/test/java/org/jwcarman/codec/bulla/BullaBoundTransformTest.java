@@ -207,18 +207,18 @@ class BullaBoundTransformTest {
     assertThat(many.decode(REF, many.encode(REF, LAMP))).isEqualTo(LAMP);
   }
 
-  /** The shortest values that reach Binding's limit are the ones that Bulla's form adds most to. */
+  /** UUIDs are what Bulla's own form adds most to: this one comes to 4,094 of its 4,096 bytes. */
   @Test
   void a_binding_can_be_as_long_as_it_allows() {
-    UUID uuid = new UUID(-1, -1);
-    Binding<String> binding = Binding.of("acme.long", String.class).field("text", text -> text);
-    for (int i = 1; i <= 30; i++) {
-      binding = binding.uuidField("f" + i, _ -> uuid);
+    Binding<InvoiceRef> binding = Binding.of("acme.long", InvoiceRef.class);
+    for (int i = 10; i < 40; i++) {
+      binding = binding.uuidField(i + "n".repeat(89), InvoiceRef::id);
     }
-    String longest = "a".repeat(3500 - binding.encode("a").length + 1);
-    BoundCodec<String, Invoice> codec = codecs.create(Invoice.class, binding);
+    binding = binding.uuidField(40 + "n".repeat(99), InvoiceRef::id);
+    BoundCodec<InvoiceRef, Invoice> codec = codecs.create(Invoice.class, binding);
 
-    assertThat(codec.decode(longest, codec.encode(longest, LAMP))).isEqualTo(LAMP);
+    assertThat(binding.encode(REF)).hasSize(3500);
+    assertThat(codec.decode(REF, codec.encode(REF, LAMP))).isEqualTo(LAMP);
   }
 
   @Test

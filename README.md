@@ -50,7 +50,7 @@ Use the BOM for version alignment:
         <dependency>
             <groupId>org.jwcarman.codec</groupId>
             <artifactId>codec-bom</artifactId>
-            <version>0.13.0</version>
+            <version>0.14.0</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>

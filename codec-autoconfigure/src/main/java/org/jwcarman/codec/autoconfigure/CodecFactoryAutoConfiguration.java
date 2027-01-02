@@ -104,6 +104,6 @@ public class CodecFactoryAutoConfiguration {
         Objects.requireNonNull(
             customizer.customize(start.codecs().asBound()),
             "a BoundCodecFactoryCustomizer must not return null");
-    return customized.hasBoundStep() ? customized : new UnboundWarning(customized);
+    return customized.hasBoundTransform() ? customized : new UnboundWarning(customized);
   }
 }

@@ -102,7 +102,7 @@ class BoundCodecFactoryTest {
       };
 
   @Nested
-  class With_a_bound_step {
+  class With_a_bound_transform {
 
     private final BoundCodecFactory codecs = TEXT.andThenBound(TIED);
 
@@ -129,16 +129,16 @@ class BoundCodecFactoryTest {
     }
 
     @Test
-    void has_a_bound_step_whatever_follows() {
+    void has_a_bound_transform_whatever_follows() {
       BoundCodecFactory longer = codecs.andThen(new Suffix("1"));
 
-      assertThat(longer.hasBoundStep()).isTrue();
-      assertThat(longer.requireBoundStep()).isSameAs(longer);
+      assertThat(longer.hasBoundTransform()).isTrue();
+      assertThat(longer.requireBoundTransform()).isSameAs(longer);
     }
   }
 
   @Nested
-  class Without_a_bound_step {
+  class Without_a_bound_transform {
 
     private final BoundCodecFactory codecs = TEXT.asBound().andThen(new Suffix("1"));
 
@@ -153,9 +153,9 @@ class BoundCodecFactoryTest {
 
     @Test
     void says_so_when_one_is_required() {
-      assertThat(codecs.hasBoundStep()).isFalse();
+      assertThat(codecs.hasBoundTransform()).isFalse();
       assertThatIllegalStateException()
-          .isThrownBy(codecs::requireBoundStep)
+          .isThrownBy(codecs::requireBoundTransform)
           .withMessageContaining("andThenBound");
     }
 
@@ -198,7 +198,7 @@ class BoundCodecFactoryTest {
       codecs.andThen(new Suffix("1"));
       codecs.andThenBound(TIED);
 
-      assertThat(codecs.hasBoundStep()).isFalse();
+      assertThat(codecs.hasBoundTransform()).isFalse();
       assertThat(codecs.create(String.class, DOCUMENT).encode(new DocumentId("d"), "hello"))
           .asString()
           .isEqualTo("hello");

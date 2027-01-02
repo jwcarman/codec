@@ -33,7 +33,7 @@ import org.jwcarman.specular.TypeRef;
  *         .longField("number", InvoiceRef::number);
  *
  * BoundCodec<InvoiceRef, Invoice> invoices =
- *     codecs.requireBoundStep().create(Invoice.class, INVOICE);
+ *     codecs.requireBoundTransform().create(Invoice.class, INVOICE);
  * }
  *
  * <p>The application decides the rest, once for every library:
@@ -78,21 +78,22 @@ public interface BoundCodecFactory {
    *
    * @return true if {@link #andThenBound} is part of how this factory was made
    */
-  boolean hasBoundStep();
+  boolean hasBoundTransform();
 
   /**
-   * Returns this factory if it has a bound step, and refuses otherwise. A library whose data needs
-   * protecting calls this at startup, rather than finding out later that there was none.
+   * Returns this factory if it has a bound transform, and refuses otherwise. A library whose data
+   * needs protecting calls this at startup, rather than finding out later that there was none.
    *
    * <p>It cannot tell whether the step is encryption, or whether it uses what it is given.
    *
    * @return this factory
-   * @throws IllegalStateException if there is no bound step
+   * @throws IllegalStateException if there is no bound transform
    */
-  default BoundCodecFactory requireBoundStep() {
-    if (!hasBoundStep()) {
+  default BoundCodecFactory requireBoundTransform() {
+    if (!hasBoundTransform()) {
       throw new IllegalStateException(
-          "Nothing ties values to their records: add a step such as encryption with andThenBound");
+          "No bound transform ties values to their records: add one, such as encryption, with"
+              + " andThenBound");
     }
     return this;
   }
@@ -116,8 +117,8 @@ public interface BoundCodecFactory {
       }
 
       @Override
-      public boolean hasBoundStep() {
-        return self.hasBoundStep();
+      public boolean hasBoundTransform() {
+        return self.hasBoundTransform();
       }
     };
   }
@@ -140,7 +141,7 @@ public interface BoundCodecFactory {
       }
 
       @Override
-      public boolean hasBoundStep() {
+      public boolean hasBoundTransform() {
         return true;
       }
     };

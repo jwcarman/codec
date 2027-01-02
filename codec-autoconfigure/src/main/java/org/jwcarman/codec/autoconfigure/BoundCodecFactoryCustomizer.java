@@ -54,7 +54,7 @@ public interface BoundCodecFactoryCustomizer {
   /**
    * Adjusts the factory.
    *
-   * @param codecs the backend's factory, without a bound step
+   * @param codecs the backend's factory, without a bound transform
    * @return the factory to use instead, or the same one
    */
   BoundCodecFactory customize(BoundCodecFactory codecs);

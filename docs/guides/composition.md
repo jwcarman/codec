@@ -150,7 +150,7 @@ public class InvoiceStore {
     private final BoundCodec<InvoiceRef, Invoice> codec;
 
     public InvoiceStore(BoundCodecFactory codecs) {
-        this.codec = codecs.requireBoundStep().create(Invoice.class, BINDING);
+        this.codec = codecs.requireBoundTransform().create(Invoice.class, BINDING);
     }
 
     byte[] toBytes(InvoiceRef ref, Invoice invoice) {
@@ -163,7 +163,7 @@ public class InvoiceStore {
 }
 ```
 
-- **`requireBoundStep()`** makes the application fail at startup if nothing ties values to their
+- **`requireBoundTransform()`** makes the application fail at startup if nothing ties values to their
   records. Leave it out if protection is optional. It cannot tell whether the step is encryption,
   or whether it uses what it is given.
 - **Make the `Binding` public**, so that an application can move its data to a new key.

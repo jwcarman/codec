@@ -161,11 +161,11 @@ class CodecFactoryAutoConfigurationTest {
     }
 
     @Test
-    void has_no_bound_step_until_one_is_added() {
+    void has_no_bound_transform_until_one_is_added() {
       runner.run(context -> {
         BoundCodecFactory codecs = context.getBean(BoundCodecFactory.class);
 
-        assertThatIllegalStateException().isThrownBy(codecs::requireBoundStep);
+        assertThatIllegalStateException().isThrownBy(codecs::requireBoundTransform);
       });
     }
 
@@ -353,7 +353,8 @@ class CodecFactoryAutoConfigurationTest {
     runner
         .withBean(BoundCodecFactoryCustomizer.class, () -> codecs -> codecs.andThenBound(TIED))
         .run(context -> {
-          BoundCodecFactory codecs = context.getBean(BoundCodecFactory.class).requireBoundStep();
+          BoundCodecFactory codecs =
+              context.getBean(BoundCodecFactory.class).requireBoundTransform();
           BoundCodec<Long, String> orders = codecs.create(String.class, ORDER);
           BoundCodec<String, String> customers = codecs.create(String.class, CUSTOMER);
 
@@ -370,7 +371,7 @@ class CodecFactoryAutoConfigurationTest {
   }
 
   @Nested
-  class Without_a_bound_step {
+  class Without_a_bound_transform {
 
     private final Logger logger = (Logger) LoggerFactory.getLogger(BoundCodecFactory.class);
     private final ListAppender<ILoggingEvent> logged = new ListAppender<>();
@@ -424,7 +425,7 @@ class CodecFactoryAutoConfigurationTest {
     }
 
     @Test
-    void a_bound_step_from_the_application_prevents_it() {
+    void a_bound_transform_from_the_application_prevents_it() {
       create(
           runner.withBean(
               BoundCodecFactoryCustomizer.class, () -> codecs -> codecs.andThenBound(TIED)),
@@ -434,7 +435,7 @@ class CodecFactoryAutoConfigurationTest {
     }
 
     @Test
-    void a_bound_step_from_the_library_prevents_it() {
+    void a_bound_transform_from_the_library_prevents_it() {
       create(runner, codecs -> codecs.andThen(new Marking("+more")).andThenBound(TIED));
 
       assertThat(logged.list).isEmpty();

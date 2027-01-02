@@ -41,14 +41,14 @@ record UnboundWarning(BoundCodecFactory codecs, AtomicBoolean warned) implements
       LOG.warn(
           "Codecs for "
               + binding.recordName()
-              + " are not tied to their records: no bound step, such as encryption, was added. Add"
-              + " one in a BoundCodecFactoryCustomizer.");
+              + " are not tied to their records: no bound transform, such as encryption, was added."
+              + " Add one in a BoundCodecFactoryCustomizer.");
     }
     return codec;
   }
 
   @Override
-  public boolean hasBoundStep() {
+  public boolean hasBoundTransform() {
     return false;
   }
 

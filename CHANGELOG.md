@@ -7,6 +7,37 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Breaking changes
+- The types for a codec for each record are renamed, so that `BoundCodecFactory` can be the
+  counterpart of `CodecFactory`. Stored data still reads:
+
+  | 0.13.0 | Now |
+  |---|---|
+  | `BoundCodecFactory<R, T>` | `BoundCodec<R, T>` |
+  | its `create(ref)` | `bind(ref)`, or `encode(ref, value)` and `decode(ref, bytes)` |
+  | `EnvelopeCodec.Builder.buildBoundFactory(function)` | `buildBound(function)` |
+  | `BullaBoundCodecFactory` | `BullaBoundCodec` |
+
+- Spring Boot: only one `CodecFactoryCustomizer` is allowed, unless one is `@Primary`. With
+  several, the application does not start. Merge them into one, with the same steps in the same
+  order, and the bytes stay the same
+- Spring Boot: each backend's auto-configuration registers a `CodecBackend`, and the new
+  `CodecFactoryAutoConfiguration` makes the `CodecFactory` from it. Auto-configuration that needs
+  a `CodecFactory` should run after that one
+
+### Added
+- `BoundCodecFactory`: a library can ask for bound codecs for any type, with its own type of ref,
+  and an application sets up encryption once for all of them
+- `Binding`, which says what a value is tied to: a record name, and text, `long` or UUID fields
+- `CodecFactory.andThenBound` and `asBound`
+- `codec-crypto`: `EnvelopeCodec.Builder.buildBound()`, and `codec-bulla`: `BullaBoundTransform`,
+  the encryption steps for any `Binding`
+- Spring Boot: a `BoundCodecFactory` bean, `BoundCodecFactoryCustomizer`, and `CodecBackend` to
+  replace the backend and keep the customizers
+
+### Documentation
+- How a library should take codecs, and how to tie a value to several fields of its record
+
 ## [0.13.0] - 2027-01-01
 
 ### Added

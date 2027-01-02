@@ -20,11 +20,16 @@ The rules an agent needs:
 - Compression, encryption and text encodings are `Codec<byte[]>` transforms added with `andThen`,
   and decoding undoes them in reverse. Compress first, then encrypt, then encode as text:
   `codec.andThen(new GzipCodec()).andThen(envelope).andThen(Base64Codec.urlSafe())`.
-- To stop an encrypted value being copied into another record, bind it to its id:
-  `codec.andThenBound(EnvelopeCodec.builder(keys).buildBoundFactory((Long id) -> ("order:" + id).getBytes(UTF_8)))`
-  returns a `BoundCodecFactory<Long, Order>`; call `create(id)` for each record's codec.
+- To stop an encrypted value being copied into another record, tie it to its record (0.14.0):
+  `codecFactory.andThenBound(EnvelopeCodec.builder(keys).buildBound())` returns a
+  `BoundCodecFactory`, and `codecs.create(Order.class, ORDER)` a `BoundCodec<Long, Order>` with
+  `encode(id, order)` and `decode(id, bytes)`. `ORDER` is a constant that says what identifies a
+  record: `Binding.of("acme.order", Long.class).longField("id", Long::longValue)`.
+- A library that wants this takes a `BoundCodecFactory`, which has no type parameter, and brings its
+  own ref type and `Binding`. Never change a `Binding` while there is stored data.
 - `CodecFactory.andThen` adds a transform to every codec the factory creates. It returns a new factory.
-  With Spring Boot, do that in a `CodecFactoryCustomizer` bean: `codecs -> codecs.andThen(…)`.
+  With Spring Boot, do that in a `CodecFactoryCustomizer` bean: `codecs -> codecs.andThen(…)`. For the
+  `BoundCodecFactory` bean it is a `BoundCodecFactoryCustomizer`. There can be one of each.
 - Compression transforms refuse to decode past 64 MiB. Pass another limit to the constructor.
 - Every failure is an unchecked `CodecException` in one of four families, by what to do next:
   `InvalidValueException` (fix the value), `InvalidPayloadException` (quarantine the bytes),

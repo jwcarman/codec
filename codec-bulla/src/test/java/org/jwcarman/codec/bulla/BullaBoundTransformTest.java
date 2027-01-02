@@ -30,8 +30,10 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.jwcarman.bulla.Bulla;
 import org.jwcarman.bulla.ByteKind;
+import org.jwcarman.bulla.Envelope;
 import org.jwcarman.bulla.Kind;
 import org.jwcarman.bulla.error.ConfigurationException;
+import org.jwcarman.bulla.refresh.RefreshOutcome;
 import org.jwcarman.bulla.test.TestBulla;
 import org.jwcarman.codec.Binding;
 import org.jwcarman.codec.BoundCodec;
@@ -168,5 +170,21 @@ class BullaBoundTransformTest {
     BoundCodec<InvoiceRef, Invoice> many = codecs.create(Invoice.class, binding);
 
     assertThat(many.decode(REF, many.encode(REF, LAMP))).isEqualTo(LAMP);
+  }
+
+  @Test
+  void values_can_be_moved_to_a_new_key_with_bulla_itself() {
+    TestBulla test = TestBulla.create();
+    BoundCodec<InvoiceRef, byte[]> codec = BullaBoundTransform.of(test.bulla()).create(INVOICE);
+    ByteKind<InvoiceRef> kind = BullaBoundTransform.kindFor(INVOICE);
+    byte[] payload = {1, 2, 3};
+    Envelope old = test.sealStale(kind, REF, payload);
+
+    RefreshOutcome<Envelope> outcome = test.bulla().refresher(kind).refresh(REF, old);
+
+    assertThat(outcome).isInstanceOf(RefreshOutcome.Replaced.class);
+    if (outcome instanceof RefreshOutcome.Replaced<Envelope>(Envelope fresh, _)) {
+      assertThat(codec.decode(REF, fresh.bytes())).isEqualTo(payload);
+    }
   }
 }

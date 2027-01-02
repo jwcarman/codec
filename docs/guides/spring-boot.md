@@ -10,7 +10,8 @@
 ```
 
 The starter bundles `codec-core`, `codec-transforms`, and `codec-autoconfigure`. Add one backend
-module alongside it, and a `CodecFactory` bean is registered for that backend.
+module alongside it, and a `CodecFactory` and a `BoundCodecFactory` bean are registered for that
+backend.
 The backend modules themselves contain no Spring code — all auto-configuration
 lives in `codec-autoconfigure`, including the Redis cache auto-configuration
 described in [Spring Data Redis](redis.md#auto-configuration) — that guide's
@@ -76,35 +77,91 @@ with `NoSuchBeanDefinitionException` — add exactly one of the modules above.
 
 ## Customizing
 
-A `CodecFactoryCustomizer` bean adjusts the auto-configured factory, whichever
-backend it is for. This one compresses and encrypts everything:
+The backend is the starting point for two beans, and you can add steps to each:
+
+```
+codec-jackson ──► CodecBackend ──┬─► CodecFactory       + your CodecFactoryCustomizer
+                                 └─► BoundCodecFactory  + your BoundCodecFactoryCustomizer
+```
+
+`CodecFactory` is for values that stand alone, such as cache entries. `BoundCodecFactory` ties each
+value to [the record it belongs to](composition.md#a-codec-for-each-record).
 
 ```java
-@Bean
-CodecFactoryCustomizer compressedAndEncrypted(EnvelopeCodec envelope) {
-    return codecs -> codecs.andThen(new GzipCodec()).andThen(envelope);
+import org.jwcarman.codec.autoconfigure.BoundCodecFactoryCustomizer;
+import org.jwcarman.codec.autoconfigure.CodecFactoryCustomizer;
+import org.jwcarman.codec.crypto.DataKeyProvider;
+import org.jwcarman.codec.crypto.EnvelopeCodec;
+import org.jwcarman.codec.transform.compress.GzipCodec;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+public class CodecConfiguration {
+
+    @Bean
+    CodecFactoryCustomizer compressed() {
+        return codecs -> codecs.andThen(new GzipCodec());
+    }
+
+    @Bean
+    BoundCodecFactoryCustomizer compressedAndEncrypted(DataKeyProvider keys) {
+        return codecs ->
+            codecs
+                .andThen(new GzipCodec())
+                .andThenBound(EnvelopeCodec.builder(keys).buildBound());
+    }
 }
 ```
 
-It affects everything that uses the `CodecFactory` bean, caches included. To
-transform only some of it, leave the bean alone and call `andThen` where it is
-used.
+- **The two do not affect each other.** Encrypting everything in the cache does not encrypt records
+  a second time. A step both need, such as gzip here, goes in both.
+- **There can be one of each.** With two, the application does not start, unless one is `@Primary`.
+  [The order of the steps](composition.md#chaining) decides what stored bytes look like, so it is
+  written in one place, where a new dependency cannot change it.
+- **Each affects everything that uses the bean**, caches included for `CodecFactory`. To change only
+  some of it, call `andThen` where the bean is used.
 
-Several customizers are applied in `@Order` order. Keep transforms in one, so
-that [their order](composition.md#chaining) is plain to see. A factory you
-define yourself, as below, is not customized.
+!!! note "New in 0.14.0"
+    `BoundCodecFactoryCustomizer` and `CodecBackend` are not in 0.13.0. There, several
+    `CodecFactoryCustomizer` beans were applied in `@Order` order: merge them into one, with the
+    same steps in the same order, and the bytes stay the same.
+
+### In a library
+
+Inject `BoundCodecFactory` or `CodecFactory`, and use [your own type of
+ref](composition.md#taking-codecs-in-a-library). If your library has to fix the backend, inject the
+customizer instead and apply it to your own. There is always one, which by default changes nothing:
+
+```java
+@Bean
+InvoiceStore invoiceStore(BoundCodecFactoryCustomizer customizer) {
+    return new InvoiceStore(customizer.customize(new ProtobufCodecFactory().asBound()));
+}
+```
+
+Run auto-configuration of your own after `CodecFactoryAutoConfiguration`.
 
 ## Overriding
 
-Every auto-configuration backs off if a `CodecFactory` bean already exists, so
-defining your own always wins:
+To use another backend, or the same one set up differently, define a `CodecBackend`. Your
+customizers still apply:
 
 ```java
+import org.jwcarman.codec.autoconfigure.CodecBackend;
+
 @Bean
-CodecFactory codecFactory(ObjectMapper mapper) {
-    return new JacksonCodecFactory(mapper);
+CodecBackend codecBackend(ObjectMapper mapper) {
+    return new CodecBackend(new JacksonCodecFactory(mapper));
 }
 ```
+
+If you define several, mark one `@Primary`.
+
+A `CodecFactory` bean of your own is used as it is, without its customizer, and
+`BoundCodecFactory` starts from it, steps included. If it already encrypts, records would be
+encrypted twice: define a `CodecBackend` instead. With several `CodecFactory` beans and none
+`@Primary`, there is no `BoundCodecFactory` bean.
 
 ## Bean reuse
 

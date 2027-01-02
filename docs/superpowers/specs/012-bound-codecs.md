@@ -148,6 +148,7 @@ public <R> BoundCodec<R, byte[]> buildBound(Function<? super R, byte[]> aad);  /
 
 ```java
 BullaBoundTransform.of(Bulla bulla)                       // any binding; seals unsigned
+BullaBoundTransform.kindFor(Binding<R> binding)           // the ByteKind<R> behind it
 BullaBoundCodec.of(Bulla bulla, ByteKind<R> kind)         // was BullaBoundCodecFactory.of
 BullaBoundCodec.shared(Bulla bulla, String purpose)       // unchanged
 ```
@@ -158,6 +159,8 @@ BullaBoundCodec.shared(Bulla bulla, String purpose)       // unchanged
   binding's own functions are therefore passed through unwrapped, so one `Binding` can be used
   for several codecs. Two separately built bindings with the same name are refused when the
   second codec is created, which is why a binding should be a constant.
+- `BullaBoundTransform.kindFor(binding)` gives the kind, so an application can move stored values to
+  a new key with Bulla's `Refresher`. A kind written by hand would be refused as a second one.
 - Signing, `writtenBy` and `previously` need a hand-written kind, through `BullaBoundCodec.of`.
 
 ## Spring Boot

@@ -39,7 +39,8 @@ import org.jwcarman.codec.InvalidPayloadException;
  *
  * <p>Each {@link Binding} becomes a Bulla kind: its record name is the purpose, and each field is a
  * context entry. Values are not signed. For a signed kind, or one that still reads values written
- * under an earlier context, write the kind yourself and use {@link BullaBoundCodec#of}.
+ * under an earlier context, write the kind yourself and use {@link BullaBoundCodec#of}. To use
+ * Bulla directly on the same values, see {@link #kindFor}.
  *
  * <p>Bulla allows one kind for each purpose. A binding can be used for any number of codecs, but a
  * second binding with the same record name is refused with a {@link ConfigurationException}, even
@@ -82,10 +83,18 @@ public final class BullaBoundTransform implements BoundTransform {
   }
 
   /**
-   * The binding's own functions go in, never wrapped in new lambdas: Bulla compares them by
-   * identity, and would refuse the same binding the second time.
+   * Returns the Bulla kind that values with this binding are sealed as, for using Bulla directly,
+   * such as to move them to a new key. A kind written by hand would be refused as a second one with
+   * the same purpose.
+   *
+   * @param binding the binding
+   * @param <R> the type of ref
+   * @return the kind; every call for the same binding returns an equal one
+   * @throws IllegalStateException if {@code binding} has no fields
    */
-  private static <R> ByteKind<R> kindFor(Binding<R> binding) {
+  public static <R> ByteKind<R> kindFor(Binding<R> binding) {
+    // The binding's own functions go in, never wrapped in new lambdas: Bulla compares them by
+    // identity, and would refuse the same binding the second time.
     ByteKind<R> kind = Kind.ofBytes(binding.recordName(), binding.refType());
     for (Binding.Field<R> field : binding.fields()) {
       kind =

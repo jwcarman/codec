@@ -23,6 +23,7 @@ import ch.qos.logback.classic.Level;
 import ch.qos.logback.classic.Logger;
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.core.read.ListAppender;
+import com.acme.LibraryAutoConfiguration;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.function.UnaryOperator;
@@ -346,6 +347,13 @@ class CodecFactoryAutoConfigurationTest {
     BoundCodecFactoryCustomizer primaryBound() {
       return codecs -> codecs.andThen(new Marking("+primary"));
     }
+  }
+
+  @Test
+  void a_library_ordered_only_after_a_backend_still_finds_the_factory() {
+    runner
+        .withConfiguration(AutoConfigurations.of(LibraryAutoConfiguration.class))
+        .run(context -> assertThat(context).hasSingleBean(LibraryAutoConfiguration.Library.class));
   }
 
   @Test

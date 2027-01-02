@@ -20,6 +20,7 @@ import org.jwcarman.codec.BoundCodecFactory;
 import org.jwcarman.codec.CodecFactory;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
+import org.springframework.boot.autoconfigure.AutoConfigureOrder;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnSingleCandidate;
@@ -29,6 +30,9 @@ import org.springframework.context.annotation.Bean;
  * Creates the {@link CodecFactory} and {@link BoundCodecFactory} beans from the {@link
  * CodecBackend}, each adjusted by its own customizer. Auto-configuration that needs either bean
  * should run after this one.
+ *
+ * <p>It is ordered ahead of others, because libraries written for earlier versions run only after a
+ * backend's auto-configuration, which used to create the {@link CodecFactory}.
  */
 @AutoConfiguration(
     after = {
@@ -39,6 +43,7 @@ import org.springframework.context.annotation.Bean;
       JsonbCodecAutoConfiguration.class,
       ProtobufCodecAutoConfiguration.class
     })
+@AutoConfigureOrder(-100)
 public class CodecFactoryAutoConfiguration {
 
   /** Creates the auto-configuration. */

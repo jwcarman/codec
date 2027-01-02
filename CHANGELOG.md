@@ -25,8 +25,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   order, and the bytes stay the same
 - Spring Boot: each backend's auto-configuration registers a `CodecBackend`, and the new
   `CodecFactoryAutoConfiguration` makes the `CodecFactory` from it. Auto-configuration that needs
-  a `CodecFactory` must be ordered after that one: ordered only after a backend's, a
-  `@ConditionalOnBean(CodecFactory.class)` no longer matches, and nothing reports it
+  a `CodecFactory` should be ordered after that one. Ordered only after a backend's, it still finds
+  the `CodecFactory`, unless it has an `@AutoConfigureOrder` of its own below -100
 - Spring Boot: the auto-configured `CodecFactory` bean is always named `codecFactory`, not
   `jacksonCodecFactory` and so on. Inject it by type, or update the name
 

@@ -154,7 +154,7 @@ InvoiceStore invoiceStore(BoundCodecFactoryCustomizer customizer) {
 ```
 
 Order auto-configuration of your own after `CodecFactoryAutoConfiguration`. Otherwise
-`@ConditionalOnBean(CodecFactory.class)` does not match, and nothing reports it.
+`@ConditionalOnBean(CodecFactory.class)` may not match, and nothing reports it.
 
 ## Overriding
 
